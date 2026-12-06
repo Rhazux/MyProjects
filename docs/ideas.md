@@ -5,7 +5,6 @@ Choose ideas with different inputs, interactions and outcomes. When one ships, m
 ## Graphics and print
 
 - **Contact Proof** — lay out local photos, filenames and annotation space on a printable contact sheet.
-- **Palette Weaver** — dither an image with a limited palette and inspect individual exported pixels.
 - **Glyph Stencil** — bridge enclosed letter shapes so their islands survive cutting.
 - **Atlas Stitch** — pack sprites and reconstruct each one from exported coordinates.
 
@@ -34,7 +33,6 @@ Choose ideas with different inputs, interactions and outcomes. When one ships, m
 ## Audio and timing
 
 - **Roofline Radio** — mix local weather sounds and save a recipe that reproduces the ambience.
-- **Foley Steps** — sync footsteps to a looping animation by marking contact frames.
 - **Loop Seam** — audition a loop with different boundaries and crossfade lengths.
 - **Exposure Sheet** — assign drawings to frames and print a timing sheet with holds.
 

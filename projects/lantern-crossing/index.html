@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lantern Crossing · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-logic.css" />
+    <link rel="stylesheet" href="../../assets/hundred-puzzles.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-logic.js"></script>
+    <script defer src="../../assets/hundred-puzzles.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #e2e8de; --ink: #253d46; --accent: #98653c">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Lantern Crossing</h1>
+        <p>
+          Bring four night walkers across a one-lantern bridge. Choose
+          companions, pass the light back, and design a crossing schedule for
+          your own walking times.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <svg
+            id="exhibit"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 760 450"
+            role="img"
+            aria-label="Four cloaked travelers carry a golden lantern across a rope bridge above a blue mountain ravine"
+            tabindex="0"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Bridge party</legend>
+            <label
+              >Walking times · four minutes values<input
+                id="times"
+                type="text"
+                maxlength="15"
+                value="1, 2, 5, 10" /></label
+            ><button id="apply">Set expedition</button>
+            <div class="row wrap" id="walkers"></div>
+            <button id="cross" class="primary">Cross with lantern</button>
+            <div class="row">
+              <button id="back">Undo crossing</button
+              ><button id="hint">Suggest a party</button>
+            </div>
+            <p class="hint">
+              Tap one or two travelers on the lantern’s bank. A pair takes the
+              slower traveler’s time. Bring the light back until everyone is
+              across.
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Notebook</legend>
+            <div class="row">
+              <button id="save">Save drawing SVG</button
+              ><button id="reset">Reset</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pop-up Parade · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-atelier.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="../../assets/hundred-atelier.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--ink: #523e3d; --paper: #f0e2d5; --accent: #984938">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Pop-up Parade</h1>
+        <p>
+          Build a paper streetscape across the gutter of a card. Open the covers
+          by hand and watch each pair of folded faces rise together.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            role="img"
+            aria-label="A coral theatre, blue pavilion and folded green canopy standing between the leaves of a cream paper card"
+            aria-describedby="instruction"
+            tabindex="0"
+          ></canvas>
+          <figcaption id="instruction">
+            Drag across the cover to open or close it. The Opening slider does
+            the same with a keyboard. Select a fold to change its depth or add a
+            new structure.
+          </figcaption>
+        </figure>
+        <aside>
+          <h2>Card hinges</h2>
+          <label for="open"
+            >Opening <output id="openOut"></output
+            ><input id="open" type="range" min="0" max="180" value="97"
+          /></label>
+          <button type="button" id="turn">Open or close</button>
+          <button type="button" id="choose">Next fold</button>
+          <h2>Cut and crease</h2>
+          <label for="shape"
+            >New silhouette<select id="shape">
+              <option value="roof">Pavilion</option>
+              <option value="crown">Crenellated theatre</option>
+              <option value="tree">Paper fir</option>
+            </select></label
+          >
+          <label for="depth"
+            >Crease reach <output id="depthOut"></output
+            ><input id="depth" type="range" min="25" max="78" value="55"
+          /></label>
+          <button type="button" id="add">Fold new tab</button>
+          <button type="button" id="remove">Lift selected tab</button>
+          <div class="files">
+            <button id="save">Save paper card PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

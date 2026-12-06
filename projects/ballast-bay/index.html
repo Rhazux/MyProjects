@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ballast Bay · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-bench.css" />
+  </head>
+  <body style="--paper: #f3edda; --ink: #29454b; --accent: #97603b">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a><span>Harbour trim</span>
+      </nav>
+      <header>
+        <h1>Ballast Bay</h1>
+        <p>
+          Shift cargo through the hold of a floating lighter. Follow the painted
+          waterline and the bow-on view as the vessel settles onto its new trim.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="Ballast Bay interactive drawing"
+          ></canvas>
+          <figcaption id="reading" aria-live="off"></figcaption>
+        </figure>
+        <aside>
+          <h2>Harbour trim</h2>
+          <label
+            >Cargo block<select id="crate">
+              <option value="0">Ochre · 6 t</option>
+              <option value="1">Teal · 9 t</option>
+              <option value="2">Vermilion · 12 t</option>
+              <option value="3">Ivory · 5 t</option>
+            </select></label
+          ><label
+            >Longitudinal bay<select id="bay">
+              <option value="-2">Far aft</option>
+              <option value="-1">Aft</option>
+              <option value="0">Midships</option>
+              <option value="1">Forward</option>
+              <option value="2">Far forward</option>
+            </select></label
+          ><label
+            >Transverse lane<select id="side">
+              <option value="-1">Port</option>
+              <option value="0">Centre</option>
+              <option value="1">Starboard</option>
+            </select></label
+          ><button id="load" class="primary">Transfer selected block</button
+          ><button id="ashore">Lift ashore</button
+          ><button id="even">Even the load</button>
+          <p class="hint">
+            Select a block, then tap a bay on the overhead cargo plan. With the
+            plan focused, Left and Right move the selected block fore or aft. Up
+            and Down change its lane.
+          </p>
+          <div class="files">
+            <button id="save">Save drawing PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+    </main>
+    <script src="../../assets/studio.js"></script>
+    <script src="../../assets/discovery-nature.js"></script>
+    <script src="../../assets/hundred-bench.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Torn Horizon · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-atelier.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="../../assets/hundred-atelier.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--ink: #463b38; --paper: #f4e8d4; --accent: #955237">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Torn Horizon</h1>
+        <p>
+          Pull a rough edge through coloured paper. Layer the torn sheets into a
+          little landscape and move its horizons by hand.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            role="img"
+            aria-label="A cut-paper coast with coral cliffs, indigo coves and pale fibres along each tear"
+            aria-describedby="instruction"
+            tabindex="0"
+          ></canvas>
+          <figcaption id="instruction">
+            Drag across the sheet to tear. Switch to Place strip to lift the
+            selected layer. With the sheet focused, arrows move the hand and
+            Space begins or ends a gesture.
+          </figcaption>
+        </figure>
+        <aside>
+          <h2>Paper tray</h2>
+          <label for="ink"
+            >Next sheet<select id="ink">
+              <option value="#ce795a">Burnt coral</option>
+              <option value="#759991">Bay green</option>
+              <option value="#415e72">Harbour blue</option>
+              <option value="#c9ae76">Dune ochre</option>
+              <option value="#8b779a">Heather</option>
+            </select></label
+          >
+          <button type="button" id="tear">Tear new edge</button>
+          <button type="button" id="place">Place strip</button>
+          <button type="button" id="sample">Tear a dune</button>
+          <button type="button" id="next">Select next strip</button>
+          <button type="button" id="front">Bring to front</button>
+          <button type="button" id="remove">Remove strip</button>
+          <label for="lift"
+            >Selected height <output id="liftOut"></output
+            ><input id="lift" type="range" min="-115" max="115" value="0"
+          /></label>
+          <div class="files">
+            <button id="save">Save collage PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

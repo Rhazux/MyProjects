@@ -1,0 +1,37 @@
+@import url("./discovery-nature.css");
+body {
+  background-image: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--accent) 4%, transparent),
+    transparent 40%
+  );
+}
+nav span {
+  font-size: 0.77rem;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.065em;
+}
+aside {
+  border-radius: 15px;
+}
+aside > button {
+  margin: 4px 3px 4px 0;
+}
+figure {
+  box-shadow: 0 6px 18px #13192510;
+}
+figcaption {
+  font-size: 0.82rem;
+}
+canvas {
+  aspect-ratio: 5/3;
+}
+.hint {
+  line-height: 1.55;
+}
+.files button {
+  flex: 1;
+}

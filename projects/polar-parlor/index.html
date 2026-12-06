@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Polar Parlor · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-bench.css" />
+  </head>
+  <body style="--paper: #eee8df; --ink: #373848; --accent: #8f5566">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a
+        ><span>Polarization table</span>
+      </nav>
+      <header>
+        <h1>Polar Parlor</h1>
+        <p>
+          Lay translucent films over a light box and turn the analyzer ring.
+          Overlapping shapes reveal colors that change with their axes and
+          thickness.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="Polar Parlor interactive drawing"
+          ></canvas>
+          <figcaption id="reading" aria-live="off"></figcaption>
+        </figure>
+        <aside>
+          <h2>Polarization table</h2>
+          <label for="analyzer"
+            >Analyzer angle <output id="analyzerOut"></output
+            ><input
+              type="range"
+              id="analyzer"
+              min="0"
+              max="180"
+              step="1"
+              value="90" /></label
+          ><label for="angle"
+            >Film axis <output id="angleOut"></output
+            ><input
+              type="range"
+              id="angle"
+              min="0"
+              max="175"
+              step="5"
+              value="32" /></label
+          ><label for="layers"
+            >Optical thickness <output id="layersOut"></output
+            ><input
+              type="range"
+              id="layers"
+              min="100"
+              max="1000"
+              step="25"
+              value="550" /></label
+          ><label
+            >Film shape<select id="shape">
+              <option value="leaf">Lens</option>
+              <option value="diamond">Diamond</option>
+              <option value="ribbon">Ribbon</option>
+            </select></label
+          ><button id="stamp" class="primary">Lay film at crosshair</button
+          ><button id="undo">Lift last film</button
+          ><button id="rotate">Turn analyzer 45°</button
+          ><button id="bare">Clear the light box</button>
+          <p class="hint">
+            Tap the illuminated window to lay a film there. Drag the brass
+            analyzer ring to rotate it. On the focused drawing, use the arrows
+            to move the crosshair and Space to lay a film.
+          </p>
+          <div class="files">
+            <button id="save">Save drawing PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+    </main>
+    <script src="../../assets/studio.js"></script>
+    <script src="../../assets/discovery-nature.js"></script>
+    <script src="../../assets/hundred-bench.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

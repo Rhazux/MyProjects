@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nib Foundry · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-atelier.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="../../assets/hundred-atelier.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--ink: #352b2b; --paper: #f1e7d6; --accent: #864b41">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Nib Foundry</h1>
+        <p>
+          Turn a broad nib against the paper. Its angle turns the same hand
+          movement into a hairline or a sweep of ink.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            role="img"
+            aria-label="An ivory ruled specimen sheet with broad dark lettering and an inset diagram of the brass nib"
+            aria-describedby="instruction"
+            tabindex="0"
+          ></canvas>
+          <figcaption id="instruction">
+            Drag to write. On a focused page, arrows position the nib, Space
+            lowers or lifts it, and Shift takes longer steps.
+          </figcaption>
+        </figure>
+        <aside>
+          <h2>Pen holder</h2>
+          <label for="angle"
+            >Nib angle <output id="angleOut"></output
+            ><input id="angle" type="range" min="-80" max="80" value="38"
+          /></label>
+          <label for="width"
+            >Nib width <output id="widthOut"></output
+            ><input id="width" type="range" min="4" max="50" value="23"
+          /></label>
+          <label
+            >Ink<select id="ink">
+              <option value="#292e31">Carbon</option>
+              <option value="#973d33">Vermilion</option>
+              <option value="#245a68">Petrol</option>
+              <option value="#65517c">Iris</option>
+            </select></label
+          >
+          <button type="button" id="sample">Pull an oval</button>
+          <button type="button" id="undo">Lift last stroke</button>
+          <button type="button" id="guides">Toggle rulings</button>
+          <button type="button" id="blank">Fresh page</button>
+          <div class="files">
+            <button id="save">Save specimen PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

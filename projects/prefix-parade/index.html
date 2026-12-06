@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prefix Parade · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-logic.css" />
+    <link rel="stylesheet" href="../../assets/hundred-puzzles.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-logic.js"></script>
+    <script defer src="../../assets/hundred-puzzles.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #e0e8ed; --ink: #22354c; --accent: #a24f39">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Prefix Parade</h1>
+        <p>
+          Choose two weighted banners to stitch into a fork. Send a message
+          through your finished tree and follow the bits down to each letter.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <svg
+            id="exhibit"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 760 450"
+            role="img"
+            aria-label="A navy parade ground with gold forked poles, colored letter pennants and transmission beads"
+            tabindex="0"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Banner yard</legend>
+            <label
+              >Message · 2–6 different letters<input
+                id="message"
+                maxlength="24"
+                type="text" /></label
+            ><button id="load">Raise new banners</button
+            ><label>First root<select id="a"></select></label
+            ><label>Second root<select id="b"></select></label>
+            <div class="row">
+              <button id="merge" class="primary">Join pair</button
+              ><button id="cheap">Join lightest</button>
+            </div>
+            <div class="row">
+              <button id="send">March message</button
+              ><button id="undo">Undo join</button>
+            </div>
+            <p class="hint">
+              Tap two root pennants to select a pair. The first is the zero
+              branch. Try different trees for the same message.
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Notebook</legend>
+            <div class="row">
+              <button id="save">Save drawing SVG</button
+              ><button id="reset">Reset</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

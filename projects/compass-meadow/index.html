@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Compass Meadow · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-bench.css" />
+  </head>
+  <body style="--paper: #efeeda; --ink: #2b493e; --accent: #456f57">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a><span>Magnetic survey</span>
+      </nav>
+      <header>
+        <h1>Compass Meadow</h1>
+        <p>
+          Plant two bar magnets in the meadow and carry a pocket compass between
+          them. Release a tracer from the needle to map the local field.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="Compass Meadow interactive drawing"
+          ></canvas>
+          <figcaption id="reading" aria-live="off"></figcaption>
+        </figure>
+        <aside>
+          <h2>Magnetic survey</h2>
+          <label
+            >Move on the map<select id="tool">
+              <option value="probe">Compass</option>
+              <option value="0">West magnet</option>
+              <option value="1">East magnet</option>
+            </select></label
+          ><label
+            >Magnet to turn<select id="which">
+              <option value="0">West magnet</option>
+              <option value="1">East magnet</option>
+            </select></label
+          ><button id="flip">Swap magnetic poles</button
+          ><button id="turn">Rotate one eighth turn</button
+          ><button id="trace" class="primary">Ink a field line</button
+          ><button id="clear">Lift ink traces</button>
+          <p class="hint">
+            Choose an object and tap or drag to move it. Arrow keys move the
+            selected object on the focused meadow. Space inks the field under
+            the compass.
+          </p>
+          <div class="files">
+            <button id="save">Save drawing PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+    </main>
+    <script src="../../assets/studio.js"></script>
+    <script src="../../assets/discovery-nature.js"></script>
+    <script src="../../assets/hundred-bench.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

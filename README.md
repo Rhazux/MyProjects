@@ -1,14 +1,16 @@
 # MyProjects
 
-Brush through a fossil bed, play the bellows or turn a moving scene into a slit-scan photograph. All **77 projects** open in a browser.
+Make a landscape from torn paper, draw a tune in a spectrogram or take the wheel of a manual car. All **100 projects** open in a browser.
 
-**[Open the public playground](https://rhazux.github.io/MyProjects/)** · [Try the 20 newest workshops](https://rhazux.github.io/MyProjects/?latest=1) · [Download the playable gallery for offline use](https://github.com/Rhazux/MyProjects/archive/refs/heads/gh-pages.zip)
+**[Open the public playground](https://rhazux.github.io/MyProjects/)** · [Try the 23 newest workshops](https://rhazux.github.io/MyProjects/?latest=1) · [Download the playable gallery for offline use](https://github.com/Rhazux/MyProjects/archive/refs/heads/gh-pages.zip)
 
-[![A split-field photograph built from slices of a moving scene](assets/previews/time-slit.webp)](https://rhazux.github.io/MyProjects/projects/time-slit/)
+[![Paper ridgelines layered into a hand-torn landscape](assets/previews/torn-horizon.webp)](https://rhazux.github.io/MyProjects/projects/torn-horizon/)
 
-- Brush away sediment to uncover buried shapes. [Fossil Brush](https://rhazux.github.io/MyProjects/projects/fossil-brush/)
-- Scramble a pocket cube and play the turns back in reverse. [Twist Archive](https://rhazux.github.io/MyProjects/projects/twist-archive/)
-- Open and squeeze the bellows while fingering your own tune. [Bellows Alley](https://rhazux.github.io/MyProjects/projects/bellows-alley/)
+- Listen to the score you paint and download it as a WAV. [Spectral Score](https://rhazux.github.io/MyProjects/projects/spectral-score/)
+- Send walkers across a footbridge and find the quickest way to bring back the lamp. [Lantern Crossing](https://rhazux.github.io/MyProjects/projects/lantern-crossing/)
+- Drop a compass beside two magnets and follow its needle. [Compass Meadow](https://rhazux.github.io/MyProjects/projects/compass-meadow/)
+
+Try a specific challenge in each new app with the [23-workshop play guide](docs/hundred-workshops.md).
 
 ## All projects
 
@@ -18,6 +20,13 @@ Brush through a fossil bed, play the bellows or turn a moving scene into a slit-
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Torn Horizon](projects/torn-horizon/README.md) | Tear a colored paper skyline by hand and layer the strips into a landscape. | [Play](https://rhazux.github.io/MyProjects/projects/torn-horizon/) |
+| [Pop-up Parade](projects/pop-up-parade/README.md) | Fit a paper tab into a greeting card and open the covers to see the fold rise. | [Play](https://rhazux.github.io/MyProjects/projects/pop-up-parade/) |
+| [Nib Foundry](projects/nib-foundry/README.md) | Turn a broad nib and pull it across the page to write with thick downstrokes and fine edges. | [Play](https://rhazux.github.io/MyProjects/projects/nib-foundry/) |
+| [Anamorphic Room](projects/anamorphic-room/README.md) | Project a sign across a corner and move your eye until its scattered pieces become one image. | [Play](https://rhazux.github.io/MyProjects/projects/anamorphic-room/) |
+| [Dither Quilt](projects/dither-quilt/README.md) | Choose a handful of inks and inspect how a dithering algorithm trades one pixel’s error with its neighbors. | [Play](https://rhazux.github.io/MyProjects/projects/dither-quilt/) |
+| [Exquisite Relay](projects/exquisite-relay/README.md) | Hide a hand-drawn body section, pass the next panel to a friend and unfold the creature you made together. | [Play](https://rhazux.github.io/MyProjects/projects/exquisite-relay/) |
+| [Polar Parlor](projects/polar-parlor/README.md) | Layer transparent shapes between polarizers and turn the analyzer to reveal their colors. | [Play](https://rhazux.github.io/MyProjects/projects/polar-parlor/) |
 | [Time Slit](projects/time-slit/README.md) | Photograph one moving slice at a time and watch a moving scene stretch across the print. | [Play](https://rhazux.github.io/MyProjects/projects/time-slit/) |
 | [Heddle House](projects/heddle-house/README.md) | Lift the warp threads and throw a shuttle to build a cloth one pick at a time. | [Play](https://rhazux.github.io/MyProjects/projects/heddle-house/) |
 | [Morph Table](projects/morph-table/README.md) | Match landmarks on two drawings and scrub through the shapes between them. | [Play](https://rhazux.github.io/MyProjects/projects/morph-table/) |
@@ -44,6 +53,11 @@ Brush through a fossil bed, play the bellows or turn a moving scene into a slit-
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Clutch Arcade](projects/clutch-arcade/README.md) | Ease the clutch through its bite point and watch a small car respond to your pedals and gear changes. | [Play](https://rhazux.github.io/MyProjects/projects/clutch-arcade/) |
+| [Letter Ladder](projects/letter-ladder/README.md) | Change one letter at a time to connect two words, then compare your route with the shortest ladder. | [Play](https://rhazux.github.io/MyProjects/projects/letter-ladder/) |
+| [Patchwork Picross](projects/patchwork-picross/README.md) | Draw a hidden picture, give its row and column clues to a friend and solve it stitch by stitch. | [Play](https://rhazux.github.io/MyProjects/projects/patchwork-picross/) |
+| [Door Number Three](projects/door-number-three/README.md) | Pick a door, watch the host reveal a losing choice and test whether switching pays off over many rounds. | [Play](https://rhazux.github.io/MyProjects/projects/door-number-three/) |
+| [Lantern Crossing](projects/lantern-crossing/README.md) | Send pairs over a footbridge with one lantern and plan who brings it back. | [Play](https://rhazux.github.io/MyProjects/projects/lantern-crossing/) |
 | [Twist Archive](projects/twist-archive/README.md) | Turn a pocket cube face by face, record a scramble and rewind the turns. | [Play](https://rhazux.github.io/MyProjects/projects/twist-archive/) |
 | [Tangle Clinic](projects/tangle-clinic/README.md) | Uncross a drawing by pulling its knots until every line has a clear path. | [Play](https://rhazux.github.io/MyProjects/projects/tangle-clinic/) |
 | [Error Post](projects/error-post/README.md) | Flip a bit in a coded postcard and trace the parity checks that locate the damage. | [Play](https://rhazux.github.io/MyProjects/projects/error-post/) |
@@ -69,6 +83,9 @@ Brush through a fossil bed, play the bellows or turn a moving scene into a slit-
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Spectral Score](projects/spectral-score/README.md) | Paint notes into a frequency chart and hear your drawing as the playhead sweeps across it. | [Play](https://rhazux.github.io/MyProjects/projects/spectral-score/) |
+| [Foley Footsteps](projects/foley-footsteps/README.md) | Tap sound cues against a silent scene, then replay the film with the footsteps and effects you timed. | [Play](https://rhazux.github.io/MyProjects/projects/foley-footsteps/) |
+| [Whisper String](projects/whisper-string/README.md) | Pluck a string and touch a harmonic node to see and hear which vibrations survive. | [Play](https://rhazux.github.io/MyProjects/projects/whisper-string/) |
 | [Bellows Alley](projects/bellows-alley/README.md) | Finger a tune while opening and squeezing the bellows, then replay your phrase. | [Play](https://rhazux.github.io/MyProjects/projects/bellows-alley/) |
 | [Overtone Glass](projects/overtone-glass/README.md) | Set the water levels in singing glasses, then rub their rims to play them. | [Play](https://rhazux.github.io/MyProjects/projects/overtone-glass/) |
 | [Echo Vault](projects/echo-vault/README.md) | Move the sound source and the listener, line the walls and hear the first echoes. | [Play](https://rhazux.github.io/MyProjects/projects/echo-vault/) |
@@ -80,6 +97,12 @@ Brush through a fossil bed, play the bellows or turn a moving scene into a slit-
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Compass Meadow](projects/compass-meadow/README.md) | Turn the magnets, carry a compass through their field and trace the curves it follows. | [Play](https://rhazux.github.io/MyProjects/projects/compass-meadow/) |
+| [Siphon Studio](projects/siphon-studio/README.md) | Prime a siphon, move the outlet and introduce an air gap to see when the stream breaks. | [Play](https://rhazux.github.io/MyProjects/projects/siphon-studio/) |
+| [Prefix Parade](projects/prefix-parade/README.md) | Join letter bundles into a coding tree and watch your own message turn into bits and back. | [Play](https://rhazux.github.io/MyProjects/projects/prefix-parade/) |
+| [Thermal Tile](projects/thermal-tile/README.md) | Lay insulating seams, pulse a tile with heat and watch the temperature spread around the barriers. | [Play](https://rhazux.github.io/MyProjects/projects/thermal-tile/) |
+| [Ballast Bay](projects/ballast-bay/README.md) | Move ballast around a floating hull and see which end rides lower as the boat settles. | [Play](https://rhazux.github.io/MyProjects/projects/ballast-bay/) |
+| [Gyro Grove](projects/gyro-grove/README.md) | Spin a tilted top and trace how its axis circles as you vary the spin. | [Play](https://rhazux.github.io/MyProjects/projects/gyro-grove/) |
 | [Fossil Brush](projects/fossil-brush/README.md) | Brush dust from a fossil bed and catalogue the shapes that emerge. | [Play](https://rhazux.github.io/MyProjects/projects/fossil-brush/) |
 | [Dye Column](projects/dye-column/README.md) | Mix a spot of ink, dip the strip and watch the pigments travel at different speeds. | [Play](https://rhazux.github.io/MyProjects/projects/dye-column/) |
 | [Section Salon](projects/section-salon/README.md) | Tilt a plane through a solid and find the polygon hiding inside. | [Play](https://rhazux.github.io/MyProjects/projects/section-salon/) |
@@ -107,6 +130,8 @@ Brush through a fossil bed, play the bellows or turn a moving scene into a slit-
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [District Desk](projects/district-desk/README.md) | Redraw connected districts on a fictional election map and see which boundaries change the seat count. | [Play](https://rhazux.github.io/MyProjects/projects/district-desk/) |
+| [Market Match](projects/market-match/README.md) | Change the preferences of makers and stalls, then follow each proposal to its final match. | [Play](https://rhazux.github.io/MyProjects/projects/market-match/) |
 | [Counterflow Sort](projects/counterflow-sort/README.md) | Place comparators across lanes, then send numbers through to test your sorting network. | [Play](https://rhazux.github.io/MyProjects/projects/counterflow-sort/) |
 | [Territory Atlas](projects/territory-atlas/README.md) | Give map sites different weights and watch the boundaries between their territories shift. | [Play](https://rhazux.github.io/MyProjects/projects/territory-atlas/) |
 | [Tile Treaty](projects/tile-treaty/README.md) | Set tile-edge constraints, choose a tile and watch neighboring possibilities narrow. | [Play](https://rhazux.github.io/MyProjects/projects/tile-treaty/) |

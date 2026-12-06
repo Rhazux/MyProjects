@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gyro Grove · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-bench.css" />
+  </head>
+  <body style="--paper: #eeeada; --ink: #324a44; --accent: #506a4e">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a
+        ><span>Spinning pavilion</span>
+      </nav>
+      <header>
+        <h1>Gyro Grove</h1>
+        <p>
+          Yank the braided ripcord to set a painted top spinning. Change the
+          tilt and follow the tip of its axle around the pavilion.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="Gyro Grove interactive drawing"
+          ></canvas>
+          <figcaption id="reading" aria-live="off"></figcaption>
+        </figure>
+        <aside>
+          <h2>Spinning pavilion</h2>
+          <label for="tilt"
+            >Axle tilt <output id="tiltOut"></output
+            ><input
+              type="range"
+              id="tilt"
+              min="5"
+              max="50"
+              step="1"
+              value="26" /></label
+          ><label for="power"
+            >Button pull speed <output id="powerOut"></output
+            ><input
+              type="range"
+              id="power"
+              min="15"
+              max="100"
+              step="1"
+              value="64" /></label
+          ><button id="right" class="primary">Pull cord right</button
+          ><button id="left">Pull cord left</button
+          ><button id="trace">Pin this trail</button
+          ><button id="brake">Catch the top</button>
+          <p class="hint">
+            Sweep left or right across the ripcord below the top and let go. A
+            quicker pull spins it faster. On the focused drawing, Left or Right
+            pulls the cord, and Space catches the top.
+          </p>
+          <div class="files">
+            <button id="save">Save drawing PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+    </main>
+    <script src="../../assets/studio.js"></script>
+    <script src="../../assets/discovery-nature.js"></script>
+    <script src="../../assets/hundred-bench.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
