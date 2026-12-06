@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Splice Ledger · PCM cue editor</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Splice Ledger</h1>
+        <p>
+          Mark a cue, audition the cut and take the selected samples with you.
+        </p>
+      </header>
+      <section class="tape">
+        <div class="strip"><b id="name"></b><span id="format"></span></div>
+        <svg
+          id="wave"
+          viewBox="0 0 800 150"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label="Waveform with the selected sample interval shaded"
+        >
+          <rect width="800" height="150" fill="#192c30" />
+          <rect id="region" height="150" fill="#315b5e" />
+          <path d="M0 75H800" stroke="#688285" />
+          <path id="peaks" stroke="#a1e5d7" fill="none" stroke-width="1" />
+          <path id="edges" stroke="#ffd389" stroke-width="2" />
+        </svg>
+        <div class="strip"><span>0 s</span><span id="length"></span></div>
+      </section>
+      <div class="markers">
+        <section>
+          <label
+            >In point (s)<input type="number" step="any" id="start" /></label
+          ><label
+            >First sample<input type="range" id="first" min="0" step="1"
+          /></label>
+        </section>
+        <section>
+          <label>Out point (s)<input type="number" step="any" id="end" /></label
+          ><label
+            >End sample · exclusive<input
+              type="range"
+              id="last"
+              min="0"
+              step="1"
+          /></label>
+        </section>
+      </div>
+      <p id="selection" aria-live="polite"></p>
+      <div class="controls">
+        <button id="play">Audition selection</button
+        ><button id="stop" disabled>Stop</button
+        ><button id="save">Export PCM WAV</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <section class="source">
+        <h2>Source audio</h2>
+        <p>Mono 16-bit PCM WAV · 8,000–96,000 Hz · up to 4 MiB and 120 s.</p>
+        <div class="controls">
+          <label class="picker"
+            >Open WAV<input
+              type="file"
+              id="file"
+              accept=".wav,audio/wav" /></label
+          ><button id="reset">Restore example cue</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

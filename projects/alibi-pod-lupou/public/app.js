@@ -1,102 +1,102 @@
-const podleId = id => document.getElementById(id);
-const formular = podleId("pripad");
-const vypoved = podleId("vypoved"), dukaz = podleId("dukaz");
-const tlacitko = formular.querySelector("button");
-const popisek = tlacitko.querySelector("span");
-const vysledek = podleId("vysledek"), vyber = podleId("priklad");
-const puvodni = { vypoved: vypoved.defaultValue, dukaz: dukaz.defaultValue };
-const priklady = {
-  odchod: puvodni,
-  osoba: { ...puvodni, dukaz: puvodni.dukaz.replace("tohoto svědka", "neznámou osobu") },
-  cas: { ...puvodni, vypoved: "Odešel jsem z knihovny v 18:20." }
+const byId = id => document.getElementById(id);
+const form = byId("caseFile");
+const statement = byId("statement"), evidence = byId("evidence");
+const submitButton = form.querySelector("button");
+const buttonLabel = submitButton.querySelector("span");
+const result = byId("result"), picker = byId("example");
+const original = { statement: statement.defaultValue, evidence: evidence.defaultValue };
+const examples = {
+  departure: original,
+  identity: { ...original, evidence: original.evidence.replace("this witness", "an unidentified person") },
+  time: { ...original, statement: "I left the library at 6:20 p.m." }
 };
-let aktualni = null;
+let activeRequest = null;
 
-function zobraz(stav, nadpis, vysvetleni = "", otazka = "") {
-  vysledek.dataset.stav = stav;
-  podleId("verdikt").textContent = nadpis;
-  podleId("vysvetleni").textContent = vysvetleni;
-  podleId("vysvetleni").hidden = !vysvetleni;
-  podleId("otazka").textContent = otazka;
-  podleId("dotaz").hidden = !otazka;
-  podleId("citace").replaceChildren();
+function showResult(state, heading, explanation = "", question = "") {
+  result.dataset.state = state;
+  byId("verdict").textContent = heading;
+  byId("explanation").textContent = explanation;
+  byId("explanation").hidden = !explanation;
+  byId("question").textContent = question;
+  byId("followUp").hidden = !question;
+  byId("quotes").replaceChildren();
 }
 
-function zvyrazni(nazev, text, citace) {
-  if (typeof citace !== "string" || !citace.trim()) return;
-  const zacatek = text.indexOf(citace);
-  if (zacatek < 0) return;
-  const blok = document.createElement("figure");
-  const popis = document.createElement("figcaption");
-  const veta = document.createElement("blockquote");
-  const znacka = document.createElement("mark");
-  popis.textContent = nazev;
-  znacka.textContent = citace;
-  veta.append(text.slice(0, zacatek), znacka, text.slice(zacatek + citace.length));
-  blok.append(popis, veta);
-  podleId("citace").append(blok);
+function highlight(title, text, quotes) {
+  if (typeof quotes !== "string" || !quotes.trim()) return;
+  const start = text.indexOf(quotes);
+  if (start < 0) return;
+  const figure = document.createElement("figure");
+  const caption = document.createElement("figcaption");
+  const quote = document.createElement("blockquote");
+  const mark = document.createElement("mark");
+  caption.textContent = title;
+  mark.textContent = quotes;
+  quote.append(text.slice(0, start), mark, text.slice(start + quotes.length));
+  figure.append(caption, quote);
+  byId("quotes").append(figure);
 }
 
-function pracuje(ano) {
-  tlacitko.disabled = ano;
-  popisek.textContent = ano ? "Prověřuji výpověď…" : "Prověřit výpověď";
+function setBusy(busy) {
+  submitButton.disabled = busy;
+  buttonLabel.textContent = busy ? "Checking statement…" : "Check statement";
 }
 
-function zmena() {
-  aktualni?.abort();
-  aktualni = null;
-  pracuje(false);
-  for (const pole of [vypoved, dukaz]) pole.removeAttribute("aria-invalid");
-  zobraz("pripraveno", "Čeká na prověření");
+function resetReview() {
+  activeRequest?.abort();
+  activeRequest = null;
+  setBusy(false);
+  for (const field of [statement, evidence]) field.removeAttribute("aria-invalid");
+  showResult("ready", "Ready to check");
 }
 
-for (const pole of [vypoved, dukaz]) {
-  pole.addEventListener("input", () => { vyber.value = ""; zmena(); });
+for (const field of [statement, evidence]) {
+  field.addEventListener("input", () => { picker.value = ""; resetReview(); });
 }
-vyber.addEventListener("change", () => {
-  const priklad = priklady[vyber.value];
-  if (priklad) {
-    vypoved.value = priklad.vypoved;
-    dukaz.value = priklad.dukaz;
+picker.addEventListener("change", () => {
+  const example = examples[picker.value];
+  if (example) {
+    statement.value = example.statement;
+    evidence.value = example.evidence;
   }
-  zmena();
+  resetReview();
 });
-tlacitko.addEventListener("click", event => { if (event.detail > 1) event.preventDefault(); });
+submitButton.addEventListener("click", event => { if (event.detail > 1) event.preventDefault(); });
 
-formular.addEventListener("submit", async event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (aktualni) return;
-  const prazdne = [vypoved, dukaz].filter(pole => !pole.value.trim());
-  if (prazdne.length) {
-    prazdne.forEach(pole => pole.setAttribute("aria-invalid", "true"));
-    zobraz("chyba", "Chybí podklady", "Vyplňte výpověď svědka i důkaz.");
-    prazdne[0].focus();
+  if (activeRequest) return;
+  const emptyFields = [statement, evidence].filter(field => !field.value.trim());
+  if (emptyFields.length) {
+    emptyFields.forEach(field => field.setAttribute("aria-invalid", "true"));
+    showResult("error", "Missing case details", "Enter both a witness statement and a piece of evidence.");
+    emptyFields[0].focus();
     return;
   }
 
-  const vstup = { vypoved: vypoved.value, dukaz: dukaz.value };
-  const pozadavek = new AbortController();
-  aktualni = pozadavek;
-  pracuje(true);
-  zobraz("ceka", "Probíhá porovnání podkladů");
+  const input = { statement: statement.value, evidence: evidence.value };
+  const request = new AbortController();
+  activeRequest = request;
+  setBusy(true);
+  showResult("pending", "Comparing the two accounts…");
   try {
-    const odpoved = await fetch("/api/proverit", {
+    const response = await fetch("/api/assess", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(vstup), signal: pozadavek.signal
+      body: JSON.stringify(input), signal: request.signal
     });
-    const data = await odpoved.json();
-    if (aktualni !== pozadavek) return;
-    if (odpoved.ok) {
-      zobraz("hotovo", data.verdikt, data.vysvetleni, data.otazka);
-      zvyrazni("Výpověď svědka", vstup.vypoved, data.citaceVypoved);
-      zvyrazni("Důkaz", vstup.dukaz, data.citaceDukaz);
+    const data = await response.json();
+    if (activeRequest !== request) return;
+    if (response.ok) {
+      showResult("complete", data.verdict, data.explanation, data.question);
+      highlight("Witness statement", input.statement, data.statementQuote);
+      highlight("Evidence", input.evidence, data.evidenceQuote);
     } else {
-      zobraz("chyba", "Prověření se nezdařilo", data.chyba);
+      showResult("error", "Could not check the statement", data.error);
     }
-    vysledek.scrollIntoView({ block: "nearest" });
+    result.scrollIntoView({ block: "nearest" });
   } catch {
-    if (aktualni === pozadavek) zobraz("chyba", "Server neodpověděl", "Zkontrolujte, zda aplikace běží, a zkuste to znovu.");
+    if (activeRequest === request) showResult("error", "The server did not respond", "Check that the local app is running and try again.");
   } finally {
-    if (aktualni === pozadavek) { aktualni = null; pracuje(false); }
+    if (activeRequest === request) { activeRequest = null; setBusy(false); }
   }
 });

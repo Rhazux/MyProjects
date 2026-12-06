@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patchline · Classroom cabinet</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Patchline</h1>
+        <p>
+          Trace a classroom outlet through the cabinet. Move its patch lead to
+          try a different route.
+        </p>
+      </header>
+      <section class="cabinet" aria-label="Classroom cabinet">
+        <div class="rail">
+          <b>Classroom cabinet</b><span>Passive wiring</span>
+        </div>
+        <div class="schematic">
+          <svg
+            id="map"
+            viewBox="0 0 640 260"
+            role="img"
+            aria-label="Wall outlets, fixed runs, patch panel and switch. The selected route is listed below."
+          ></svg>
+        </div>
+        <div class="rail">
+          <span>Fixed runs · solid</span
+          ><span>Selected patch lead · double line</span>
+        </div>
+      </section>
+      <section class="bench">
+        <label>Wall outlet<select id="desk"></select></label>
+        <div>
+          <h2>Selected trace</h2>
+          <p id="trace" aria-live="polite"></p>
+        </div>
+      </section>
+      <div class="controls">
+        <button id="unplug">Unplug lead</button
+        ><label>Switch port<select id="port"></select></label
+        ><button id="attach">Connect lead</button
+        ><button id="reset">Restore classroom</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </main>
+  </body>
+</html>

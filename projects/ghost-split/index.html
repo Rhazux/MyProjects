@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ghost Split · Lap replay</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Ghost Split</h1>
+        <p>
+          Replay two laps at the same distance. Scrub through the crossing to
+          find the change of lead.
+        </p>
+      </header>
+      <section class="replay">
+        <div class="legend">
+          <b>Elapsed time</b><span>━ Lap A</span><span>┄ Lap B</span>
+        </div>
+        <svg
+          id="plot"
+          viewBox="0 0 640 235"
+          role="img"
+          aria-label="Elapsed time for each lap and shared distance cursor"
+        ></svg>
+        <div class="legend">
+          <b>Gap · B minus A</b><span>Above zero = B behind</span>
+        </div>
+        <svg
+          id="gap"
+          viewBox="0 0 640 110"
+          role="img"
+          aria-label="Signed time gap across the shared distance"
+        ></svg>
+        <label class="slider"
+          >Distance cursor<input type="range" id="cursor" step="any"
+        /></label>
+      </section>
+      <div class="readout">
+        <strong id="delta" aria-live="polite"></strong><span id="times"></span>
+      </div>
+      <div class="controls">
+        <label
+          >Distance (m)<input id="distance" type="number" step="any" /></label
+        ><label>Jump to sample<select id="sample"></select></label>
+      </div>
+      <p id="bounds"></p>
+      <details>
+        <summary>Replace lap data</summary>
+        <p>
+          Load a two-column CSV for either lap. Up to 2,000 samples and 128 KiB
+          per file.
+        </p>
+        <div class="controls">
+          <label class="picker"
+            >Lap A CSV<input
+              type="file"
+              id="lapA"
+              accept=".csv,text/csv" /></label
+          ><label class="picker"
+            >Lap B CSV<input type="file" id="lapB" accept=".csv,text/csv"
+          /></label>
+        </div>
+      </details>
+      <button id="reset">Restore example laps</button>
+      <p class="status" id="status" role="status"></p>
+    </main>
+  </body>
+</html>
