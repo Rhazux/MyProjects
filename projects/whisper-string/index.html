@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Whisper String · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-bench.css" />
+  </head>
+  <body style="--paper: #f3eadc; --ink: #413f39; --accent: #805735">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a><span>Harmonic bench</span>
+      </nav>
+      <header>
+        <h1>Whisper String</h1>
+        <p>
+          Rest a fingertip on a harmonic node, pull the string off its
+          centerline and let go. Watch the standing wave in slow motion and
+          listen to the same modes at pitch.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="Whisper String interactive drawing"
+          ></canvas>
+          <figcaption id="reading" aria-live="off"></figcaption>
+        </figure>
+        <aside>
+          <h2>Harmonic bench</h2>
+          <label
+            >Light touch<select id="node">
+              <option value="0">Open string</option>
+              <option value="2">Half length</option>
+              <option value="3">One third</option>
+              <option value="4">One quarter</option>
+              <option value="5">One fifth</option>
+            </select></label
+          ><label for="position"
+            >Plucking point <output id="positionOut"></output
+            ><input
+              type="range"
+              id="position"
+              min="5"
+              max="95"
+              step="1"
+              value="28" /></label
+          ><label for="pull"
+            >Pluck depth <output id="pullOut"></output
+            ><input
+              type="range"
+              id="pull"
+              min="0"
+              max="100"
+              step="1"
+              value="65" /></label
+          ><label for="pitch"
+            >Open pitch <output id="pitchOut"></output
+            ><input
+              type="range"
+              id="pitch"
+              min="70"
+              max="200"
+              step="1"
+              value="110" /></label
+          ><button id="pluck" class="primary">Pluck string</button
+          ><button id="audio">Enable sound</button
+          ><button id="wav">Save note WAV</button>
+          <p class="hint">
+            Grab the string and pull vertically, then release to pluck. Left and
+            Right on the focused drawing move the plucking point. Press Space to
+            release a note.
+          </p>
+          <div class="files">
+            <button id="save">Save drawing PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+    </main>
+    <script src="../../assets/studio.js"></script>
+    <script src="../../assets/discovery-nature.js"></script>
+    <script src="../../assets/hundred-bench.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -74,6 +74,31 @@ const discoveryLabs = [
   ["quake-desk", "nature", "#exhibit"],
   ["tile-treaty", "logic", "#exhibit"],
 ];
+const hundredLabs = [
+  ["torn-horizon", "atelier", "#exhibit"],
+  ["clutch-arcade", "bench", "#exhibit"],
+  ["letter-ladder", "puzzles", "#exhibit"],
+  ["spectral-score", "atelier", "#exhibit"],
+  ["compass-meadow", "bench", "#exhibit"],
+  ["patchwork-picross", "puzzles", "#exhibit"],
+  ["pop-up-parade", "atelier", "#exhibit"],
+  ["siphon-studio", "bench", "#exhibit"],
+  ["prefix-parade", "puzzles", "#exhibit"],
+  ["nib-foundry", "atelier", "#exhibit"],
+  ["thermal-tile", "bench", "#exhibit"],
+  ["door-number-three", "puzzles", "#exhibit"],
+  ["foley-footsteps", "atelier", "#exhibit"],
+  ["ballast-bay", "bench", "#exhibit"],
+  ["district-desk", "puzzles", "#exhibit"],
+  ["anamorphic-room", "atelier", "#exhibit"],
+  ["whisper-string", "bench", "#exhibit"],
+  ["market-match", "puzzles", "#exhibit"],
+  ["dither-quilt", "atelier", "#exhibit"],
+  ["gyro-grove", "bench", "#exhibit"],
+  ["lantern-crossing", "puzzles", "#exhibit"],
+  ["exquisite-relay", "atelier", "#exhibit"],
+  ["polar-parlor", "bench", "#exhibit"],
+];
 function option(name) {
   return process.argv
     .find((arg) => arg.startsWith("--" + name + "="))
@@ -162,13 +187,13 @@ async function photograph(page, slug, scene, exercise) {
 async function gallery(context) {
   const page = await context.newPage();
   await page.goto(new URL("index.html", base).href);
-  assert.equal(await page.locator(".card").count(), 77);
+  assert.equal(await page.locator(".card").count(), 100);
   await page.goto(new URL("index.html?latest=1", base).href);
   assert.equal(await page.locator("#latest").isChecked(), true);
-  assert.equal(await page.locator("article:visible").count(), 20);
+  assert.equal(await page.locator("article:visible").count(), 23);
   await page.locator("[data-group=Play]").click();
-  assert.equal(await page.locator("article:visible").count(), 4);
-  await page.locator("#search").fill("tangle");
+  assert.equal(await page.locator("article:visible").count(), 5);
+  await page.locator("#search").fill("letter ladder");
   const item = page.locator("article:visible a");
   assert.equal(await item.count(), 1);
   await item.click();
@@ -189,6 +214,7 @@ async function main() {
         ["workshops", "expansion", workshops],
         ["motion", "motion", motionLabs],
         ["discovery", "discovery", discoveryLabs],
+        ["hundred", "hundred", hundredLabs],
       ];
       const selected = suites
         .filter(
@@ -220,14 +246,21 @@ async function main() {
         p.setDefaultTimeout(7500);
         try {
           await p.goto(new URL("projects/" + slug + "/index.html", base).href);
+          if (prefix === "hundred") {
+            assert.equal(
+              await p.getByRole("slider", { name: /\S/ }).count(),
+              await p.getByRole("slider").count(),
+              slug + " should name every slider for assistive technology",
+            );
+          }
           const exercise = require("./" + prefix + "-" + group + ".cjs");
           if (capture && width === 1100)
             await photograph(p, slug, scene, exercise);
           const downloads = [];
-          if (prefix === "discovery")
-            p.on("download", (file) => downloads.push(file));
+          const checkDownloads = prefix === "discovery" || prefix === "hundred";
+          if (checkDownloads) p.on("download", (file) => downloads.push(file));
           await exercise(p, slug);
-          if (prefix === "discovery") {
+          if (checkDownloads) {
             assert.ok(downloads.length, slug + " should export a creation");
             for (const file of downloads)
               await require("./discovery-export.cjs")(p, file);

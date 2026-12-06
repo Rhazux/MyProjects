@@ -26,6 +26,7 @@ node projects/alibi-pod-lupou/node_modules/playwright/cli.js install chromium
 node tests/portfolio-browser.cjs
 node tests/studio-browser.cjs
 node tests/workshops-browser.cjs
+node tests/hundred-touch.cjs
 node tests/visual-feedback.cjs
 node tests/new-scene-feedback.cjs
 ```
@@ -33,4 +34,4 @@ node tests/new-scene-feedback.cjs
 Pass `--screenshots` to refresh example images or `--channel=chrome` to use an installed Chrome. See the [Alibi setup and regression commands](../projects/alibi-pod-lupou/README.md) for the existing application.
 
 The root [browser gallery](../index.html) links to every playable entry. After changing one, run the browser suites with `--screenshots` and inspect the resulting pictures. The studio suite also renders the WebP tiles. The static Alibi edition uses local examples. The station board runs alongside the Python CLI. Build a portable copy from the repository root with `py -3 scripts/build_gallery.py <new-folder>`. Open the resulting `index.html` to try the same assets offline. The `gh-pages` publishing branch contains only the generated static files.
-The workshop suite exercises the three twenty-project collections on 360 px and desktop viewports. Run `node tests/workshops-browser.cjs --collection=discovery --screenshots` to rebuild only the newest workshop previews. Pass `--base=<URL or directory>` to exercise a packaged or published copy. The visual feedback suites compare screenshots of the work surfaces before and after interaction. For time-based actions they also check distinct frames during playback. The glider regression covers an early first animation timestamp, relaunch during flight and the final landing position.
+The workshop suite exercises all four workshop collections on 360 px and desktop viewports. Run `node tests/workshops-browser.cjs --collection=hundred --screenshots` to rebuild only the newest workshop previews. Pass `--base=<URL or directory>` to exercise a packaged or published copy. The visual feedback suites compare screenshots of the work surfaces before and after interaction. For time-based actions they also check distinct frames during playback. The glider regression covers an early first animation timestamp, relaunch during flight and the final landing position.

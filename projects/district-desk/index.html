@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>District Desk · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-logic.css" />
+    <link rel="stylesheet" href="../../assets/hundred-puzzles.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-logic.js"></script>
+    <script defer src="../../assets/hundred-puzzles.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #eaeadd; --ink: #284746; --accent: #984e32">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>District Desk</h1>
+        <p>
+          Redraw the four wards of fictional Reedwater. Keep each boundary
+          connected while you watch the same neighborhood ballots produce
+          different seat totals.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <svg
+            id="exhibit"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 760 450"
+            role="img"
+            aria-label="A harbor town drawn as colored blocks with district boundaries, ballot marks and a four-ward validation ledger"
+            tabindex="0"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Ward pencils</legend>
+            <label
+              >District pencil<select id="ward">
+                <option value="0">A · Wharf</option>
+                <option value="1">B · Hill</option>
+                <option value="2">C · Mill</option>
+                <option value="3">D · Green</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="stripes">Street wards</button
+              ><button id="blocks">Block wards</button>
+            </div>
+            <div class="row">
+              <button id="undo">Undo stroke</button
+              ><button id="votes">Hide ballots</button>
+            </div>
+            <label>Precinct<select id="cell"></select></label
+            ><button id="assign" class="primary">Assign precinct</button>
+            <p class="hint">
+              Paint the map by dragging. Each precinct has ten residents. Each
+              ward needs sixty residents and an edge-connected boundary.
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Notebook</legend>
+            <div class="row">
+              <button id="save">Save drawing SVG</button
+              ><button id="reset">Reset</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

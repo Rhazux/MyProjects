@@ -1,0 +1,28 @@
+.desk aside select,
+.desk aside input {
+  max-width: 100%;
+  min-width: 0;
+}
+.desk aside input[type="text"] {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.row.wrap {
+  flex-wrap: wrap;
+}
+#exhibit {
+  touch-action: manipulation;
+  user-select: none;
+}
+#exhibit [data-act] {
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 600px) {
+  .desk aside {
+    scroll-margin: 20px;
+  }
+}

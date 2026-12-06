@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exquisite Relay · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-atelier.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="../../assets/hundred-atelier.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--ink: #503b46; --paper: #f4e3d5; --accent: #965657">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Exquisite Relay</h1>
+        <p>
+          Pass a folded drawing between three hands. Only the join marks peek
+          through the paper until you unfold the creature.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            role="img"
+            aria-label="A three-part folded-paper creature with a copper fox head, a striped waistcoat and bird feet on an illustrated desk"
+            aria-describedby="instruction"
+            tabindex="0"
+          ></canvas>
+          <figcaption id="instruction">
+            On an open panel, drag to draw. With the sheet focused, position the
+            hand with arrows and hold a line between two presses of Space. Pass
+            the sheet to conceal the finished part.
+          </figcaption>
+        </figure>
+        <aside>
+          <h2>Folded sheet</h2>
+          <button type="button" id="new">New folded creature</button>
+          <button type="button" id="pass">Pass the sheet</button>
+          <button type="button" id="reveal">Unfold creature</button>
+          <button type="button" id="refold">Refold to head</button>
+          <h2>Panel tools</h2>
+          <label for="ink"
+            >Drawing ink<select id="ink">
+              <option value="#384849">Juniper</option>
+              <option value="#af5858">Rose</option>
+              <option value="#356d82">Blue</option>
+              <option value="#a17a3c">Ochre</option>
+            </select></label
+          >
+          <label for="width"
+            >Pen width <output id="widthOut"></output
+            ><input id="width" type="range" min="2" max="12" value="5"
+          /></label>
+          <button type="button" id="stamp">Try a printed part</button>
+          <button type="button" id="undo">Undo panel stroke</button>
+          <div class="files">
+            <button id="save">Save creature PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>
