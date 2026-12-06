@@ -1,0 +1,36 @@
+:root {
+  --ground: #f4e3d7;
+  --text: #462a30;
+  --paper: #fff1df;
+  --line: #a28178;
+  --accent: #833749;
+  --on-accent: #fff6e6;
+}
+main {
+  width: min(1120px, 100%);
+}
+h1 {
+  font-style: italic;
+}
+#surface {
+  border-radius: 16px;
+  box-shadow: 0 12px 25px #57313b29;
+}
+fieldset {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0 11px;
+}
+fieldset:disabled {
+  opacity: 0.64;
+}
+#cutting {
+  background: #ffefdbaa;
+  border: 1px dashed #ae8e7c;
+  padding: 9px 13px;
+}
+#reading {
+  font:
+    italic 1.05rem Georgia,
+    serif;
+}

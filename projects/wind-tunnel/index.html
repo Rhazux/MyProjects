@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wind Tunnel · MyProjects</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Wind Tunnel</h1>
+        <p>
+          Release smoke upstream of a shape. Change its silhouette and watch the
+          streamlines separate around it and meet downstream.
+        </p>
+      </header>
+      <div class="frame">
+        <svg
+          id="exhibit"
+          viewBox="0 0 640 352"
+          aria-label="Smoke traces inside a horizontal test chamber"
+        ></svg>
+        <div class="scale">
+          <span>INLET →</span><span id="readout"></span><span>→ OUTLET</span>
+        </div>
+      </div>
+      <div class="bench">
+        <section>
+          <h2>Test article</h2>
+          <div class="toolbar">
+            <label
+              >Profile<select id="shape">
+                <option>Airfoil</option>
+                <option>Lens</option>
+                <option>Bluff block</option>
+              </select></label
+            ><label
+              >Incidence <output id="deg"></output
+              ><input type="range" min="-35" max="35" value="0" id="angle"
+            /></label>
+          </div>
+          <div class="toolbar">
+            <button id="sketch" aria-pressed="false">Draw a profile</button
+            ><button id="restore">Reset chamber</button>
+          </div>
+          <details>
+            <summary>Enter polygon vertices</summary>
+            <label
+              >Ordered x,y pairs in chamber units<textarea
+                id="vertices"
+                rows="3"
+              ></textarea></label
+            ><button id="apply">Use these vertices</button>
+          </details>
+        </section>
+        <section>
+          <h2>Smoke rake</h2>
+          <p class="note">
+            Tap the chamber to release a filament, or enter its starting point.
+            Colour marks the local flow speed relative to the inlet.
+          </p>
+          <div class="row">
+            <label
+              >Start X<input
+                id="px"
+                type="number"
+                min="2"
+                max="620"
+                value="28" /></label
+            ><label
+              >Start Y<input id="py" type="number" min="3" max="348" value="98"
+            /></label>
+          </div>
+          <div class="toolbar">
+            <button id="release">Release filament</button
+            ><button id="undo">Remove last</button
+            ><button id="save">Save flow plate</button>
+          </div>
+        </section>
+      </div>
+      <p class="reading" role="status" id="status"></p>
+      <p class="note">
+        An idealised two-dimensional flow study. The chamber models a steady,
+        inviscid field. It does not predict drag, turbulence or stall.
+      </p>
+    </main>
+  </body>
+</html>

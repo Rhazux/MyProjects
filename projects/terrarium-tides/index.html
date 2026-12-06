@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terrarium Tides</title>
+    <link rel="stylesheet" href="../../assets/play-fields.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="../../index.html">← Playground</a>
+      <header>
+        <h1>Terrarium Tides</h1>
+        <p>
+          Plant a closed glass garden. Give it water, draw the shade, and watch
+          small choices spread from one pocket of soil to the next.
+        </p>
+      </header>
+      <div class="desk">
+        <section aria-label="Workspace">
+          <div class="scene">
+            <svg
+              class="stage"
+              id="stage"
+              viewBox="0 0 800 440"
+              tabindex="0"
+              role="group"
+              aria-label="Glass terrarium with seven planting pockets. Select a bed by tapping it or using the bed menu."
+            ></svg>
+            <div class="strip">
+              <output id="readout"></output><span id="detail"></span>
+            </div>
+          </div>
+          <div
+            class="under"
+            id="journal"
+            aria-label="Recent observations"
+          ></div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Sowing tray</legend>
+            <label for="bed">Soil pocket</label
+            ><select id="bed"></select
+            ><label for="species">Seed packet</label
+            ><select id="species">
+              <option value="moss">Cushion moss</option>
+              <option value="fern">Lace fern</option>
+              <option value="succulent">Rosette succulent</option>
+            </select>
+            <div class="row">
+              <button id="sow" class="primary">Sow seed</button
+              ><button id="lift">Lift plant</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Glasshouse climate</legend>
+            <label for="light"
+              >Daily light <output id="lightOut"></output></label
+            ><input id="light" type="range" min="0" max="10" value="6" />
+            <div class="row">
+              <button id="mist">Mist soil</button
+              ><button id="day" class="primary">Advance day</button
+              ><button id="week">Grow a week</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Field notes</legend>
+            <p class="note">
+              Moss likes damp shade. Ferns favour filtered light. Rosettes
+              prefer brighter, drier soil. Mature plants can colonise the pocket
+              next door.
+            </p>
+            <div class="row">
+              <button id="export">Save diary CSV</button
+              ><button id="reset">Restore garden</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Switchback Yard · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/workshop.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Switchback Yard</h1>
+        <p>
+          Two stub sidings, one shunter. Build the outbound freight train in the
+          order on the manifest.
+        </p>
+      </header>
+      <div class="dispatch">
+        <div class="ticket">
+          <label
+            >Freight order
+            <select id="job">
+              <option>Harbour mail</option>
+              <option>Foundry shift</option>
+              <option>Overnight freight</option>
+            </select></label
+          >
+          <p>Outbound manifest <strong id="target"></strong></p>
+          <p id="measure" class="measure"></p>
+        </div>
+        <svg
+          id="exhibit"
+          class="board"
+          viewBox="0 0 760 355"
+          role="img"
+          aria-label="Four live yard tracks and their wagons"
+        ></svg>
+        <div class="commands" id="commands"></div>
+        <div class="tools extras">
+          <button id="hint">Signal a hint</button
+          ><button id="undo">Undo last move</button
+          ><button id="reset">Restart job</button
+          ><button id="save">Export shunting log</button>
+        </div>
+        <details>
+          <summary>Write a custom manifest</summary>
+          <p>
+            Use each wagon exactly once, in any order. Choose two to six letters
+            starting at A. The incoming wagons arrive alphabetically.
+          </p>
+          <form id="custom">
+            <label
+              >Outbound order
+              <input id="order" maxlength="24" value="B A D C" /></label
+            ><button>Open custom job</button>
+          </form>
+        </details>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+:root {
+  --ground: #e9dfcc;
+  --paper: #faf2e1;
+  --text: #332b21;
+  --line: #937a59;
+  --accent: #793b22;
+  --on-accent: #fff8e8;
+}
+body {
+  background: linear-gradient(120deg, #f7efdf, #d9c9b3);
+}
+figure svg {
+  border-radius: 48% 48% 12px 12px / 6% 6% 12px 12px;
+  box-shadow: 0 12px 26px #493b2525;
+}
+fieldset {
+  background: #fff8e960;
+}
+#volume {
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+}

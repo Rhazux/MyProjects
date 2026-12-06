@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shadow Theatre</title>
+    <link rel="stylesheet" href="../../assets/play-fields.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="../../index.html">← Playground</a>
+      <header>
+        <h1>Shadow Theatre</h1>
+        <p>
+          Take the rods of a paper hare. Pose its jointed limbs against the
+          lantern, pin a gesture to the reel, and perform your own shadow play.
+        </p>
+      </header>
+      <div class="desk">
+        <section aria-label="Workspace">
+          <div class="scene">
+            <svg
+              class="stage"
+              id="stage"
+              viewBox="0 0 800 440"
+              tabindex="0"
+              role="group"
+              aria-label="A paper hare on a lit stage. Drag either paw or hind foot to bend its two linked joints."
+            ></svg>
+            <div class="strip">
+              <output id="readout"></output><span id="detail"></span>
+            </div>
+          </div>
+          <div id="reel" class="under row" aria-label="Recorded poses"></div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Puppet rods</legend>
+            <label for="limb">Working rod</label
+            ><select id="limb">
+              <option value="armL">Left paw</option>
+              <option value="armR">Right paw</option>
+              <option value="legL">Left foot</option>
+              <option value="legR">Right foot</option></select
+            ><label for="upper">First hinge <output id="first"></output></label
+            ><input
+              id="upper"
+              type="range"
+              min="-165"
+              max="165"
+              value="0"
+            /><label for="lower"
+              >Second hinge <output id="second"></output></label
+            ><input
+              id="lower"
+              type="range"
+              min="-145"
+              max="145"
+              value="0"
+            /><label for="ear">Ear tilt <output id="earOut"></output></label
+            ><input id="ear" type="range" min="-45" max="45" value="0" />
+          </fieldset>
+          <fieldset>
+            <legend>Gesture reel</legend>
+            <div class="row">
+              <button id="add" class="primary">Pin new pose</button
+              ><button id="replace">Replace selected</button
+              ><button id="delete">Remove selected</button>
+            </div>
+            <label for="duration">Beat length</label
+            ><select id="duration">
+              <option value="400">Quick · 0.4 s</option>
+              <option value="800" selected>Walking · 0.8 s</option>
+              <option value="1400">Adagio · 1.4 s</option>
+            </select>
+            <div class="row">
+              <button id="play" class="primary">Perform loop</button
+              ><button id="reset">Restore bow</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Take the show home</legend>
+            <p class="note">
+              Select a pose below the stage to work on a copy. Pin or replace it
+              when ready. Save a looping SVG to play in a browser.
+            </p>
+            <button id="export">Save animated SVG</button>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

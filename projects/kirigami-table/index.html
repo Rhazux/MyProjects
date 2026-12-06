@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kirigami Table · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/craft-materials.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../index.html">← Playground</a>
+        <h1>Kirigami Table</h1>
+        <p>
+          Fold one sector, notch its creased edge, and open the sheet into a
+          cut-paper rosette.
+        </p>
+      </header>
+      <div class="workspace">
+        <figure>
+          <svg
+            id="surface"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 640 480"
+            role="img"
+            aria-label="Cut-paper sheet on a dark cutting mat"
+          ></svg>
+          <figcaption id="caption"></figcaption>
+        </figure>
+        <aside class="bench">
+          <fieldset>
+            <legend>Paper</legend>
+            <label
+              >Rotational repeats<select id="order">
+                <option value="5">Five</option>
+                <option value="6" selected>Six</option>
+                <option value="8">Eight</option>
+                <option value="10">Ten</option>
+              </select></label
+            ><label
+              >Outer trim<select id="trim">
+                <option value="crown">Crown points</option>
+                <option value="petal">Lobed petal</option>
+                <option value="round">Round</option>
+              </select></label
+            ><label
+              >Stock<select id="stock">
+                <option value="#f6e2b9">Ivory mulberry</option>
+                <option value="#ed9d8e">Coral tissue</option>
+                <option value="#b6dbd0">Jade vellum</option>
+              </select></label
+            ><button class="primary" id="fold">Fold to cut</button>
+          </fieldset>
+          <fieldset id="cutting">
+            <legend>Scissors</legend>
+            <label
+              >Folded edge<select id="edge">
+                <option value="left">Straight crease</option>
+                <option value="right">Angled crease</option>
+              </select></label
+            ><label
+              >Notch profile<select id="type">
+                <option value="kite">Kite</option>
+                <option value="petal">Petal</option>
+                <option value="steps">Steps</option>
+              </select></label
+            ><label
+              >From centre <output id="where"></output
+              ><input
+                id="position"
+                type="range"
+                min="14"
+                max="86"
+                value="55" /></label
+            ><label
+              >Cut depth <output id="how"></output
+              ><input
+                id="depth"
+                type="range"
+                min="12"
+                max="83"
+                value="58" /></label
+            ><button id="cut">Snip folded edge</button>
+          </fieldset>
+          <div class="buttons">
+            <button id="undo">Undo snip</button
+            ><button id="blank">Uncut sheet</button
+            ><button id="reset">Restore rosette</button>
+          </div>
+          <p id="reading" class="readout"></p>
+          <button id="save">Download paper SVG</button>
+        </aside>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

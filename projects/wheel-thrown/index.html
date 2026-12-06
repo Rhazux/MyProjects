@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wheel Thrown · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/craft-materials.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../index.html">← Playground</a>
+        <h1>Wheel Thrown</h1>
+        <p>
+          Pull the clay from foot to lip, turn it under the studio light, and
+          take a drawing of your vessel.
+        </p>
+      </header>
+      <div class="workspace">
+        <figure>
+          <svg
+            id="surface"
+            viewBox="0 0 640 480"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Clay vessel on a pottery wheel with seven adjustable profile stations"
+          ></svg>
+          <figcaption>
+            Drag a brass point inward or outward. The opposite wall follows the
+            wheel.
+          </figcaption>
+        </figure>
+        <aside class="bench">
+          <fieldset>
+            <legend>Clay profile</legend>
+            <label
+              >Form<select id="form">
+                <option value="jar">Honey jar</option>
+                <option value="bowl">Breakfast bowl</option>
+                <option value="flask">Ripple flask</option>
+              </select></label
+            ><label>Working station<select id="station"></select></label
+            ><label
+              >Radius <output id="measure"></output
+              ><input type="range" id="radius" min="14" max="140" step="1"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Surface</legend>
+            <label
+              >Glaze<select id="glaze">
+                <option value="amber">Amber ash</option>
+                <option value="jade">Celadon</option>
+                <option value="plum">Mulberry</option>
+              </select></label
+            >
+            <div class="buttons">
+              <button id="turn">Turn wheel</button
+              ><button id="reset">Restore form</button>
+            </div>
+          </fieldset>
+          <p id="volume" class="readout"></p>
+          <button class="primary" id="save">Download vessel SVG</button>
+        </aside>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

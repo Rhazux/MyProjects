@@ -25,8 +25,10 @@ npm ci --prefix projects/alibi-pod-lupou
 node projects/alibi-pod-lupou/node_modules/playwright/cli.js install chromium
 node tests/portfolio-browser.cjs
 node tests/studio-browser.cjs
+node tests/workshops-browser.cjs
 ```
 
 Pass `--screenshots` to refresh example images or `--channel=chrome` to use an installed Chrome. See the [Alibi setup and regression commands](../projects/alibi-pod-lupou/README.md) for the existing application.
 
-The root [browser gallery](../index.html) links to every playable entry. After changing one, run both browser suites with `--screenshots` and inspect the resulting pictures. The studio suite also renders the WebP tiles. The static Alibi edition uses local examples. The station board runs alongside the Python CLI. Build a portable copy from the repository root with `py -3 scripts/build_gallery.py <new-folder>`. Open the resulting `index.html` to try the same assets offline. The `gh-pages` publishing branch contains only the generated static files.
+The root [browser gallery](../index.html) links to every playable entry. After changing one, run the browser suites with `--screenshots` and inspect the resulting pictures. The studio suite also renders the WebP tiles. The static Alibi edition uses local examples. The station board runs alongside the Python CLI. Build a portable copy from the repository root with `py -3 scripts/build_gallery.py <new-folder>`. Open the resulting `index.html` to try the same assets offline. The `gh-pages` publishing branch contains only the generated static files.
+The workshop suite exercises all twenty recent additions on a 360 px and a desktop viewport. Use `node tests/workshops-browser.cjs --screenshots` to rebuild their gallery previews. Pass `--base=<URL or directory>` to exercise a packaged or published copy.

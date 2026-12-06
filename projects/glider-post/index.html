@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glider Post</title>
+    <link rel="stylesheet" href="../../assets/play-fields.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="../../index.html">← Playground</a>
+      <header>
+        <h1>Glider Post</h1>
+        <p>
+          Crease a paper glider, pull back at the launch post and release.
+          Compare three flight paths across the orchard.
+        </p>
+      </header>
+      <div class="desk">
+        <section aria-label="Workspace">
+          <div class="scene">
+            <svg
+              class="stage"
+              id="stage"
+              viewBox="0 0 800 440"
+              tabindex="0"
+              role="group"
+              aria-label="Flight field. Drag back and down then release to launch, or use the launch settings."
+            ></svg>
+            <div class="strip">
+              <output id="readout"></output><span id="detail"></span>
+            </div>
+          </div>
+          <div id="log" class="under" aria-label="Recent landings"></div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Folding desk</legend>
+            <label for="fold">Wing crease</label
+            ><select id="fold">
+              <option value="dart">Narrow dart</option>
+              <option value="glider" selected>Wide glider</option>
+              <option value="swept">Swept wing</option></select
+            ><label for="trim"
+              >Elevator trim <output id="trimOut"></output></label
+            ><input id="trim" type="range" min="-4" max="4" value="0" />
+          </fieldset>
+          <fieldset>
+            <legend>Launch post</legend>
+            <label for="angle"
+              >Throw angle <output id="angleOut"></output></label
+            ><input id="angle" type="range" min="0" max="60" value="19" /><label
+              for="power"
+              >Release speed <output id="powerOut"></output></label
+            ><input id="power" type="range" min="4" max="16" value="10" />
+            <div class="row">
+              <button id="throw" class="primary">Launch glider</button
+              ><button id="finish">Skip to landing</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Flight log</legend>
+            <p class="note">
+              Land in the grove between the two flags. A dashed line forecasts
+              your next throw.
+            </p>
+            <div class="row">
+              <button id="export">Save flight CSV</button
+              ><button id="reset">Restore field</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

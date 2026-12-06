@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Overtone Glass · MyProjects</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Overtone Glass</h1>
+        <p>
+          Circle a rim to make the glass sing. Pour water into each vessel to
+          tune a small glass ensemble.
+        </p>
+      </header>
+      <svg
+        id="exhibit"
+        viewBox="0 0 760 325"
+        role="group"
+        aria-label="Four glass instruments on a walnut shelf"
+      ></svg>
+      <div class="console">
+        <section>
+          <h2>At the rim</h2>
+          <div class="toolbar" id="picker"></div>
+          <label
+            >Fill level <output id="measure"></output
+            ><input type="range" id="fill" min="0" max="100" /></label
+          ><button id="sustain">Hold to sing</button>
+          <p class="note">
+            Select a glass, then circle its rim with a finger or mouse. You can
+            also hold the button with Space.
+          </p>
+        </section>
+        <section>
+          <h2>Performance tape</h2>
+          <p id="score"></p>
+          <div class="toolbar">
+            <button id="record">Record new take</button
+            ><button id="listen">Play take</button
+            ><button id="save">Export WAV</button>
+          </div>
+          <div class="toolbar"><button id="reset">Restore quartet</button></div>
+          <p class="reading" id="status" role="status"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
