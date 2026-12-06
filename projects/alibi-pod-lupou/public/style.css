@@ -41,6 +41,15 @@
   background: var(--paper);
 }
 * { box-sizing: border-box; }
+.back{display:inline-block;margin-top:12px;color:#344c39;font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+[hidden]{display:none!important}
+#sampleVerdict{color:#344c39;background:#fff9e8;border:1px solid #9c9b82}
+#sampleVerdict:disabled{opacity:.55;cursor:default}
+.actions{flex-wrap:wrap}
+.result[data-state="complete"]{box-shadow:0 12px 25px -20px #342f20}
+#result[data-state="complete"] .seal{background:#e5efdc;border:3px double #6f8666}
+.intro h1 em{background:linear-gradient(transparent 85%,#d1d9bf 85%)}
+
 body {
   margin: 0;
   background-image: url("paper.png");

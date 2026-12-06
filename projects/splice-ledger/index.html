@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="core.js"></script>
     <script defer src="app.js"></script>
-  </head>
+  <link rel="stylesheet" href="../../assets/navigation.css"></head>
   <body>
-    <main>
+    <main><a class="gallery-return" href="../../index.html">← Playground</a>
       <header>
         <h1>Splice Ledger</h1>
         <p>
@@ -31,7 +31,7 @@
           <path id="peaks" stroke="#a1e5d7" fill="none" stroke-width="1" />
           <path id="edges" stroke="#ffd389" stroke-width="2" />
         </svg>
-        <div class="strip"><span>0 s</span><span id="length"></span></div>
+        <div class="strip"><span id="origin">0 s</span><span id="length"></span></div>
       </section>
       <div class="markers">
         <section>
@@ -54,7 +54,7 @@
       </div>
       <p id="selection" aria-live="polite"></p>
       <div class="controls">
-        <button id="play">Audition selection</button
+        <button id="zoom">Zoom to selection</button><button id="play">Audition selection</button
         ><button id="stop" disabled>Stop</button
         ><button id="save">Export PCM WAV</button>
       </div>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f0ead7" />
+    <title>Bearing Book</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <div>
+          <h1>Bearing Book</h1>
+          <p>
+            Take two sightings on a fictional survey map. Move the stations or
+            change a bearing to see where the rays meet.
+          </p>
+        </div>
+      </header>
+      <div class="survey">
+        <section class="mapcase">
+          <svg
+            id="map"
+            viewBox="0 0 600 420"
+            role="img"
+            aria-label="Survey map with two measured bearings"
+          ></svg>
+          <p class="note">
+            Click the map to move the selected station. Coordinates are also
+            editable below.
+          </p>
+        </section>
+        <aside class="panel stack">
+          <label
+            >Station<select id="station">
+              <option>A · West cairn</option>
+              <option>B · East cairn</option>
+            </select></label
+          >
+          <div class="controls">
+            <label
+              >Easting (m)<input
+                id="east"
+                type="number"
+                min="0"
+                max="120"
+                step="1" /></label
+            ><label
+              >Northing (m)<input
+                id="north"
+                type="number"
+                min="0"
+                max="84"
+                step="1"
+            /></label>
+          </div>
+          <label
+            >Bearing, clockwise from north<input
+              id="angle"
+              type="range"
+              min="0"
+              max="359"
+              step=".5" /></label
+          ><output id="degrees"></output
+          ><label
+            ><input id="envelope" type="checkbox" checked /> Show ±1°
+            sightings</label
+          >
+          <p class="readout" id="fix"></p>
+          <div class="controls">
+            <button id="save">Export survey SVG</button
+            ><button id="reset">Restore cairns</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </body>
+</html>

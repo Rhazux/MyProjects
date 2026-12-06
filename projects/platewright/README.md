@@ -19,3 +19,5 @@ Use **Add plate size** or **Remove** to match your rack. Count collars or any ot
 Try a 100 kg target with a 20 kg bar, one 25 kg pair and two 20 kg pairs. The first 25 kg plate would leave an unfillable gap. Two 20 kg plates per side give the exact total. The solver searches reachable one-sleeve sums in integer quarter-kilograms. For each pair it visits sums in descending order so that pair can enter a load only once. Equal totals favour fewer plates, then the larger plate at the first difference.
 
 From the repository root, `node --test projects/platewright/core.test.cjs` runs the rule checks with Node.js 24.
+
+Use **Load 25 / 20 kg rack** to open the second inventory and see the two-pair solution immediately.

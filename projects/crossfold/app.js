@@ -28,6 +28,67 @@ for (let i = 0; i < 9; i++) {
   el("cells").append(btn);
 }
 function draw() {
+  const preview = el("solid");
+  preview.replaceChildren();
+  const projectPoint = (x, y, z) => [
+    110 + (x - y) * 23,
+    92 + (x + y) * 8 - z * 19,
+  ];
+  function face(points, fill) {
+    const n = document.createElementNS(preview.namespaceURI, "polygon");
+    n.setAttribute(
+      "points",
+      points.map((p) => projectPoint(...p).join(",")).join(" "),
+    );
+    n.setAttribute("fill", fill);
+    n.setAttribute("stroke", "#496882");
+    n.setAttribute("stroke-width", ".7");
+    preview.append(n);
+  }
+  for (let x = 0; x < 3; x++)
+    for (let y = 0; y < 3; y++)
+      face(
+        [
+          [x, y, 0],
+          [x + 1, y, 0],
+          [x + 1, y + 1, 0],
+          [x, y + 1, 0],
+        ],
+        "#e2e8eb",
+      );
+  const blocks = [...game.cells]
+    .map((k) => Array.from(k, Number))
+    .sort((a, b) => a[2] - b[2] || a[0] - a[1] - (b[0] - b[1]));
+  for (const [x, worldY, z] of blocks) {
+    const y = 2 - worldY;
+    face(
+      [
+        [x + 1, y, z],
+        [x + 1, y + 1, z],
+        [x + 1, y + 1, z + 1],
+        [x + 1, y, z + 1],
+      ],
+      "#527997",
+    );
+    face(
+      [
+        [x, y + 1, z],
+        [x + 1, y + 1, z],
+        [x + 1, y + 1, z + 1],
+        [x, y + 1, z + 1],
+      ],
+      "#709eb3",
+    );
+    face(
+      [
+        [x, y, z + 1],
+        [x + 1, y, z + 1],
+        [x + 1, y + 1, z + 1],
+        [x, y + 1, z + 1],
+      ],
+      "#b4d7da",
+    );
+  }
   const current = project(game.cells);
   el("level").textContent =
     "Drawing " +

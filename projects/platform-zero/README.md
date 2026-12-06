@@ -34,3 +34,7 @@ Each UTF-8 CSV row has a unique service ID, arrival and departure in 24-hour `HH
 All platforms serve all trains. Occupancy starts at arrival and ends immediately before departure plus turnaround. The scheduler processes arrivals in order, sorting equal arrivals by service ID. Two heaps track release times and free platform numbers. It reuses the lowest available number. A new platform is necessary only when every allocated platform is occupied at that arrival. The reported peak lists the simultaneous occupants and witnesses the minimum.
 
 Run `py -3 -B -m unittest discover -s projects/platform-zero` from the repository root to verify shared boundaries, turnaround, invalid CSV and deterministic output.
+
+## Browser station board
+
+Open `index.html` in this folder to edit the timetable, change the turnaround and export its platform allocation as JSON. With Elm, Birch and Ash, increasing turnaround from 0 to 1 minute changes the minimum from two platforms to three. Invalid rows retain the last valid diagram. The original CLI remains available for full CSV imports.

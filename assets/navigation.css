@@ -1,0 +1,24 @@
+.gallery-return {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: inherit;
+  text-decoration: none;
+  font:
+    600 0.8rem/1.4 "Segoe UI",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.015em;
+}
+.gallery-return:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gallery-return:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media print {
+  .gallery-return {
+    display: none;
+  }
+}

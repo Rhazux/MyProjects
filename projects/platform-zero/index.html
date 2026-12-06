@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Platform Zero · Station board</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <h1>Platform Zero</h1>
+        <p>
+          Edit the station timetable and see which trains can share a platform.
+        </p>
+      </header>
+      <section class="board">
+        <h2>Platform occupancy</h2>
+        <p id="count" class="readout"></p>
+        <div id="lanes"></div>
+        <p id="peak"></p>
+      </section>
+      <div class="split">
+        <section class="panel">
+          <h2>Service day</h2>
+          <div id="rows"></div>
+          <div class="controls">
+            <button id="add">Add service</button
+            ><button id="reset">Restore timetable</button>
+          </div>
+        </section>
+        <section class="panel stack">
+          <label
+            >Turnaround (minutes)<input
+              id="delay"
+              type="number"
+              min="0"
+              max="120"
+              value="0"
+          /></label>
+          <p class="note">
+            The platform is available once the train and its turnaround time
+            have cleared. Trains run within one service day.
+          </p>
+          <button id="export">Export allocation JSON</button>
+        </section>
+      </div>
+      <p role="status" id="status"></p>
+    </main>
+  </body>
+</html>

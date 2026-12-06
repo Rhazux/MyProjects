@@ -11,9 +11,17 @@ const examples = {
   time: { ...original, statement: "I left the library at 6:20 p.m." }
 };
 let activeRequest = null;
+const sampleButton=byId("sampleVerdict");
+function sampleCase(){return caseRecords.find(c=>c.input.statement===statement.value && c.input.evidence===evidence.value);}
+function showAssessment(data, input){showResult("complete", data.verdict, data.explanation, data.question);highlight("Witness statement",input.statement,data.statementQuote);highlight("Evidence",input.evidence,data.evidenceQuote);}
+function controls(){const sample=sampleCase();sampleButton.disabled=!sample||!!activeRequest;submitButton.hidden=!window.alibiLiveServer;if(!window.alibiLiveServer){byId("method").textContent=sample?"This example verdict is bundled and runs offline.":"Choose a library case to read its verdict. Custom assessments use the local server.";}}
+sampleButton.onclick=()=>{const c=sampleCase();if(!c)return;showAssessment(c.response,c.input);byId("heading-verdict").textContent="Example verdict";result.scrollIntoView({block:"nearest"});};
+controls();
+if(!window.alibiLiveServer){const link=document.createElement("a");link.href="../../../index.html";link.className="back";link.textContent="← Playground";document.querySelector("main").prepend(link);}
 
 function showResult(state, heading, explanation = "", question = "") {
   result.dataset.state = state;
+  byId("heading-verdict").textContent="Verdict";
   byId("verdict").textContent = heading;
   byId("explanation").textContent = explanation;
   byId("explanation").hidden = !explanation;
@@ -39,6 +47,7 @@ function highlight(title, text, quotes) {
 
 function setBusy(busy) {
   submitButton.disabled = busy;
+  controls();
   buttonLabel.textContent = busy ? "Checking statement…" : "Check statement";
 }
 
@@ -65,7 +74,7 @@ submitButton.addEventListener("click", event => { if (event.detail > 1) event.pr
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (activeRequest) return;
+  if (activeRequest || !window.alibiLiveServer) return;
   const emptyFields = [statement, evidence].filter(field => !field.value.trim());
   if (emptyFields.length) {
     emptyFields.forEach(field => field.setAttribute("aria-invalid", "true"));
@@ -87,9 +96,7 @@ form.addEventListener("submit", async event => {
     const data = await response.json();
     if (activeRequest !== request) return;
     if (response.ok) {
-      showResult("complete", data.verdict, data.explanation, data.question);
-      highlight("Witness statement", input.statement, data.statementQuote);
-      highlight("Evidence", input.evidence, data.evidenceQuote);
+      showAssessment(data,input);
     } else {
       showResult("error", "Could not check the statement", data.error);
     }

@@ -172,3 +172,5 @@ input[type="file"] {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+body{background:linear-gradient(125deg,#f8f2e7,#e2e8e8)}header{border-top:5px solid #233d49;padding-top:16px}.replay{border:3px solid #28444d;box-shadow:0 12px 28px #253c4726;background:linear-gradient(135deg,#102632,#1f363f)}.legend{padding-bottom:5px;border-bottom:1px solid #49616b}.readout{border-bottom:1px solid #adbcbf;margin-bottom:12px}.crossings{padding:10px 14px;border-left:3px solid #a9502b;background:#fffcf4}.crossings h2{font-size:1rem}

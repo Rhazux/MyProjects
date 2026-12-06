@@ -173,3 +173,5 @@ svg {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+body{background:linear-gradient(150deg,#f4f0e2,#dbded4)}.tape{border:6px double #738281;box-shadow:0 9px 24px #273c3725}.strip{background:repeating-linear-gradient(90deg,#243e40 0 18px,#294748 19px);font-weight:600}.markers section{border:1px solid #bac5b9;border-top:4px solid #58877d;border-radius:4px}.markers section:nth-child(2){border-top-color:#bd9863}#selection{border-bottom:1px solid #b7c1b6;padding:6px 0;font:600 1.1rem ui-monospace,monospace}.source{margin-top:16px}

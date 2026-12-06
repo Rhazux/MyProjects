@@ -5,6 +5,10 @@ A witness says they stayed in the library after 6:00 p.m. A camera shows someone
 ![The library case open for editing, with the witness statement beside the camera evidence.](docs/images/workspace.png)
 
 <a id="spusteni"></a>
+## Try the built-in cases
+
+Open `public/index.html`, choose one of the three library cases and select **Read example verdict**. The gallery serves this static edition. It highlights the source words and needs no account or internet after download. Custom live assessments use the server setup below.
+
 ## Run on Windows
 
 Use Node.js 24 LTS with npm. Live checks need an internet connection and your own OpenAI API key with available API credit and access to `gpt-6-luna`. [Manage API keys](https://platform.openai.com/api-keys) · [API billing](https://platform.openai.com/account/billing/overview)

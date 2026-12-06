@@ -39,6 +39,7 @@ function sleeves(plates) {
   }
   rect(4, 67, 492, 11, "#bcc4bb");
   rect(155, 62, 190, 20, "#858e85");
+  for (let x = 162; x < 337; x += 7) rect(x, 65, 2, 14, "#a4afa8");
   for (const end of [151, 343]) rect(end, 45, 7, 55, "#e2ddcd");
   const spacing = Math.min(22, 140 / Math.max(1, plates.length));
   const sizes = [...new Set(plates)];
@@ -50,6 +51,15 @@ function sleeves(plates) {
     ];
     rect(150 - i * spacing - w, (145 - height) / 2, w, height, paint);
     rect(351 + i * spacing, (145 - height) / 2, w, height, paint);
+    for (const x of [150 - i * spacing - w, 351 + i * spacing]) {
+      rect(
+        x,
+        (145 - height) / 2 + 4,
+        Math.min(3, w / 4),
+        height - 8,
+        "#ffffff5c",
+      );
+    }
   });
 }
 function calculate() {
@@ -90,6 +100,14 @@ function reset() {
   calculate();
 }
 el("reset").onclick = reset;
+el("alternate").onclick = () => {
+  el("target").value = 100;
+  el("bar").value = 20;
+  el("rows").replaceChildren();
+  addRow(25, 1);
+  addRow(20, 2);
+  calculate();
+};
 el("add").onclick = () => {
   const sizes = [
     25,

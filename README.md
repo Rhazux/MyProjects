@@ -1,28 +1,66 @@
 # MyProjects
 
-Trace a classroom cable, reconstruct a solid from its silhouettes, or cut a playable audio cue. Each project opens on a fictional example you can change.
+Draw a pixel character from scratch, build a dam in a particle tank, or learn a lighthouse keeper’s code. All 17 projects have a playable browser edition with an example ready to change.
 
-- [Patchline](projects/patchline/README.md) · Unplug the lead from PP-02 and follow Desk B to its new switch port.
-- [Crossfold](projects/crossfold/README.md) · Build an object that casts all three target silhouettes. More than one solid can fit.
-- [Splice Ledger](projects/splice-ledger/README.md) · Select half a second from a five-note cue and export the samples you heard.
+**[Open the playground](https://rhazux.github.io/MyProjects/)** · [Download the repository for offline use](https://github.com/Rhazux/MyProjects/archive/refs/heads/main.zip)
+
+[![A pixel moth in the Shift Ink animation preview](assets/previews/shift-ink.webp)](https://rhazux.github.io/MyProjects/projects/shift-ink/)
+
+- [Shift Ink](https://rhazux.github.io/MyProjects/projects/shift-ink/) · Paint a blank sprite, mirror a brush stroke, animate it and export the transparent strip.
+- [Sluice Yard](https://rhazux.github.io/MyProjects/projects/sluice-yard/) · Open the sluice, build a wall, add sand and rotate gravity. Save your tank to revisit it.
+- [Lantern Grammar](https://rhazux.github.io/MyProjects/projects/lantern-grammar/) · Read the keeper’s examples, compose your own flashes and solve four watches.
 
 ## All projects
 
-| Project | What you can try | Runs on |
+[Make](#make) · [Play](#play) · [Sound](#sound) · [Explore](#explore) · [Plan](#plan)
+
+### Make
+
+| Project guide | What you can try | Open |
 | --- | --- | --- |
-| [Patchline](projects/patchline/README.md) | Reconnect a patch lead inside a classroom cabinet. | Browser, local file |
-| [Ghost Split](projects/ghost-split/README.md) | Scrub two laps and find where the lead changes. | Browser, local CSV |
-| [Platewright](projects/platewright/README.md) | Load both sleeves using the pairs on your rack. | Browser, local file |
-| [Crossfold](projects/crossfold/README.md) | Solve five three-view drawing puzzles, voxel by voxel. | Browser, local file |
-| [Splice Ledger](projects/splice-ledger/README.md) | Audition a sample range and write a new PCM WAV. | Browser, local audio |
-| [Platform Zero](projects/platform-zero/README.md) | Assign train platforms and identify the busiest interval. | Python 3, terminal |
-| [Alibi Under the Lens](projects/alibi-pod-lupou/README.md) | Edit a witness statement and evidence. Read an English verdict, inspect the quoted words and ask the witness a follow-up question. | Node.js 24 LTS + npm. Live checks need internet, an OpenAI API key, API credit and access to `gpt-6-luna`. |
+| [Shift Ink](projects/shift-ink/README.md) | Draw a character, animate its wings or start with a blank sprite. | [Play](https://rhazux.github.io/MyProjects/projects/shift-ink/) |
+| [Typecase](projects/typecase/README.md) | Set a two-colour poster from a finite drawer of letters. | [Play](https://rhazux.github.io/MyProjects/projects/typecase/) |
+| [Fold Check](projects/fold-check/README.md) | Lay out a booklet and inspect how its nested sheets fold. | [Play](https://rhazux.github.io/MyProjects/projects/fold-check/) |
+
+### Play
+
+| Project guide | What you can try | Open |
+| --- | --- | --- |
+| [Sluice Yard](projects/sluice-yard/README.md) | Draw a dam. Add water and sand. Turn gravity sideways. | [Play](https://rhazux.github.io/MyProjects/projects/sluice-yard/) |
+| [Lantern Grammar](projects/lantern-grammar/README.md) | Work out the keeper’s code and flash a reply across the harbour. | [Play](https://rhazux.github.io/MyProjects/projects/lantern-grammar/) |
+| [Crossfold](projects/crossfold/README.md) | Rebuild a solid from three views and inspect it in 3D. | [Play](https://rhazux.github.io/MyProjects/projects/crossfold/) |
+| [Alibi Under the Lens](projects/alibi-pod-lupou/README.md) | Compare three witness accounts and reveal the decisive words. | [Play](https://rhazux.github.io/MyProjects/projects/alibi-pod-lupou/public/) |
+
+### Sound
+
+| Project guide | What you can try | Open |
+| --- | --- | --- |
+| [Beat Mosaic](projects/beat-mosaic/README.md) | Tap out two rhythms and bounce their shared cycle to WAV. | [Play](https://rhazux.github.io/MyProjects/projects/beat-mosaic/) |
+| [Subtitle Spool](projects/subtitle-spool/README.md) | Time captions to a harbour reel and export the corrected SRT. | [Play](https://rhazux.github.io/MyProjects/projects/subtitle-spool/) |
+| [Splice Ledger](projects/splice-ledger/README.md) | Zoom into a waveform, audition a cut and save its samples. | [Play](https://rhazux.github.io/MyProjects/projects/splice-ledger/) |
+
+### Explore
+
+| Project guide | What you can try | Open |
+| --- | --- | --- |
+| [Cam Sketch](projects/cam-sketch/README.md) | Edit eight lift stations and turn a mechanical cam. | [Play](https://rhazux.github.io/MyProjects/projects/cam-sketch/) |
+| [Bearing Book](projects/bearing-book/README.md) | Triangulate a position on a hand-drawn survey sheet. | [Play](https://rhazux.github.io/MyProjects/projects/bearing-book/) |
+| [Cache Walk](projects/cache-walk/README.md) | Predict the next cache miss and inspect the evicted block. | [Play](https://rhazux.github.io/MyProjects/projects/cache-walk/) |
+| [Patchline](projects/patchline/README.md) | Trace a desk cable, rewire the cabinet and undo a move. | [Play](https://rhazux.github.io/MyProjects/projects/patchline/) |
+| [Ghost Split](projects/ghost-split/README.md) | Scrub two laps and jump to the instant their clocks meet. | [Play](https://rhazux.github.io/MyProjects/projects/ghost-split/) |
+
+### Plan
+
+| Project guide | What you can try | Open |
+| --- | --- | --- |
+| [Platform Zero](projects/platform-zero/README.md) | Arrange a station timetable and see which platforms fill up. | [Play](https://rhazux.github.io/MyProjects/projects/platform-zero/) |
+| [Platewright](projects/platewright/README.md) | Load both sleeves from the plates you actually have. | [Play](https://rhazux.github.io/MyProjects/projects/platewright/) |
 
 ## Run locally
 
-Download or clone this repository. For the five browser tools, open the project's `index.html` in a current desktop browser. Each works offline, including its example. Platform Zero runs with the Python standard library. The project guides include exact commands for Windows PowerShell.
+Extract or clone the full repository and open `index.html` in a current browser. The gallery and all browser examples run from local files. Artwork, sound and exported files stay in the browser. Downloads let you keep a creation after closing its tab.
 
-For Alibi Under the Lens, follow the [Windows setup](projects/alibi-pod-lupou/README.md#run-on-windows) or read the [example case](projects/alibi-pod-lupou/docs/classroom.md). Its regression tests use local example responses.
+Alibi’s gallery edition includes three worked cases. Its [optional local server](projects/alibi-pod-lupou/README.md#run-on-windows) evaluates original text with your own OpenAI API key, credit and model access. Platform Zero also includes a [Python timetable CLI](projects/platform-zero/README.md).
 
 ## Development
 

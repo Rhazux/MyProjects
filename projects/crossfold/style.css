@@ -180,3 +180,5 @@ figcaption {
     max-width: 190px;
   }
 }
+
+body{background-color:#eaf0f3;background-image:linear-gradient(#8ba0b018 1px,transparent 1px),linear-gradient(90deg,#8ba0b018 1px,transparent 1px);background-size:22px 22px}.solid{border:1px solid #9cadb8;background:#f7fbfa;padding:9px;float:right;width:44%;margin:0 0 12px 10px}.solid svg{width:100%}.solid figcaption{font-size:.84rem;color:#35566a}.notes .controls{clear:both}.folio{border-top:4px solid #365e7d}.tile.match{background:#325b76}.notes{display:flow-root}@media(max-width:540px){.solid{width:44%;max-width:170px}}

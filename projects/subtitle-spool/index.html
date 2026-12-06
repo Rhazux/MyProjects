@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#222832" />
+    <title>Subtitle Spool</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <div>
+          <h1>Subtitle Spool</h1>
+          <p>
+            Line up an SRT with two timing anchors, audition the captions on a
+            silent reel and export the corrected track.
+          </p>
+        </div>
+      </header>
+      <div class="cut">
+        <section>
+          <div class="screen">
+            <svg
+              viewBox="0 0 640 230"
+              role="img"
+              aria-label="Illustrated harbour reel"
+            >
+              <defs>
+                <linearGradient id="dusk" x2="0" y2="1">
+                  <stop stop-color="#394e67" />
+                  <stop offset="1" stop-color="#e1ae98" />
+                </linearGradient>
+              </defs>
+              <rect width="640" height="230" fill="url(#dusk)" />
+              <circle cx="465" cy="65" r="28" fill="#efd5a8" />
+              <path
+                d="M0 145l95-21 52 13 61-28 85 32 110-15 75 13 84-26 78 21v96H0"
+                fill="#47616c"
+              />
+              <path d="M0 153q140-8 270 0t370-2v79H0" fill="#324f62" />
+              <g id="boat">
+                <path d="M-32 157h92l-13 12h-64z" fill="#192d3a" />
+                <path d="M-10 146h40v11h-40z" fill="#eee2c2" />
+                <path d="M8 135h8v11H8z" fill="#a86256" />
+              </g>
+            </svg>
+            <p id="subtitle"></p>
+          </div>
+          <div class="transport">
+            <button id="play">Play reel</button
+            ><label
+              >Playhead<input id="time" type="range" min="0" step="10" /></label
+            ><output id="clock"></output>
+          </div>
+          <div id="cues"></div>
+        </section>
+        <aside class="panel stack">
+          <h2>Timing anchors</h2>
+          <div id="anchors"></div>
+          <button id="apply" class="primary">Retime captions</button>
+          <p class="readout" id="rate"></p>
+          <label class="picker"
+            >Open SRT<input id="file" type="file" accept=".srt"
+          /></label>
+          <div class="controls">
+            <button id="export">Export SRT</button
+            ><button id="reset">Restore ferry reel</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+:root {
+  --accent: #72501e;
+  --bg: #e9eae1;
+  --ink: #29352f;
+  --line: #acb5a7;
+  --paper: #f9f8ed;
+}
+.machine {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  border: 1px solid #87978b;
+  margin-bottom: 16px;
+}
+.drawing {
+  padding: 10px 20px 20px;
+  background-color: #243c36;
+  background-image:
+    linear-gradient(#60907b22 1px, transparent 1px),
+    linear-gradient(90deg, #60907b22 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: #eff8ed;
+}
+.drawing button {
+  color: var(--ink);
+}
+.drawing svg {
+  max-height: 335px;
+  width: 100%;
+}
+.drawing .controls {
+  justify-content: center;
+}
+.graph {
+  padding: 24px;
+  background: #fbf9ed;
+}
+.graph p {
+  margin: 12px 0;
+}
+.graph select {
+  width: 100%;
+}
+#stations {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+#stations input {
+  width: 100%;
+}
+#stations label {
+  font-family: monospace;
+}
+.panel .controls h2 {
+  margin: auto auto 0 0;
+}
+@media (max-width: 720px) {
+  .machine {
+    grid-template-columns: 1fr;
+  }
+  #stations {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

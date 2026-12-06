@@ -18,3 +18,5 @@ Start-Process .\projects\patchline\index.html
 Each outlet owns a fixed panel termination. A separate mapping assigns each panel's removable lead to a switch port or to an open end. The same mapping drives the drawing, port occupancy and ordered text trace. All controls work with Tab, arrow keys and Enter. The cabinet models three desks and eight switch ports.
 
 From the repository root, `node --test projects/patchline/core.test.cjs` runs the rule checks with Node.js 24.
+
+**Undo cable move** restores the last successful change and selects its desk. An occupied-port error leaves the undo history intact.

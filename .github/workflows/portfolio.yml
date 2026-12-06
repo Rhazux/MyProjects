@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - "projects/**"
+      - "assets/**"
+      - "scripts/build_gallery.py"
+      - "index.html"
       - "tests/**"
       - "docs/**"
       - "*.md"
@@ -30,3 +33,5 @@ jobs:
       - run: npm ci --prefix projects/alibi-pod-lupou
       - run: node projects/alibi-pod-lupou/node_modules/playwright/cli.js install --with-deps chromium
       - run: node tests/portfolio-browser.cjs
+      - run: node tests/studio-browser.cjs
+      - run: python3 scripts/build_gallery.py "$RUNNER_TEMP/myprojects-gallery"

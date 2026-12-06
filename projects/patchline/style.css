@@ -147,3 +147,5 @@ svg {
     padding: 4px;
   }
 }
+
+body{background:radial-gradient(at 20% 5%,#2d4341,transparent 58%),#152528}header{border-left:5px solid #82dbb5;padding-left:17px}.cabinet{position:relative;box-shadow:0 12px 32px #07181988,inset 0 0 0 5px #17292c;border:6px double #899994}.rail{background:linear-gradient(90deg,#203438,#172728);letter-spacing:.04em}.bench{border-block:1px solid #536c67;padding:14px 0}#trace{font-size:clamp(1rem,3vw,1.35rem)}#map text{paint-order:stroke;stroke:#233a3d;stroke-width:2px}
