@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cable Car · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/worlds-stages.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/worlds-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="cable-car">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Cable Car</h1>
+        <p>
+          Survey a valley crossing, plant the pylons and dispatch a cabin. Low
+          cable spans can leave the car resting against the hillside.
+        </p>
+      </header>
+      <div class="desk">
+        <section class="scene">
+          <svg
+            id="exhibit"
+            viewBox="0 0 760 420"
+            tabindex="0"
+            role="group"
+            aria-label="Alpine valley with draggable pylon heads and a moving cable cabin."
+          ></svg>
+          <div class="scene-foot"><output id="measure"></output></div>
+        </section>
+        <aside>
+          <h2>Lift controls</h2>
+          <div class="tools">
+            <button class="primary" id="dispatch">Dispatch cabin</button
+            ><button id="restart">Return to west station</button>
+          </div>
+          <label
+            >Pylon
+            <select id="pylon"></select></label
+          ><label
+            >Survey station <input id="station" type="range" /><output
+              id="stationOut"
+            ></output></label
+          ><label
+            >Pylon height
+            <input
+              id="height"
+              type="range"
+              min="14"
+              max="120"
+              value="60" /><output id="heightOut"></output></label
+          ><label
+            >Cable slack
+            <input id="slack" type="range" min="5" max="45" value="16" /><output
+              id="slackOut"
+            ></output
+          ></label>
+          <p>
+            Drag a pylon head or use its station and height sliders. Rebuilds
+            return the cabin to the west platform.
+          </p>
+          <div class="tools">
+            <button id="reset">Restore crossing</button
+            ><button id="export">Download clearance profile</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

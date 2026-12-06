@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lens Loom · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/making-workroom.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/making-desk.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Lens Loom</h1>
+        <p>
+          Build a converging lens and move the ground glass. Bring an
+          upside-down scene into focus on the optical rail.
+        </p>
+      </header>
+      <div class="layout">
+        <section class="work">
+          <figure>
+            <svg
+              id="exhibit"
+              viewBox="0 0 760 450"
+              role="img"
+              aria-label="Optical bench with object lantern, curved lens, moving ground glass, ray paths and projected image"
+            ></svg>
+            <figcaption><output id="measure"></output></figcaption>
+          </figure>
+          <div class="tray">
+            <button class="primary" id="focus">Rack to focus</button
+            ><button id="pulse">Trace a light pulse</button
+            ><button id="save">Save bench SVG</button>
+          </div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Lens shop</legend>
+            <label
+              >Glass
+              <select id="glass">
+                <option value="1.5">Crown · n = 1.50</option>
+                <option value="1.62">Flint · n = 1.62</option>
+                <option value="1.42">Fluorite · n = 1.42</option>
+              </select></label
+            ><label
+              >Face radius <output id="rt"></output
+              ><input id="radius" type="range" min="24" max="90" value="45"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Optical rail</legend>
+            <label
+              >Lantern slide
+              <select id="slide">
+                <option>Lighthouse</option>
+                <option>Sailboat</option>
+                <option>Windmill</option>
+              </select></label
+            ><label
+              >Object distance <output id="ut"></output
+              ><input
+                id="object"
+                type="range"
+                min="50"
+                max="135"
+                value="90" /></label
+            ><label
+              >Screen distance <output id="vt"></output
+              ><input
+                id="screen"
+                type="range"
+                min="24"
+                max="175"
+                value="63"
+                step=".1" /></label
+            ><button id="reset">Restore bench</button>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+      <details class="help">
+        <summary>How to play</summary>
+        <p>
+          Drag the lantern or the ground-glass carriage along the rail, or use
+          their sliders. Rays begin at the top of the original object. Rack to
+          focus moves the screen to the real image if it falls within the rail
+          limits. Use Trace a light pulse to follow the rays at any screen
+          distance.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

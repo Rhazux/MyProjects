@@ -253,13 +253,16 @@ bind("play", () => {
     return;
   }
   playing = true;
-  stamp = performance.now();
+  Studio.showScene(stage);
+  stamp = null;
   function animate(t) {
     if (!playing) return;
+    stamp ??= t;
     draw(Shadow.sample(frames, (t - stamp) / +$("duration").value));
     frame = requestAnimationFrame(animate);
   }
-  animate(stamp);
+  draw();
+  frame = requestAnimationFrame(animate);
 });
 bind("export", () => {
   const beat = +$("duration").value,

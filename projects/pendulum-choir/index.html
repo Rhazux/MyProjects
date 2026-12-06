@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pendulum Choir · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/physics-stage.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/physics-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Pendulum Choir</h1>
+        <p>
+          Draw back a bob and release the whole rack. Change the length sequence
+          or couple the cords to pass motion between neighbours.
+        </p>
+      </header>
+      <div class="workbench">
+        <figure>
+          <svg
+            id="exhibit"
+            viewBox="0 0 720 420"
+            role="img"
+            aria-label="An oak pendulum rack holding nine differently sized swinging brass bobs"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Suspension rack</legend>
+            <label
+              >Length sequence<select id="pattern">
+                <option value="wave">Wave reunion</option>
+                <option value="pairs">Paired lengths</option>
+                <option value="unison">Identical lengths</option>
+              </select></label
+            >
+            <label
+              >Neighbour coupling <output id="coupleOut"></output
+              ><input
+                id="couple"
+                type="range"
+                min="0"
+                max="16"
+                value="0"
+                step="1"
+            /></label>
+            <label
+              >Bob to draw back<select id="bob">
+                <option value="0">Bob 1</option>
+                <option value="1">Bob 2</option>
+                <option value="2">Bob 3</option>
+                <option value="3">Bob 4</option>
+                <option value="4">Bob 5</option>
+                <option value="5">Bob 6</option>
+                <option value="6">Bob 7</option>
+                <option value="7">Bob 8</option>
+                <option value="8">Bob 9</option>
+              </select></label
+            >
+            <label
+              >Release angle <output id="pullOut"></output
+              ><input
+                id="pull"
+                type="range"
+                min="-36"
+                max="36"
+                value="23"
+                step="1"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Conductor</legend>
+            <div class="row">
+              <button id="release" class="primary">Release rack</button
+              ><button id="hold">Hold motion</button
+              ><button id="reset">Reset rack</button
+              ><button id="save">Save rack portrait</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

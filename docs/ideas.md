@@ -14,7 +14,6 @@ Choose ideas with different inputs, interactions and outcomes. When one ships, m
 - **Alibi Window** — arrange times and travel intervals on a timeline to find which witness journeys fit.
 - **One More Room** — join dungeon tiles at their doors and trace a route to the exit.
 - **Borrowed Gravity** — rotate a room's gravity to deliver a crate within a move limit.
-- **Museum After Hours** — program a guide figurine and step through its museum route.
 
 ## Developer tools
 
@@ -31,7 +30,6 @@ Choose ideas with different inputs, interactions and outcomes. When one ships, m
 - **Parking Paper** — fit measured car footprints around fixed obstacles and show overlaps.
 - **Wheel Scribe** — align two bolt-circle patterns and export a dimensioned drawing.
 - **Service Folio** — arrange fictional receipts by date and flag a backwards odometer reading.
-- **Bench Gearbox** — mesh gears on a grid and calculate output direction and speed ratio.
 
 ## Audio and timing
 
@@ -50,7 +48,6 @@ Choose ideas with different inputs, interactions and outcomes. When one ships, m
 
 ## Everyday operations
 
-- **Leftover Cut** — fit rectangles on a board while allowing for blade width and measuring waste.
 - **Parcel Choir** — program a diverter and replay parcels sent to the wrong destination.
 - **Change Drawer** — make change from finite coins while preserving options for later sales.
 - **Box Nest** — test object orientations and identify the smallest carton that fits.

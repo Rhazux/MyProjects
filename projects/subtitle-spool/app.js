@@ -102,6 +102,7 @@
       return;
     }
     if (time >= +el("time").max) time = 0;
+    Studio.showScene(el("boat").ownerSVGElement);
     const start = performance.now() - time;
     timer = setInterval(() => {
       time = Math.min(Math.round(performance.now() - start), +el("time").max);

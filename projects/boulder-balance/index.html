@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Boulder Balance · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/physics-stage.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/physics-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Boulder Balance</h1>
+        <p>
+          Lower a stone onto the cairn. Its weight can overturn a lower joint
+          even when the new stone sits squarely on top.
+        </p>
+      </header>
+      <div class="workbench">
+        <figure>
+          <svg
+            id="exhibit"
+            viewBox="0 0 720 420"
+            role="img"
+            aria-label="A stack of irregular stones with movable placement guide, contact spans and a visible tipping motion"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Stone tray</legend>
+            <label
+              >Stone<select id="kind">
+                <option value="slate">Long slate</option>
+                <option value="granite">Granite block</option>
+                <option value="shell">Shellstone wedge</option>
+                <option value="basalt">Basalt cap</option>
+              </select></label
+            >
+            <label
+              >Centre position <output id="xOut"></output
+              ><input
+                id="x"
+                type="range"
+                min="110"
+                max="610"
+                value="368"
+                step="2"
+            /></label>
+            <div class="row">
+              <button id="flip">Flip stone</button
+              ><button id="drop" class="primary">Lower stone</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Cairn</legend>
+            <div class="row">
+              <button id="undo">Undo placement</button
+              ><button id="clear">Clear plinth</button
+              ><button id="save">Save cairn SVG</button
+              ><button id="reset">Restore cairn</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

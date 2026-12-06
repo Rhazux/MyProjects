@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Map Mender · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/worlds-stages.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/worlds-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="map-mender">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Map Mender</h1>
+        <p>
+          Piece together a torn coastal chart. Match a river, a rail line and
+          the broken names of headlands across the paper seams.
+        </p>
+      </header>
+      <div class="desk">
+        <section class="scene">
+          <svg
+            id="exhibit"
+            viewBox="0 0 760 420"
+            tabindex="0"
+            role="group"
+            aria-label="Cartographer’s table with six torn map fragments and six chart bays."
+          ></svg>
+          <div class="scene-foot"><output id="measure"></output></div>
+        </section>
+        <aside>
+          <h2>Repair table</h2>
+          <label
+            >Loose fragment
+            <select id="piece"></select
+          ></label>
+          <div class="tools">
+            <button id="ccw">↶ Quarter turn</button
+            ><button id="cw">Quarter turn ↷</button>
+          </div>
+          <label
+            >Chart bay
+            <select id="bay"></select></label
+          ><button id="lay" class="primary">Fit fragment</button>
+          <p>
+            Drag a loose fragment onto a bay. A matching seam locks when the
+            print faces the right way. The selectors offer the same placement.
+          </p>
+          <div class="tools">
+            <button id="preview">Inspect intact chart</button
+            ><button id="export">Download repair sheet</button>
+          </div>
+          <label
+            >Shuffle seed
+            <input
+              type="number"
+              id="seed"
+              min="1"
+              max="9999"
+              value="41" /></label
+          ><button id="reset">Deal fragments</button>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

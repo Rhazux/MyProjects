@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gear Garden · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/making-workroom.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/making-desk.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Gear Garden</h1>
+        <p>
+          Mesh brass wheels around a driving gear. Crank the input and follow
+          the painted tooth on each wheel.
+        </p>
+      </header>
+      <div class="layout">
+        <section class="work">
+          <figure>
+            <svg
+              id="exhibit"
+              viewBox="0 0 760 450"
+              role="img"
+              aria-label="Brass gear train with marked teeth turning on a forest-green machine bed"
+            ></svg>
+            <figcaption><output id="measure"></output></figcaption>
+          </figure>
+          <div class="tray">
+            <strong>Input crank</strong
+            ><button class="primary" id="turn">Turn one revolution</button
+            ><button id="back">Turn backwards</button>
+          </div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Mount a wheel</legend>
+            <label
+              >Parent wheel
+              <select id="parent"></select></label
+            ><label
+              >New wheel
+              <select id="size">
+                <option value="12">12 teeth · pinion</option>
+                <option value="18" selected>18 teeth · middle</option>
+                <option value="24">24 teeth · broad</option>
+                <option value="36">36 teeth · large</option>
+              </select></label
+            ><label
+              >Mounting direction <output id="deg"></output
+              ><input
+                id="bearing"
+                type="range"
+                min="0"
+                max="330"
+                step="30"
+                value="0" /></label
+            ><button id="mount">Mesh wheel here</button>
+          </fieldset>
+          <fieldset>
+            <legend>Gear train</legend>
+            <p id="ratio"></p>
+            <div class="row">
+              <button id="undo">Remove last wheel</button
+              ><button id="empty">Drive wheel only</button
+              ><button id="reset">Restore assembly</button>
+            </div>
+          </fieldset>
+          <button id="save">Save assembly SVG</button>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+      <details class="help">
+        <summary>How to play</summary>
+        <p>
+          The outlined circle previews the new wheel. Select a parent in the
+          menu or tap its hub. The new gear must stay on the bed and clear its
+          neighbours. For a branch, select an earlier wheel and choose another
+          bearing.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

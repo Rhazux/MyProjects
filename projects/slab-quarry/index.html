@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Slab Quarry · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/making-workroom.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/making-desk.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Slab Quarry</h1>
+        <p>
+          Guide a saw through a slab of veined stone. Reserve exact-size pieces
+          for the order sheet and account for every millimetre of kerf.
+        </p>
+      </header>
+      <div class="layout">
+        <section class="work">
+          <figure>
+            <svg
+              id="exhibit"
+              viewBox="0 0 760 450"
+              role="img"
+              aria-label="Stone slab with selected offcut, travelling saw blade and dimensioned cut guides"
+            ></svg>
+            <figcaption><output id="measure"></output></figcaption>
+          </figure>
+          <div class="tray">
+            <button class="primary" id="cut">Run saw</button
+            ><button id="undo">Undo last operation</button
+            ><button id="ship">Reserve for order</button>
+          </div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Saw fence</legend>
+            <label
+              >Working piece
+              <select id="piece"></select></label
+            ><label
+              >Cut direction
+              <select id="axis">
+                <option value="v">Vertical</option>
+                <option value="h">Horizontal</option>
+              </select></label
+            ><label
+              >Cut position from edge
+              <input id="pos" type="number" min="1" max="119" value="36" />
+              cm</label
+            ><label
+              >Saw kerf
+              <select id="kerf">
+                <option value="1">1 cm</option>
+                <option value="2" selected>2 cm</option>
+                <option value="3">3 cm</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>Customer orders</legend>
+            <div id="orders"></div>
+            <details>
+              <summary>Add a custom order</summary>
+              <form id="form">
+                <label
+                  >Width
+                  <input
+                    id="ow"
+                    type="number"
+                    value="25"
+                    min="1"
+                    max="120"
+                    required /></label
+                ><label
+                  >Height
+                  <input
+                    id="oh"
+                    type="number"
+                    value="20"
+                    min="1"
+                    max="120"
+                    required /></label
+                ><button>Add order</button>
+              </form>
+            </details>
+          </fieldset>
+          <div class="row">
+            <button id="reset">Restore slab</button
+            ><button id="save">Export cutting schedule</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+      <details class="help">
+        <summary>How to play</summary>
+        <p>
+          Select a piece by tapping it or using the menu. The dashed fence sits
+          at the near edge of the removed kerf. Both resulting pieces must
+          retain positive width and height. Reserve a matching piece against the
+          first unfilled order of that size; rotation is accepted.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

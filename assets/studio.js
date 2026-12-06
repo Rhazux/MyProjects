@@ -3,6 +3,16 @@ const Studio = {
   status: (message) => {
     document.getElementById("status").textContent = message;
   },
+  showScene(element) {
+    const box = element.getBoundingClientRect();
+    const visible = Math.max(
+      0,
+      Math.min(box.bottom, innerHeight) - Math.max(box.top, 0),
+    );
+    if (visible < Math.min(box.height, innerHeight) * 0.75) {
+      element.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+  },
   svg(tag, attributes, text) {
     const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [key, value] of Object.entries(attributes))

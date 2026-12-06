@@ -30,6 +30,28 @@ const workshops = [
   ["terrarium-tides", "play", "#stage"],
   ["braid-bench", "table", "#exhibit"],
 ];
+const motionLabs = [
+  ["orbit-ferry", "physics", "#exhibit"],
+  ["neon-bender", "making", "#exhibit"],
+  ["cavern-call", "worlds", "#exhibit"],
+  ["gear-garden", "making", "#exhibit"],
+  ["lock-keeper", "physics", "#exhibit"],
+  ["kaleido-stage", "worlds", "#exhibit"],
+  ["harmonic-sand", "making", "#exhibit"],
+  ["boulder-balance", "physics", "#exhibit"],
+  ["ant-atlas", "worlds", "#exhibit"],
+  ["slab-quarry", "making", "#exhibit"],
+  ["kite-lines", "physics", "#exhibit"],
+  ["map-mender", "worlds", "#exhibit"],
+  ["zoetrope-drum", "making", "#exhibit"],
+  ["ripple-duet", "physics", "#exhibit"],
+  ["clockwork-courier", "worlds", "#exhibit"],
+  ["tide-type", "making", "#exhibit"],
+  ["prism-rail", "physics", "#exhibit"],
+  ["cable-car", "worlds", "#exhibit"],
+  ["lens-loom", "making", "#exhibit"],
+  ["pendulum-choir", "physics", "#exhibit"],
+];
 function option(name) {
   return process.argv
     .find((arg) => arg.startsWith("--" + name + "="))
@@ -42,7 +64,8 @@ const base =
     : pathToFileURL(path.resolve(input || root) + path.sep);
 const capture = process.argv.includes("--screenshots");
 const subset = option("group");
-async function photograph(page, slug, scene) {
+async function photograph(page, slug, scene, exercise) {
+  if (exercise.preview) await exercise.preview(page, slug);
   if (slug === "cyanotype-sun") {
     await page.locator("#expose").click();
     await page.locator("#expose").click();
@@ -58,6 +81,12 @@ async function photograph(page, slug, scene) {
       await page.locator("#throw").click();
       await page.locator("#finish").click();
     }
+    await page.locator("#throw").click();
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#aircraft").transform.baseVal.consolidate()
+          .matrix.e > 185,
+    );
   }
   if (slug === "switchback-yard") {
     for (const action of [0, 1, 5, 4, 0])
@@ -111,13 +140,13 @@ async function photograph(page, slug, scene) {
 async function gallery(context) {
   const page = await context.newPage();
   await page.goto(new URL("index.html", base).href);
-  assert.equal(await page.locator(".card").count(), 37);
+  assert.equal(await page.locator(".card").count(), 57);
   await page.goto(new URL("index.html?latest=1", base).href);
   assert.equal(await page.locator("#latest").isChecked(), true);
   assert.equal(await page.locator("article:visible").count(), 20);
-  await page.locator("[data-group=Sound]").click();
-  assert.equal(await page.locator("article:visible").count(), 2);
-  await page.locator("#search").fill("echo");
+  await page.locator("[data-group=Play]").click();
+  assert.equal(await page.locator("article:visible").count(), 7);
+  await page.locator("#search").fill("cavern");
   const item = page.locator("article:visible a");
   assert.equal(await item.count(), 1);
   await item.click();
@@ -134,7 +163,11 @@ async function main() {
         acceptDownloads: true,
         locale: "en-US",
       });
-      for (const [slug, group, scene] of workshops) {
+      for (const [slug, group, scene] of [...workshops, ...motionLabs]) {
+        const isNew = motionLabs.some(([id]) => id === slug);
+        if (option("collection") === "motion" && !isNew) continue;
+        if (option("collection") === "workshops" && isNew) continue;
+        if (option("slug") && option("slug") !== slug) continue;
         if (subset && group !== subset) continue;
         const p = await context.newPage(),
           errors = [];
@@ -156,8 +189,11 @@ async function main() {
         p.setDefaultTimeout(7500);
         try {
           await p.goto(new URL("projects/" + slug + "/index.html", base).href);
-          if (capture && width === 1100) await photograph(p, slug, scene);
-          const exercise = require("./expansion-" + group + ".cjs");
+          const exercise = require(
+            (isNew ? "./motion-" : "./expansion-") + group + ".cjs",
+          );
+          if (capture && width === 1100)
+            await photograph(p, slug, scene, exercise);
           await exercise(p, slug);
           assert.deepEqual(errors, []);
           const overflow = await p.evaluate(
@@ -172,7 +208,7 @@ async function main() {
         await p.close();
         console.log(width, slug);
       }
-      if (!subset) await gallery(context);
+      if (!subset && !option("slug")) await gallery(context);
       await context.close();
     }
   } finally {

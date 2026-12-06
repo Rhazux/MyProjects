@@ -192,10 +192,12 @@ function fall(instant) {
     ctx.resume().catch(() => {});
   }
   playing = true;
-  start = performance.now();
+  start = null;
+  Studio.showScene($("exhibit"));
   frame = 0;
   function tick(now) {
     if (!playing) return;
+    start ??= now;
     frame = Math.min(
       result.points.length - 1,
       Math.floor((now - start) * 0.12),
@@ -207,7 +209,8 @@ function fall(instant) {
     draw();
     if (playing) animation = requestAnimationFrame(tick);
   }
-  tick(start);
+  draw();
+  animation = requestAnimationFrame(tick);
 }
 $("drop").onclick = () => fall(false);
 $("finish").onclick = () => fall(true);

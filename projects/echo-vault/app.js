@@ -21,7 +21,9 @@ for (let i = 1; i <= 4; i++) {
   };
   $("walls").append(label);
 }
+let pulseFrame = 0;
 function paint() {
+  cancelAnimationFrame(pulseFrame);
   const svg = $("exhibit"),
     trace = $("trace");
   svg.replaceChildren();
@@ -187,7 +189,62 @@ for (const name of ["source", "listener"])
   };
 for (const id of ["x", "y"])
   $(id).oninput = () => put([Number($("x").value), Number($("y").value)]);
+function showPulse() {
+  cancelAnimationFrame(pulseFrame);
+  $("rays-in-flight")?.remove();
+  const layer = Studio.svg("g", {
+    id: "rays-in-flight",
+    "pointer-events": "none",
+  });
+  $("exhibit").append(layer);
+  const routes = arrivals.map((arrival, i) => {
+    const stops = [
+      source,
+      ...(arrival.bounce ? [arrival.bounce] : []),
+      listener,
+    ];
+    const lengths = stops
+      .slice(1)
+      .map((p, j) => Math.hypot(p[0] - stops[j][0], p[1] - stops[j][1]));
+    const dot = Studio.svg("circle", {
+      r: 7,
+      fill: colors[i],
+      stroke: "#10232d",
+      "stroke-width": 2,
+    });
+    layer.append(dot);
+    return { stops, lengths, dot, distance: arrival.distance };
+  });
+  // Stretch the visual clock so that individual first reflections can be followed.
+  let start = null;
+  function tick(now) {
+    start ??= now;
+    const travelled = (now - start) / 105;
+    let pending = false;
+    for (const { stops, lengths, dot, distance } of routes) {
+      let step = 0,
+        local = Math.min(travelled, distance);
+      while (step < lengths.length - 1 && local > lengths[step])
+        local -= lengths[step++];
+      const a = stops[step],
+        b = stops[step + 1],
+        fraction = lengths[step] ? local / lengths[step] : 1;
+      dot.setAttribute("cx", X(a[0] + (b[0] - a[0]) * fraction));
+      dot.setAttribute("cy", Y(a[1] + (b[1] - a[1]) * fraction));
+      dot.setAttribute(
+        "opacity",
+        Math.max(0, 1 - Math.max(0, travelled - distance) / 3),
+      );
+      if (travelled < distance + 3) pending = true;
+    }
+    if (pending) pulseFrame = requestAnimationFrame(tick);
+    else layer.remove();
+  }
+  Studio.showScene($("exhibit"));
+  pulseFrame = requestAnimationFrame(tick);
+}
 $("ping").onclick = async () => {
+  showPulse();
   try {
     audio ??= new AudioContext();
     await audio.resume();
@@ -214,7 +271,9 @@ $("ping").onclick = async () => {
         pan.disconnect();
       };
     }
-    Studio.status("Click sent. The plot marks each arrival at the listener.");
+    Studio.status(
+      "Click sent. The moving dots replay each sound path in slow motion.",
+    );
   } catch {
     Studio.status("Audio is unavailable. The arrival plot is still active.");
   }

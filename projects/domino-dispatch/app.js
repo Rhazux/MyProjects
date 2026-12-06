@@ -201,6 +201,7 @@ bind("step", () => {
 });
 bind("tip", () => {
   rewind();
+  Studio.showScene(stage);
   if (nextWave()) timer = setInterval(nextWave, 220);
 });
 bind("starter", () => {

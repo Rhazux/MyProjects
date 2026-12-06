@@ -1,14 +1,14 @@
 # MyProjects
 
-Throw a paper plane, glaze a vessel or conduct an experiment in a room you can hear. All **37 projects** open in a browser. The gallery filters by activity and includes a switch for the 20 newest workshops.
+Pilot a little spacecraft, stamp a brass token, or set a colony of ants loose on a foraging map. All **57 projects** open in a browser. Use the latest filter to see the newest twenty.
 
 **[Open the public playground](https://rhazux.github.io/MyProjects/)** · [Try the 20 newest workshops](https://rhazux.github.io/MyProjects/?latest=1) · [Download the playable gallery for offline use](https://github.com/Rhazux/MyProjects/archive/refs/heads/gh-pages.zip)
 
-[![A clay vessel on the wheel](assets/previews/wheel-thrown.webp)](https://rhazux.github.io/MyProjects/projects/wheel-thrown/)
+[![An orbital ferry tracing its path around the planet](assets/previews/orbit-ferry.webp)](https://rhazux.github.io/MyProjects/projects/orbit-ferry/)
 
-- [Marbling Comb](https://rhazux.github.io/MyProjects/projects/marbling-comb/) lets you drop floating ink, rake it and lift a print.
-- [Glider Post](https://rhazux.github.io/MyProjects/projects/glider-post/) lets you throw a folded plane and compare trajectories.
-- [Echo Vault](https://rhazux.github.io/MyProjects/projects/echo-vault/) lets you move the listener and hear the wall reflections.
+- [Orbit Ferry](https://rhazux.github.io/MyProjects/projects/orbit-ferry/) lets you time a burn and follow the spacecraft onto a new orbit.
+- [Glider Post](https://rhazux.github.io/MyProjects/projects/glider-post/) lets you launch a folded plane and watch it all the way to its landing.
+- [Cavern Call](https://rhazux.github.io/MyProjects/projects/cavern-call/) lets you find your way as a bat by sending out pulses in the dark.
 
 ## All projects
 
@@ -18,6 +18,9 @@ Throw a paper plane, glaze a vessel or conduct an experiment in a room you can h
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Neon Bender](projects/neon-bender/README.md) | Bend one continuous tube around pegs, then switch on the gas and follow the glow. | [Play](https://rhazux.github.io/MyProjects/projects/neon-bender/) |
+| [Kaleido Stage](projects/kaleido-stage/README.md) | Arrange loose pieces in a mirrored chamber and rotate the kaleidoscope. | [Play](https://rhazux.github.io/MyProjects/projects/kaleido-stage/) |
+| [Tide Type](projects/tide-type/README.md) | Stamp a brass token with metal punches and vary the pressure of each impression. | [Play](https://rhazux.github.io/MyProjects/projects/tide-type/) |
 | [Wheel Thrown](projects/wheel-thrown/README.md) | Pull a clay profile on the wheel and glaze the vessel you turn. | [Play](https://rhazux.github.io/MyProjects/projects/wheel-thrown/) |
 | [Marbling Comb](projects/marbling-comb/README.md) | Float ink on a bath, draw a comb through the drops and lift a marbled print. | [Play](https://rhazux.github.io/MyProjects/projects/marbling-comb/) |
 | [Pocket Darkroom](projects/pocket-darkroom/README.md) | Bend a tone curve over a negative and develop your own photographic print. | [Play](https://rhazux.github.io/MyProjects/projects/pocket-darkroom/) |
@@ -36,6 +39,13 @@ Throw a paper plane, glaze a vessel or conduct an experiment in a room you can h
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Cavern Call](projects/cavern-call/README.md) | Fly a bat through the dark and reveal the cavern with outgoing sonar rings. | [Play](https://rhazux.github.io/MyProjects/projects/cavern-call/) |
+| [Lock Keeper](projects/lock-keeper/README.md) | Work the sluices, balance two water levels and steer a boat through the lock. | [Play](https://rhazux.github.io/MyProjects/projects/lock-keeper/) |
+| [Boulder Balance](projects/boulder-balance/README.md) | Stack irregular stones, then release the pile and find the joint that tips. | [Play](https://rhazux.github.io/MyProjects/projects/boulder-balance/) |
+| [Kite Lines](projects/kite-lines/README.md) | Steer a tethered kite through gusts with two lines and keep the ribbon it flies. | [Play](https://rhazux.github.io/MyProjects/projects/kite-lines/) |
+| [Map Mender](projects/map-mender/README.md) | Rotate torn pieces and match landmarks across the seams to restore an illustrated map. | [Play](https://rhazux.github.io/MyProjects/projects/map-mender/) |
+| [Zoetrope Drum](projects/zoetrope-drum/README.md) | Arrange motion phases in a slotted drum and compare continuous and strobed views. | [Play](https://rhazux.github.io/MyProjects/projects/zoetrope-drum/) |
+| [Clockwork Courier](projects/clockwork-courier/README.md) | Write a museum robot’s instructions, then watch it carry them out tile by tile. | [Play](https://rhazux.github.io/MyProjects/projects/clockwork-courier/) |
 | [Glider Post](projects/glider-post/README.md) | Crease a paper plane, throw it by hand and compare its flights. | [Play](https://rhazux.github.io/MyProjects/projects/glider-post/) |
 | [Switchback Yard](projects/switchback-yard/README.md) | Shunt wagons between two stub sidings to assemble a freight order you can design. | [Play](https://rhazux.github.io/MyProjects/projects/switchback-yard/) |
 | [Flock Window](projects/flock-window/README.md) | Shepherd a moving flock around reed islands and guide it into its roosts. | [Play](https://rhazux.github.io/MyProjects/projects/flock-window/) |
@@ -60,6 +70,14 @@ Throw a paper plane, glaze a vessel or conduct an experiment in a room you can h
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Orbit Ferry](projects/orbit-ferry/README.md) | Schedule a burn and follow the ferry as its orbital path changes. | [Play](https://rhazux.github.io/MyProjects/projects/orbit-ferry/) |
+| [Gear Garden](projects/gear-garden/README.md) | Mesh toothed wheels and turn a crank to compare their speed and direction. | [Play](https://rhazux.github.io/MyProjects/projects/gear-garden/) |
+| [Harmonic Sand](projects/harmonic-sand/README.md) | Drive a vibrating plate and watch grains collect along its still lines. | [Play](https://rhazux.github.io/MyProjects/projects/harmonic-sand/) |
+| [Ant Atlas](projects/ant-atlas/README.md) | Place food and scent trails and follow a colony as it discovers its foraging routes. | [Play](https://rhazux.github.io/MyProjects/projects/ant-atlas/) |
+| [Ripple Duet](projects/ripple-duet/README.md) | Place two wave sources and lift a print of the pattern where their crests meet. | [Play](https://rhazux.github.io/MyProjects/projects/ripple-duet/) |
+| [Prism Rail](projects/prism-rail/README.md) | Position glass prisms and send a pulse along the refracted colour paths. | [Play](https://rhazux.github.io/MyProjects/projects/prism-rail/) |
+| [Lens Loom](projects/lens-loom/README.md) | Set up an optical bench and move the screen until the inverted image comes into focus. | [Play](https://rhazux.github.io/MyProjects/projects/lens-loom/) |
+| [Pendulum Choir](projects/pendulum-choir/README.md) | Pull a bob, release a rack of pendulums and change how strongly their swings are coupled. | [Play](https://rhazux.github.io/MyProjects/projects/pendulum-choir/) |
 | [Wind Tunnel](projects/wind-tunnel/README.md) | Shape a profile in a tabletop wind tunnel and inspect the streamlines around it. | [Play](https://rhazux.github.io/MyProjects/projects/wind-tunnel/) |
 | [Terrarium Tides](projects/terrarium-tides/README.md) | Sow pockets of soil and change the conditions as a glass garden grows across days. | [Play](https://rhazux.github.io/MyProjects/projects/terrarium-tides/) |
 | [Cam Sketch](projects/cam-sketch/README.md) | Edit eight lift stations and turn a mechanical cam. | [Play](https://rhazux.github.io/MyProjects/projects/cam-sketch/) |
@@ -72,6 +90,8 @@ Throw a paper plane, glaze a vessel or conduct an experiment in a room you can h
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Slab Quarry](projects/slab-quarry/README.md) | Split a slab with full-width cuts and budget for the stone lost at each cut. | [Play](https://rhazux.github.io/MyProjects/projects/slab-quarry/) |
+| [Cable Car](projects/cable-car/README.md) | Set pylons across a valley and ride a cabin along the cable to check its clearance. | [Play](https://rhazux.github.io/MyProjects/projects/cable-car/) |
 | [Treaty Table](projects/treaty-table/README.md) | Rank festival proposals and watch ballots move when a candidate drops out. | [Play](https://rhazux.github.io/MyProjects/projects/treaty-table/) |
 | [Platform Zero](projects/platform-zero/README.md) | Arrange a station timetable and see which platforms fill up. | [Play](https://rhazux.github.io/MyProjects/projects/platform-zero/) |
 | [Platewright](projects/platewright/README.md) | Load both sleeves from the plates you actually have. | [Play](https://rhazux.github.io/MyProjects/projects/platewright/) |

@@ -1,0 +1,25 @@
+:root {
+  --ink: #38343a;
+  --paper: #e7e4dc;
+  --card: #f5f2e7;
+  --edge: #aaa39b;
+  --accent: #833e34;
+  --on: #fff6e2;
+}
+#orders p {
+  border-left: 3px solid #aa7760;
+  padding-left: 0.55em;
+}
+#form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: end;
+}
+#form input {
+  width: 5.4em;
+  display: block;
+}
+.work svg {
+  cursor: crosshair;
+}

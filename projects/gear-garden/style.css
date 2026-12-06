@@ -1,0 +1,20 @@
+:root {
+  --ink: #193f35;
+  --paper: #e2eadb;
+  --card: #f5f4dd;
+  --edge: #98a68b;
+  --accent: #35654d;
+  --on: #fffae5;
+}
+.work figure {
+  border: 3px solid #456856;
+}
+.work svg {
+  cursor: pointer;
+}
+.tray {
+  border-radius: 28px;
+}
+.tray strong {
+  font-family: Georgia, serif;
+}

@@ -1,0 +1,17 @@
+:root {
+  --ink: #46382c;
+  --paper: #efe8d8;
+  --card: #faf3df;
+  --edge: #b9ab90;
+  --accent: #785c2f;
+  --on: #fffae4;
+}
+.work figure {
+  border: 3px solid #6a5945;
+}
+.work svg {
+  cursor: crosshair;
+}
+.tray {
+  background: #e8d9ba;
+}

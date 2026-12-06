@@ -1,0 +1,11 @@
+:root {
+  --paper: #262823;
+  --ink: #e8e4cf;
+  --line: #6c7162;
+  --surface: #36382e;
+  --accent: #e8be71;
+  --on: #262b24;
+}
+figure {
+  border: 6px solid #5a4837;
+}

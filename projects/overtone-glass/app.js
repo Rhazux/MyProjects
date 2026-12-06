@@ -150,6 +150,42 @@ function render() {
     ? take.map((n) => names[n.glass]).join(" · ")
     : "Your next notes will appear here.";
 }
+let glowFrame = 0;
+function animateRims() {
+  cancelAnimationFrame(glowFrame);
+  const time = replay?.currentTime ?? 0;
+  const sounding = replay
+    ? take
+        .filter((n) => time >= n.start && time < n.start + n.length)
+        .map((n) => n.glass)
+    : [];
+  if (voice) sounding.push(voice.glass);
+  for (const [i, group] of [
+    ...$("exhibit").querySelectorAll("[data-glass]"),
+  ].entries()) {
+    let ring = group.querySelector(".ring-ripple");
+    if (!sounding.includes(i)) {
+      ring?.remove();
+      continue;
+    }
+    if (!ring) {
+      ring = Studio.svg("ellipse", {
+        class: "ring-ripple",
+        cx: 101 + 186 * i,
+        cy: 57 + (i % 2) * 13,
+        fill: "none",
+        stroke: colors[i],
+        "stroke-width": 3,
+      });
+      group.append(ring);
+    }
+    const phase = (performance.now() % 440) / 440;
+    ring.setAttribute("rx", 54 + phase * 24);
+    ring.setAttribute("ry", 8 + phase * 14);
+    ring.setAttribute("opacity", 1 - phase * 0.75);
+  }
+  if (replay || voice) glowFrame = requestAnimationFrame(animateRims);
+}
 function finish() {
   clearTimeout(timer);
   if (!voice) return;
@@ -166,6 +202,7 @@ function finish() {
     });
   voice = null;
   render();
+  animateRims();
 }
 function sound() {
   if (voice) return;
@@ -195,6 +232,7 @@ function sound() {
     hz,
     start: firstMark !== null ? now - firstMark : 0,
   };
+  animateRims();
   timer = setTimeout(finish, 8000);
 }
 names.forEach((name, i) => {
@@ -276,6 +314,7 @@ function stopReplay() {
     replay.pause();
     URL.revokeObjectURL(replay.src);
     replay = null;
+    animateRims();
   }
 }
 $("listen").onclick = () => {
@@ -288,8 +327,11 @@ $("listen").onclick = () => {
   replay = new Audio(
     URL.createObjectURL(new Blob([wave(take)], { type: "audio/wav" })),
   );
+  Studio.showScene(stage);
+  animateRims();
   replay.onended = stopReplay;
   replay.play().catch(() => {
+    stopReplay();
     $("status").textContent = "Playback unavailable. Try exporting the take.";
   });
 };

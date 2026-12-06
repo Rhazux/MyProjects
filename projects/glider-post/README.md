@@ -7,3 +7,5 @@ Each fixed 25 ms step resolves lift normal to the velocity, drag along it and gr
 Run `node --test projects/glider-post/core.test.cjs` from the repository root.
 
 ![A folded glider on the launch post and its projected flight across the orchard](docs/images/example.png)
+
+Every launch starts at the post. Watch the paper nose change direction along the flight, with a shadow on the field. The glider stays at its landing point. Launching again while it is in the air restarts the flight. Only completed landings enter the log. On narrow screens the field comes into view when you launch.

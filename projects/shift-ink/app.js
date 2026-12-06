@@ -211,6 +211,7 @@
   };
   function play() {
     shown = selected;
+    Studio.showScene(el("preview"));
     timer = setInterval(
       () => {
         shown = (shown + 1) % frames.length;

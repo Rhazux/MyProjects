@@ -9,7 +9,19 @@ let cue,
   importVersion = 0;
 let windowStart = 0,
   windowEnd = 0;
+let cursorFrame = 0;
+function showPlayhead(sample) {
+  const x =
+    800 *
+    Math.max(
+      0,
+      Math.min(1, (sample - windowStart) / (windowEnd - windowStart)),
+    );
+  el("playhead").setAttribute("d", `M${x} 0v150 m-6 -150h12l-6 10z`);
+}
 function stop() {
+  cancelAnimationFrame(cursorFrame);
+  el("playhead").removeAttribute("d");
   playVersion++;
   if (source) {
     source.onended = null;
@@ -148,12 +160,24 @@ el("play").onclick = async () => {
     source.buffer = buffer;
     source.connect(context.destination);
     source.onended = () => {
+      cancelAnimationFrame(cursorFrame);
+      showPlayhead(last);
       source.disconnect();
       source = null;
       el("stop").disabled = true;
       el("status").textContent = "Audition finished.";
     };
+    Studio.showScene(el("wave"));
+    const began = context.currentTime;
     source.start();
+    function follow() {
+      if (version !== playVersion || !source) return;
+      showPlayhead(
+        Math.min(last, first + (context.currentTime - began) * cue.rate),
+      );
+      cursorFrame = requestAnimationFrame(follow);
+    }
+    follow();
     el("stop").disabled = false;
     el("status").textContent = "Playing selected samples.";
   } catch (error) {
