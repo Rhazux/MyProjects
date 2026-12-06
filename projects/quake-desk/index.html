@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quake Desk · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-nature.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-nature.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #f3eddf; --ink: #383d3a; --accent: #8e481b">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a
+        ><span>Structural dynamics</span>
+      </nav>
+      <header>
+        <h1>Quake Desk</h1>
+        <p>
+          Grab the shake table and slide it under a three-storey model. Watch
+          the floors lag behind the base and compare their movement on the
+          recorder.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="A three-storey instrumented model on a moving shake table, with a live floor displacement recorder"
+          ></canvas>
+          <figcaption id="reading"></figcaption>
+        </figure>
+        <aside>
+          <h2>Workbench</h2>
+          <label
+            >Storey stiffness <output id="springOut"></output
+            ><input
+              id="spring"
+              type="range"
+              min="15"
+              max="85"
+              step="1"
+              value="40" /></label
+          ><label
+            >Joint damping <output id="dampingOut"></output
+            ><input
+              id="damping"
+              type="range"
+              min="3"
+              max="60"
+              step="1"
+              value="14"
+          /></label>
+          <div class="buttons">
+            <button id="pulse" class="primary">Play ground pulse</button
+            ><button id="pin">Pin roof trace</button>
+          </div>
+          <p class="hint">
+            Drag the striped handle sideways, then release it. With the stage
+            focused, use Left and Right to displace the table and Space to play
+            a pulse. Pin a trace before changing the springs.
+          </p>
+          <div class="files">
+            <button id="save">Save plate PNG</button
+            ><button id="reset">Reset bench</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

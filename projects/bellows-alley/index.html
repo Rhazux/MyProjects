@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bellows Alley · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-arts.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #eff1e4; --ink: #193f39; --accent: #24634f">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Bellows Alley</h1>
+        <p>
+          Pull the concertina open, push it shut and finger two different reed
+          banks. Keep a phrase and hear it played back.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            tabindex="0"
+            role="img"
+            aria-label="Painted green concertina with moving paper pleats, reed indicators and a phrase roll"
+            aria-describedby="instruction"
+          ></canvas>
+          <figcaption id="instruction">
+            Drag sideways across the instrument. Select reeds with 1–4. With the
+            stage focused, use ← and → for measured strokes. Enable sound to
+            hear the reeds.
+          </figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Fingerboard</legend>
+            <div class="row">
+              <button id="reed0">1 · Low</button
+              ><button id="reed1">2 · Mid</button
+              ><button id="reed2">3 · High</button
+              ><button id="reed3">4 · Top</button>
+            </div>
+            <div class="row">
+              <button id="push">Push bellows</button
+              ><button id="pull">Pull bellows</button>
+            </div>
+            <button id="sound" aria-pressed="false">Enable sound</button>
+          </fieldset>
+          <fieldset>
+            <legend>Phrase roll</legend>
+            <div class="row">
+              <button id="play" class="primary">Replay phrase</button
+              ><button id="clear">Clear phrase</button
+              ><button id="saveAudio">Save phrase WAV</button>
+            </div>
+          </fieldset>
+          <div class="row">
+            <button id="save">Save PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

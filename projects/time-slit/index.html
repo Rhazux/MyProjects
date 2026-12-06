@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Time Slit · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-arts.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #edf1f0; --ink: #23333d; --accent: #9c4557">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Time Slit</h1>
+        <p>
+          Feed a moving scene past a narrow slit. Your photograph records a
+          different moment in every column.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            tabindex="0"
+            role="img"
+            aria-label="A colourful moving diorama above a slit-scan photograph assembled one sampled column at a time"
+            aria-describedby="instruction"
+          ></canvas>
+          <figcaption id="instruction">
+            Drag the white slit across the live view or position it with the
+            slider. Start a fresh exposure and move the slit while it runs. Step
+            the film manually to advance eight columns.
+          </figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Camera</legend>
+            <label
+              >Set<select id="set">
+                <option value="midway">Midnight midway</option>
+                <option value="reef">Ribbon reef</option>
+              </select></label
+            ><label
+              >Slit position <output id="slitOut"></output
+              ><input
+                id="slit"
+                type="range"
+                min="0"
+                max="359"
+                value="185" /></label
+            ><label
+              >Film advance<select id="rate">
+                <option value="31">Slow · 31 columns/s</option>
+                <option value="60" selected>Normal · 60 columns/s</option>
+                <option value="105">Fast · 105 columns/s</option>
+              </select></label
+            ><label
+              >Take-up direction<select id="dir">
+                <option value="1">Left to right</option>
+                <option value="-1">Right to left</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>Shutter</legend>
+            <div class="row">
+              <button id="run" class="primary">Start exposure</button
+              ><button id="step">Step film</button>
+            </div>
+            <button id="new">Load blank film</button>
+          </fieldset>
+          <div class="row">
+            <button id="save">Save PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>
