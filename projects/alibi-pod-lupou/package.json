@@ -1,0 +1,21 @@
+{
+  "name": "alibi-pod-lupou",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test test/*.test.js",
+    "test:prohlizec": "node test/prohlizec.js"
+  },
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "openai": "^6.0.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

@@ -1,0 +1,28 @@
+# Lokální klíče a jejich kopie
+.env
+.env.*
+*.env
+*.env.*
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Instalace, místní nastavení a dočasné výstupy
+node_modules/
+coverage/
+test-results/
+playwright-report/
+.vscode/
+.idea/
+*.log
+logs/
+*.bak
+*.backup
+*.old
+*.tmp
+*~
+.DS_Store
+Thumbs.db
