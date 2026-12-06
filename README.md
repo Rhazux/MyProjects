@@ -6,6 +6,8 @@ Portfolio školních a vlastních IT projektů. Každý projekt má ve složce [
 
 Co se změní, když kamera v 18:20 zachytí „neznámou osobu“ místo „tohoto svědka“? V této školní aplikaci upravíte výpověď a důkaz, stisknete jedno tlačítko a přečtete si verdikt, jeho zdůvodnění i otázku pro svědka. Přímo v textu uvidíte, o která slova se závěr opírá.
 
+![Pracovní plocha s výpovědí svědka, kamerovým záznamem a tlačítkem pro prověření.](projects/alibi-pod-lupou/docs/images/pracovni-plocha.png)
+
 **Technologie** · Node.js, Express, HTML, CSS, JavaScript a OpenAI Responses API. Aplikace běží lokálně. Pro živé prověření používá každý vlastní API klíč.
 
 [Zdrojový kód](projects/alibi-pod-lupou/) · [Spuštění na Windows](projects/alibi-pod-lupou/README.md#spusteni) · [Ukázka případu](projects/alibi-pod-lupou/docs/PREZENTACE.md)

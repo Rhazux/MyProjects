@@ -36,6 +36,8 @@ V ověřené živé ukázce aplikace vrátila **Přímý rozpor**. Záznam zachy
 
 Zvolte **Osoba na záznamu**. Důkaz nyní zmiňuje *neznámou osobu*. Čas zůstává stejný, totožnost chybí a závěr živé ukázky zněl **Nelze rozhodnout**. V případu **Čas odchodu** oba podklady popisují odchod svědka v 18:20. Výsledkem bylo **Výpověď a důkaz se shodují**.
 
+![Rozhodující slova u výsledku Nelze rozhodnout při neznámé totožnosti.](docs/images/vysledek.png)
+
 ## Testy bez API klíče
 
 Po `npm ci` spusťte ze složky aplikace `npm test`. Testy používají fiktivní případy a uložené odpovědi. Fungují bez souboru `.env`, kreditu i připojení k OpenAI. Prohlížečové testy navíc potřebují jednorázově stáhnout Chromium:
