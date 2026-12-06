@@ -2,6 +2,8 @@ const Nature = (() => {
   const el = (id) => document.getElementById(id),
     canvas = el("exhibit"),
     g = canvas.getContext("2d");
+  g.lineCap = "round";
+  g.lineJoin = "round";
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   function rect(x, y, w, h, fill) {
     g.fillStyle = fill;
@@ -20,8 +22,6 @@ const Nature = (() => {
     if (stroke) {
       g.strokeStyle = stroke;
       g.lineWidth = width;
-      g.lineJoin = "round";
-      g.lineCap = "round";
       g.stroke();
     }
   }
