@@ -108,6 +108,34 @@ function release(x, y) {
   }
   probes.push([x, y]);
   draw();
+  const route = trace(field, x, y);
+  if (route.length > 1) {
+    const marker = Studio.svg("circle", {
+      r: 5,
+      fill: "#ffd779",
+      stroke: "#744625",
+      "stroke-width": 1.5,
+      "data-smoke": "moving",
+    });
+    svg.append(marker);
+    let start = null;
+    function flow(now) {
+      if (!marker.isConnected) return;
+      start ??= now;
+      const progress = Math.min(1, (now - start) / 2200),
+        at = progress * (route.length - 1);
+      const n = Math.floor(at),
+        a = route[n],
+        b = route[Math.min(n + 1, route.length - 1)],
+        f = at - n;
+      marker.setAttribute("cx", a[0] + (b[0] - a[0]) * f);
+      marker.setAttribute("cy", a[1] + (b[1] - a[1]) * f);
+      if (progress < 1) requestAnimationFrame(flow);
+      else marker.remove();
+    }
+    Studio.showScene(svg);
+    requestAnimationFrame(flow);
+  }
   $("status").textContent =
     "Filament released at " + Math.round(x) + ", " + Math.round(y) + ".";
 }
@@ -207,6 +235,7 @@ $("restore").onclick = () => {
 };
 $("save").onclick = () => {
   const copy = svg.cloneNode(true);
+  copy.querySelector("[data-smoke]")?.remove();
   copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   download(
     new Blob([new XMLSerializer().serializeToString(copy)], {

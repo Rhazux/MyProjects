@@ -1,0 +1,19 @@
+:root {
+  --ink: #302f41;
+  --paper: #efe5dc;
+  --card: #fff6e3;
+  --edge: #ae9a91;
+  --accent: #81475d;
+  --on: #fff9e6;
+}
+#slots {
+  justify-content: space-between;
+}
+#slots button {
+  flex: 1;
+  padding: 0.4em;
+  min-width: 28px;
+}
+.work figure {
+  border: 3px solid #6f4a54;
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clockwork Courier · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/worlds-stages.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/worlds-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="clockwork-courier">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Clockwork Courier</h1>
+        <p>
+          Punch a program for a wind-up courier. Steer between museum displays,
+          stamp the travel card and reach the brass exit.
+        </p>
+      </header>
+      <div class="desk">
+        <section class="scene">
+          <svg
+            id="exhibit"
+            viewBox="0 0 760 420"
+            tabindex="0"
+            role="group"
+            aria-label="A museum floor with a brass courier, printed stamps and an exit gate."
+          ></svg>
+          <div class="scene-foot"><output id="measure"></output></div>
+        </section>
+        <aside>
+          <h2>Program reader</h2>
+          <label
+            >Floor plan
+            <select id="floor">
+              <option>Portrait wing</option>
+              <option>Glass arcade</option>
+            </select></label
+          ><label
+            >Command tape
+            <textarea
+              id="code"
+              rows="3"
+              maxlength="800"
+              spellcheck="false"
+            ></textarea>
+          </label>
+          <div class="tools" id="keys"></div>
+          <p>
+            F walks forward. L and R turn. INK stamps the current seal. WALL-R
+            turns right only at a wall. Repeat a token with *2 through *9.
+          </p>
+          <div class="tools">
+            <button id="run" class="primary">Wind and run</button
+            ><button id="step">Single step</button
+            ><button id="stop">Pause</button>
+          </div>
+          <div class="tools">
+            <button id="rewind">Rewind tape</button
+            ><button id="example">Example route</button
+            ><button id="export">Download route log</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Orbit Ferry · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/physics-stage.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/physics-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Orbit Ferry</h1>
+        <p>
+          Schedule a burn on the parking orbit. Watch the ferry coast to its
+          mark, fire the thruster and follow its new orbit.
+        </p>
+      </header>
+      <div class="workbench">
+        <figure>
+          <svg
+            id="exhibit"
+            viewBox="0 0 720 420"
+            role="img"
+            aria-label="Orbital chart with a moving ferry, burn marker and flight trail"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Flight plan</legend>
+            <label
+              >Burn position <output id="phaseOut"></output
+              ><input
+                id="phase"
+                type="range"
+                min="0"
+                max="300"
+                value="65"
+                step="5"
+            /></label>
+            <label
+              >Along-track impulse <output id="impulseOut"></output
+              ><input
+                id="impulse"
+                type="range"
+                min="-24"
+                max="26"
+                value="12"
+                step="1"
+            /></label>
+            <div class="row">
+              <button id="fly" class="primary">Fly manoeuvre</button
+              ><button id="finish">Skip to arrival</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Navigation log</legend>
+            <div class="row">
+              <button id="reverse">Reverse burn</button
+              ><button id="save">Save flight SVG</button
+              ><button id="reset">Restore orbit</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

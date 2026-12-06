@@ -155,6 +155,7 @@
       audio ||= new AudioContext();
       await audio.resume();
       if (version !== id) return;
+      Studio.showScene(el("rings"));
       function pulse() {
         if (version !== id) return;
         try {

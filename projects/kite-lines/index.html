@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kite Lines · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/physics-stage.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/physics-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Kite Lines</h1>
+        <p>
+          Fly a two-line kite over the dunes. Hold one handle to steer and leave
+          a coloured ribbon of the route you flew.
+        </p>
+      </header>
+      <div class="workbench">
+        <figure>
+          <svg
+            id="exhibit"
+            viewBox="0 0 720 420"
+            role="img"
+            aria-label="Kite moving in a gust field with two control lines, wind streamers and a drawn flight ribbon"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Flying handles</legend>
+            <div class="row">
+              <button id="left">Pull left</button
+              ><button id="right">Pull right</button>
+            </div>
+            <label
+              >Persistent line bias <output id="trimOut"></output
+              ><input
+                id="trim"
+                type="range"
+                min="-100"
+                max="100"
+                value="0"
+                step="1"
+            /></label>
+            <label
+              >Wind band<select id="wind">
+                <option value="sea">Sea breeze</option>
+                <option value="gust">Gust front</option>
+                <option value="calm">Evening calm</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>Flight ribbon</legend>
+            <div class="row">
+              <button id="launch" class="primary">Raise kite</button
+              ><button id="hold">Hold flight</button
+              ><button id="reset">Clear field</button
+              ><button id="save">Save flown ribbon</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

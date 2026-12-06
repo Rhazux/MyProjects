@@ -1,0 +1,14 @@
+:root {
+  --paper: #e6ebe2;
+  --ink: #264747;
+  --line: #8ba89d;
+  --surface: #f7f5e3;
+  --accent: #246764;
+  --on: #fff8e4;
+}
+#exhibit {
+  cursor: crosshair;
+}
+figure {
+  border: 6px solid #637968;
+}

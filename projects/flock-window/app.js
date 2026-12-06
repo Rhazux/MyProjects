@@ -162,7 +162,7 @@ function advance(ticks) {
 }
 function animate(now) {
   if (!running) return;
-  remainder += Math.min(0.1, (now - previous) / 1000);
+  remainder += Math.max(0, Math.min(0.1, (now - previous) / 1000));
   previous = now;
   const n = Math.floor(remainder * 30);
   if (n) {
@@ -243,6 +243,7 @@ bind("step", () => {
 bind("run", () => {
   if (running) stop();
   else {
+    Studio.showScene(stage);
     running = true;
     previous = performance.now();
     remainder = 0;

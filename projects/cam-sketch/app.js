@@ -160,6 +160,7 @@
   el("run").onclick = () => {
     if (timer) stop();
     else {
+      Studio.showScene(el("cam"));
       timer = setInterval(() => {
         angle = (angle + 3) % 360;
         draw();
