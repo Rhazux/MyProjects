@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const { nextDrawing, difference } = require("./scene-difference.cjs");
 const surface = (p) => p.locator("#exhibit");
 async function drag(page, coords) {
@@ -83,6 +84,13 @@ async function action(page, slug) {
 }
 async function exercise(page, slug) {
   const canvas = surface(page),
+    artwork = async () => {
+      const png = await canvas.evaluate((surface) =>
+        surface.toDataURL("image/png"),
+      );
+      return createHash("sha256").update(png).digest("hex");
+    },
+    original = await artwork(),
     shot = () => canvas.screenshot(),
     before = await shot();
   await action(page, slug);
@@ -159,10 +167,9 @@ async function exercise(page, slug) {
   await click("save");
   assert.equal((await dl).suggestedFilename(), slug + ".png");
   await click("reset");
-  const restored = await shot();
   assert.equal(
-    await difference(page, before, restored),
-    0,
+    await artwork(),
+    original,
     "reset restores the illustrated starting state",
   );
 }
