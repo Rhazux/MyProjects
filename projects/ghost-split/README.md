@@ -19,3 +19,5 @@ Open **Replace lap data** and choose a CSV for either lap. See [Lap A](examples/
 Each clock uses linear interpolation between the two samples bracketing the cursor. Row two of A's data is at 400 m while row two of B's is at 200 m. Comparing those rows would mix two different positions. Both plots use the intersection of the distance ranges and need a shared interval of positive length. The gap bends at sample distances from either lap.
 
 From the repository root, `node --test projects/ghost-split/core.test.cjs` runs the rule checks with Node.js 24.
+
+The **Equal-time points** controls jump to ties, including crossings between sampled distances. In the example, use the 300 m button to inspect the lead change.

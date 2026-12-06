@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f2e8" />
+    <title>MyProjects · Interactive gallery</title>
+    <link rel="stylesheet" href="assets/gallery.css" />
+    <script defer src="assets/gallery.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <strong>Rhazux / MyProjects</strong
+        ><a href="https://github.com/Rhazux/MyProjects">Source on GitHub ↗</a>
+      </nav>
+      <header>
+        <h1>The playground<span>.</span></h1>
+        <p>
+          Draw a sprite, reroute a river or send a lighthouse signal. Pick a
+          project and try it in your browser.
+        </p>
+      </header>
+      <section aria-label="Project filters" class="controls">
+        <div id="filters">
+          <button aria-pressed="true" data-group="All">All</button
+          ><button aria-pressed="false" data-group="Make">Make</button
+          ><button aria-pressed="false" data-group="Play">Play</button
+          ><button aria-pressed="false" data-group="Sound">Sound</button
+          ><button aria-pressed="false" data-group="Explore">Explore</button
+          ><button aria-pressed="false" data-group="Plan">Plan</button>
+        </div>
+        <label
+          ><span>Find a project</span
+          ><input
+            id="search"
+            type="search"
+            autocomplete="off"
+            placeholder="Search projects"
+        /></label>
+      </section>
+      <p id="results" role="status">17 projects</p>
+      <div id="gallery">
+        <article data-category="Make">
+          <a class="card feature" href="projects/shift-ink/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/shift-ink.webp"
+                width="640"
+                height="360"
+                alt=""
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Shift Ink</h2>
+                <p>
+                  Draw a character, animate its wings or start with a blank
+                  sprite.
+                </p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Play">
+          <a class="card feature" href="projects/sluice-yard/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/sluice-yard.webp"
+                width="640"
+                height="360"
+                alt=""
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Sluice Yard</h2>
+                <p>Draw a dam. Add water and sand. Turn gravity sideways.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Sound">
+          <a class="card" href="projects/beat-mosaic/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/beat-mosaic.webp"
+                width="640"
+                height="360"
+                alt=""
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Beat Mosaic</h2>
+                <p>Tap out two rhythms and bounce their shared cycle to WAV.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Play">
+          <a class="card" href="projects/lantern-grammar/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/lantern-grammar.webp"
+                width="640"
+                height="360"
+                alt=""
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Lantern Grammar</h2>
+                <p>
+                  Work out the keeper’s code and flash a reply across the
+                  harbour.
+                </p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Make">
+          <a class="card" href="projects/typecase/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/typecase.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Typecase</h2>
+                <p>Set a two-colour poster from a finite drawer of letters.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Explore">
+          <a class="card" href="projects/cam-sketch/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/cam-sketch.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Cam Sketch</h2>
+                <p>Edit eight lift stations and turn a mechanical cam.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Explore">
+          <a class="card" href="projects/bearing-book/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/bearing-book.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Bearing Book</h2>
+                <p>Triangulate a position on a hand-drawn survey sheet.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Make">
+          <a class="card" href="projects/fold-check/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/fold-check.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Fold Check</h2>
+                <p>Lay out a booklet and inspect how its nested sheets fold.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Explore">
+          <a class="card" href="projects/cache-walk/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/cache-walk.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Cache Walk</h2>
+                <p>
+                  Predict the next cache miss and inspect the evicted block.
+                </p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Sound">
+          <a class="card" href="projects/subtitle-spool/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/subtitle-spool.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Subtitle Spool</h2>
+                <p>
+                  Time captions to a harbour reel and export the corrected SRT.
+                </p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Play">
+          <a class="card" href="projects/crossfold/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/crossfold.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Crossfold</h2>
+                <p>Rebuild a solid from three views and inspect it in 3D.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Sound">
+          <a class="card" href="projects/splice-ledger/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/splice-ledger.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Splice Ledger</h2>
+                <p>
+                  Zoom into a waveform, audition a cut and save its samples.
+                </p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Explore">
+          <a class="card" href="projects/patchline/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/patchline.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Patchline</h2>
+                <p>Trace a desk cable, rewire the cabinet and undo a move.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Plan">
+          <a class="card" href="projects/platform-zero/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/platform-zero.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Platform Zero</h2>
+                <p>
+                  Arrange a station timetable and see which platforms fill up.
+                </p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Explore">
+          <a class="card" href="projects/ghost-split/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/ghost-split.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Ghost Split</h2>
+                <p>Scrub two laps and jump to the instant their clocks meet.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Plan">
+          <a class="card" href="projects/platewright/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/platewright.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Platewright</h2>
+                <p>Load both sleeves from the plates you actually have.</p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+        <article data-category="Play">
+          <a class="card" href="projects/alibi-pod-lupou/public/index.html"
+            ><div class="art">
+              <img
+                src="assets/previews/alibi-pod-lupou.webp"
+                width="640"
+                height="360"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">
+              <div>
+                <h2>Alibi Under the Lens</h2>
+                <p>
+                  Compare three witness accounts and reveal the decisive words.
+                </p>
+              </div>
+              <span class="open" aria-hidden="true">↗</span>
+            </div></a
+          >
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

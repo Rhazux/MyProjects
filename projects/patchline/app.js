@@ -1,6 +1,11 @@
 const { desks, ports, classroom, trace, connect, disconnect } = Patchline;
 const byId = (id) => document.getElementById(id);
 let leads = classroom();
+const history = [];
+function keepPrevious() {
+  history.push({ leads, desk: deskInput.value });
+  if (history.length > 40) history.shift();
+}
 const deskInput = byId("desk"),
   portInput = byId("port");
 desks.forEach((desk, i) => deskInput.add(new Option(desk.name, i)));
@@ -68,6 +73,7 @@ function draw() {
   });
 }
 function render(preferred) {
+  byId("undo").disabled = !history.length;
   const desk = active();
   byId("trace").textContent = trace(leads, desk).join(" → ");
   byId("unplug").disabled = !leads[desk.panel];
@@ -87,13 +93,16 @@ deskInput.onchange = () => {
   render();
 };
 byId("unplug").onclick = () => {
+  keepPrevious();
   leads = disconnect(leads, active().panel);
   byId("status").textContent = "Lead unplugged. The fixed run stays connected.";
   render();
 };
 byId("attach").onclick = () => {
   try {
-    leads = connect(leads, active().panel, portInput.value);
+    const next = connect(leads, active().panel, portInput.value);
+    if (leads[active().panel] !== portInput.value) keepPrevious();
+    leads = next;
     byId("status").textContent =
       "Connected " + active().panel + " to " + portInput.value + ".";
     render();
@@ -101,7 +110,15 @@ byId("attach").onclick = () => {
     byId("status").textContent = error.message;
   }
 };
+byId("undo").onclick = () => {
+  const previous = history.pop();
+  leads = previous.leads;
+  deskInput.value = previous.desk;
+  render();
+  byId("status").textContent = "Previous cable position restored.";
+};
 byId("reset").onclick = () => {
+  history.length = 0;
   leads = classroom();
   deskInput.value = "1";
   render();

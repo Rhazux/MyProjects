@@ -17,3 +17,5 @@ Try the first drawing, **Landing**. On the floor, fill the near row from left to
 A silhouette records occupied sight lines. In **Hidden corner**, removing one corner from a full 2 × 2 × 2 block leaves every sight line covered. Both builds win because the game compares projected cells. The asymmetric test fixes the expected right-view coordinates independently of the drawing code.
 
 From the repository root, `node --test projects/crossfold/core.test.cjs` runs the rule checks with Node.js 24.
+
+The isometric preview redraws after every layer edit, undo and reset. It shows your candidate, keeping the target solid concealed.

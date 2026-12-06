@@ -22,3 +22,5 @@ The in point belongs to the cut and the out point is exclusive. The example cont
 Imports accept little-endian RIFF/WAVE with a single mono 16-bit PCM format chunk (16 bytes, or 18 with an empty extension), followed by one nonempty data chunk. Unknown, correctly padded metadata chunks are skipped. The rate must be 8,000–96,000 Hz, the file at most 4 MiB and the cue at most 120 seconds. Truncated chunks or unsupported formats leave the current cue available.
 
 From the repository root, `node --test projects/splice-ledger/core.test.cjs` runs the rule checks with Node.js 24.
+
+**Zoom to selection** expands the selected samples across the waveform. The edge labels give absolute source time. **Show whole cue** restores the full timeline; either view exports exactly the same range.

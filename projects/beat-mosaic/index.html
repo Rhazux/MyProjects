@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#211e2c" />
+    <title>Beat Mosaic</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <div>
+          <h1>Beat Mosaic</h1>
+          <p>
+            Build two loops of different lengths, hear their accents slide past
+            each other and record the full cycle.
+          </p>
+        </div>
+      </header>
+      <div class="deck">
+        <section class="orbit">
+          <svg
+            id="rings"
+            viewBox="0 0 360 360"
+            role="img"
+            aria-label="Two circular rhythm patterns and their current steps"
+          ></svg>
+        </section>
+        <section class="rack stack">
+          <div class="controls">
+            <button id="play" class="primary">Play rhythm</button
+            ><button id="step">Step once</button
+            ><button id="rewind">Rewind</button>
+          </div>
+          <label
+            >Tempo (BPM)<input
+              id="tempo"
+              type="number"
+              min="50"
+              max="200"
+              value="120"
+          /></label>
+          <div id="tracks"></div>
+          <p class="readout" id="cycle"></p>
+          <div class="controls">
+            <button id="export">Bounce cycle to WAV</button
+            ><button id="reset">Restore duet</button>
+          </div>
+        </section>
+      </div>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </body>
+</html>

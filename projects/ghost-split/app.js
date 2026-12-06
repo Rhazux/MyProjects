@@ -112,6 +112,30 @@ function prepare() {
         .filter((d) => d >= lo && d <= hi),
     ]),
   ].sort((a, b) => a - b);
+  const equal = [];
+  for (let i = 0; i < knots.length; i++) {
+    const d = knots[i],
+      diff = split(...laps, d);
+    if (Math.abs(diff) < 1e-9) equal.push(d);
+    if (i > 0) {
+      const prev = knots[i - 1],
+        before = split(...laps, prev);
+      if (before * diff < 0)
+        equal.push(prev + ((d - prev) * before) / (before - diff));
+    }
+  }
+  el("crossings").replaceChildren();
+  for (const d of equal) {
+    const b = document.createElement("button");
+    b.textContent = Number(d.toFixed(2)) + " m";
+    b.onclick = () => {
+      x = d;
+      draw();
+    };
+    el("crossings").append(b);
+  }
+  if (!equal.length)
+    el("crossings").textContent = "The clocks do not meet in this interval.";
   x = Math.max(lo, Math.min(hi, x));
   for (const id of ["cursor", "distance"]) {
     el(id).min = lo;

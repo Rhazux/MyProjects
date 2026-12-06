@@ -1,0 +1,75 @@
+:root {
+  --bg: #e7e8d9;
+  --paper: #f8f6e8;
+  --accent: #185d49;
+  --ink: #1d302b;
+  --muted: #4b5e51;
+  --line: #a3af98;
+  --display: ui-monospace, monospace;
+}
+.trace {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+.board {
+  margin: 18px 0;
+  padding: clamp(16px, 3vw, 30px);
+  border: 6px solid #57665b;
+  border-radius: 12px;
+  background-color: #1d3e35;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 23px,
+    #57846a35 24px,
+    transparent 25px
+  );
+  color: #e2f5d6;
+}
+#chips {
+  display: grid;
+  gap: 14px;
+}
+.set {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: monospace;
+}
+.chip {
+  padding: 9px 16px;
+  min-width: 72px;
+  border: 2px solid #768e7a;
+  border-block: 5px double #a7b895;
+  background: #24332f;
+  color: #cbe2c8;
+  text-align: center;
+}
+.chip.active {
+  background: #d9e7a4;
+  color: #263c2e;
+}
+.board .readout {
+  margin: 19px 0 3px;
+}
+.transport {
+  margin-bottom: 13px;
+}
+#ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#ribbon button {
+  font-family: monospace;
+}
+.trace input {
+  width: 100%;
+}
+@media (max-width: 850px) {
+  .trace {
+    grid-template-columns: 1fr;
+  }
+}

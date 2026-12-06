@@ -26,6 +26,7 @@ function sendError(req, res, status, message) {
 export function createApp({ apiKey = process.env.OPENAI_API_KEY, assess = assessCase } = {}) {
   const app = express();
   app.use(express.json({ limit: "64kb" }));
+  app.get("/runtime.js", (_req,res)=>res.type("application/javascript").send("window.alibiLiveServer = true;"));
   app.use(express.static(fileURLToPath(new URL("./public/", import.meta.url))));
 
   async function check(req, res) {

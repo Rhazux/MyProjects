@@ -7,6 +7,8 @@ let cue,
   source,
   playVersion = 0,
   importVersion = 0;
+let windowStart = 0,
+  windowEnd = 0;
 function stop() {
   playVersion++;
   if (source) {
@@ -23,8 +25,11 @@ function render() {
   el("last").value = last;
   el("start").value = first / cue.rate;
   el("end").value = last / cue.rate;
-  const x = (800 * first) / n,
-    end = (800 * last) / n;
+  const position = (i) =>
+    800 *
+    Math.max(0, Math.min(1, (i - windowStart) / (windowEnd - windowStart)));
+  const x = position(first),
+    end = position(last);
   el("region").setAttribute("x", x);
   el("region").setAttribute("width", end - x);
   el("edges").setAttribute("d", "M" + x + " 0v150 M" + end + " 0v150");
@@ -39,6 +44,9 @@ function render() {
     last +
     ")";
   el("play").disabled = el("save").disabled = !count;
+  const zoomed = windowStart !== 0 || windowEnd !== n;
+  el("zoom").disabled = !zoomed && !count;
+  el("zoom").textContent = zoomed ? "Show whole cue" : "Zoom to selection";
 }
 function loadCue(next, name, isExample = false) {
   stop();
@@ -51,6 +59,15 @@ function loadCue(next, name, isExample = false) {
     cue.rate.toLocaleString("en-US") + " Hz · mono / 16-bit";
   el("length").textContent = (n / cue.rate).toFixed(3) + " s";
   el("first").max = el("last").max = n;
+  windowStart = 0;
+  windowEnd = n;
+  drawWave();
+  render();
+}
+function drawWave() {
+  const n = windowEnd - windowStart;
+  el("origin").textContent = (windowStart / cue.rate).toFixed(3) + " s";
+  el("length").textContent = (windowEnd / cue.rate).toFixed(3) + " s";
   const bins = Math.min(800, n),
     marks = [];
   for (let bin = 0; bin < bins; bin++) {
@@ -61,8 +78,8 @@ function loadCue(next, name, isExample = false) {
       j < Math.floor(((bin + 1) * n) / bins);
       j++
     ) {
-      low = Math.min(low, cue.samples[j]);
-      high = Math.max(high, cue.samples[j]);
+      low = Math.min(low, cue.samples[windowStart + j]);
+      high = Math.max(high, cue.samples[windowStart + j]);
     }
     const x = ((bin + 0.5) * 800) / bins;
     marks.push(
@@ -75,8 +92,18 @@ function loadCue(next, name, isExample = false) {
     );
   }
   el("peaks").setAttribute("d", marks.join(" "));
-  render();
 }
+el("zoom").onclick = () => {
+  if (windowStart !== 0 || windowEnd !== cue.samples.length) {
+    windowStart = 0;
+    windowEnd = cue.samples.length;
+  } else {
+    windowStart = first;
+    windowEnd = last;
+  }
+  drawWave();
+  render();
+};
 function move(side, index) {
   stop();
   if (side === "first") {

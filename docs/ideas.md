@@ -1,11 +1,9 @@
 # Idea bank
 
-Choose four to six ideas with different inputs, interactions and outcomes. When one ships, move it from this bank to the [catalogue](../README.md). Give each selection a testable example before building it.
+Choose ideas with different inputs, interactions and outcomes. When one ships, move it from this bank to the [catalogue](../README.md). Give each selection a testable example before building it.
 
 ## Graphics and print
 
-- **Shift Ink** — draw with onion skins and export a transparent animation strip.
-- **Fold Check** — impose eight booklet pages and trace their order after folding.
 - **Contact Proof** — lay out local photos, filenames and annotation space on a printable contact sheet.
 - **Palette Weaver** — dither an image with a limited palette and inspect individual exported pixels.
 - **Glyph Stencil** — bridge enclosed letter shapes so their islands survive cutting.
@@ -16,7 +14,6 @@ Choose four to six ideas with different inputs, interactions and outcomes. When 
 - **Switchyard Post** — route letter wagons to their sidings and replay the winning moves.
 - **Alibi Window** — arrange times and travel intervals on a timeline to find which witness journeys fit.
 - **One More Room** — join dungeon tiles at their doors and trace a route to the exit.
-- **Lantern Grammar** — infer a lighthouse code from examples and transmit a verifiable reply.
 - **Borrowed Gravity** — rotate a room's gravity to deliver a crate within a move limit.
 - **Museum After Hours** — program a guide figurine and step through its museum route.
 
@@ -33,7 +30,6 @@ Choose four to six ideas with different inputs, interactions and outcomes. When 
 
 - **Shiftprint** — adjust gearbox ratios and print the engine speed after each upshift.
 - **Parking Paper** — fit measured car footprints around fixed obstacles and show overlaps.
-- **Cam Sketch** — edit lift by angle and watch a follower travel through one revolution.
 - **Wheel Scribe** — align two bolt-circle patterns and export a dimensioned drawing.
 - **Service Folio** — arrange fictional receipts by date and flag a backwards odometer reading.
 - **Bench Gearbox** — mesh gears on a grid and calculate output direction and speed ratio.
@@ -42,8 +38,6 @@ Choose four to six ideas with different inputs, interactions and outcomes. When 
 
 - **Roofline Radio** — mix local weather sounds and save a recipe that reproduces the ambience.
 - **Foley Steps** — sync footsteps to a looping animation by marking contact frames.
-- **Subtitle Spool** — align subtitles to two anchors and flag new overlaps.
-- **Beat Mosaic** — edit interlocking rhythm patterns and locate their next shared downbeat.
 - **Loop Seam** — audition a loop with different boundaries and crossfade lengths.
 - **Exposure Sheet** — assign drawings to frames and print a timing sheet with holds.
 
@@ -52,7 +46,6 @@ Choose four to six ideas with different inputs, interactions and outcomes. When 
 - **Queue Lantern** — replay the same synthetic job arrivals under different queue policies.
 - **Bit Postcard** — draw a monochrome postcard and inspect the eight pixels controlled by one byte.
 - **Clock Drift Desk** — align sensor recordings on two events and measure the residual error at a third.
-- **Cache Walk** — step through memory reads and identify which one evicts a cache entry.
 - **Truthboard** — wire logic gates against a truth table and inspect a failing input.
 - **Frame Courier** — reassemble a postcard from fragments and locate missing or duplicated pieces.
 
@@ -71,7 +64,6 @@ Choose four to six ideas with different inputs, interactions and outcomes. When 
 - **Trail Rubbing** — smooth an elevation profile while keeping selected summits fixed.
 - **Shadow Dial** — move a light around an object until its shadow fits a target.
 - **Tile Census** — classify a fictional aerial survey and calculate area at the map scale.
-- **Bearing Book** — intersect bearings and measure how a small angle error moves the result.
 - **Rain Archive** — recover daily readings from recorded totals and identify unconstrained values.
 
 ## Text and archives
@@ -79,6 +71,5 @@ Choose four to six ideas with different inputs, interactions and outcomes. When 
 - **Margin Choir** — attach printable notes to chosen lines of a short passage.
 - **Footnote Ferry** — reorganise a Markdown excerpt and audit duplicated or orphaned footnotes.
 - **Archive Tray** — arrange fictional objects and captions on a floor plan and export a gallery walk.
-- **Typecase** — set a poster from a finite tray of letters and identify the first missing piece.
 - **Proof Route** — order a geometry proof and inspect the missing prerequisite at an invalid step.
 - **Index Detective** — rebuild an index and link each entry to occurrences on supplied pages.

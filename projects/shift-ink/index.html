@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#201f36" />
+    <title>Shift Ink</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <div>
+          <h1>Shift Ink</h1>
+          <p>
+            Animate a lantern moth one pixel at a time, then take its
+            transparent sprite strip into a game.
+          </p>
+        </div>
+      </header>
+      <div class="split">
+        <section class="panel editor">
+          <div class="bar">
+            <h2>Pixel editor</h2>
+            <label
+              ><input id="onion" type="checkbox" checked /> Onion skin</label
+            >
+          </div>
+          <canvas
+            id="grid"
+            width="384"
+            height="384"
+            tabindex="0"
+            aria-label="16 by 16 pixel editor. Arrow keys move the cursor and Space paints."
+          ></canvas>
+          <div id="palette" class="controls"></div>
+          <div class="controls">
+            <label
+              >Custom ink<input
+                id="color"
+                type="color"
+                value="#58b8ff" /></label
+            ><button id="newInk">Add ink</button
+            ><button id="blank">Start blank sprite</button
+            ><label class="mirror"
+              ><input type="checkbox" id="mirror" /> Mirror stroke</label
+            >
+          </div>
+          <p class="note">
+            Drag to paint. Arrow keys move the cursor. Space paints the selected
+            ink.
+          </p>
+        </section>
+        <aside class="stack">
+          <section class="preview">
+            <h2>Flight preview</h2>
+            <canvas
+              id="preview"
+              width="144"
+              height="144"
+              aria-label="Current moth frame"
+            ></canvas>
+            <div class="controls">
+              <button id="play">Play loop</button
+              ><label
+                >Frames per second<input
+                  id="fps"
+                  type="range"
+                  min="2"
+                  max="16"
+                  value="6"
+              /></label>
+            </div>
+          </section>
+          <div class="controls">
+            <button class="primary" id="export">Export PNG strip</button
+            ><button id="undo">Undo</button
+            ><button id="reset">Restore moth</button
+            ><button id="saveProject">Save editable sprite</button
+            ><label class="picker"
+              >Open sprite<input id="openProject" type="file" accept=".json"
+            /></label>
+          </div>
+        </aside>
+      </div>
+      <section class="timeline">
+        <div class="bar">
+          <h2>Frames</h2>
+          <div class="controls">
+            <button id="copy">Duplicate frame</button
+            ><button id="remove">Delete frame</button>
+          </div>
+        </div>
+        <div id="frames"></div>
+        <p id="measure" class="mono"></p>
+      </section>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </body>
+</html>

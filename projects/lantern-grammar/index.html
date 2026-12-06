@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142338" />
+    <title>Lantern Grammar</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <div>
+          <h1>Lantern Grammar</h1>
+          <p>
+            Learn a fictional harbour’s signal language from the keeper’s log,
+            then flash a reply across the water.
+          </p>
+        </div>
+      </header>
+      <div class="night">
+        <svg
+          viewBox="0 0 760 235"
+          role="img"
+          aria-label="Lighthouse beacon overlooking the harbour"
+        >
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#172946" />
+              <stop offset="1" stop-color="#a896a4" />
+            </linearGradient>
+            <linearGradient id="beam">
+              <stop stop-color="#ffe3a2" stop-opacity=".85" />
+              <stop offset="1" stop-color="#fff5c3" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect width="760" height="235" fill="url(#sky)" />
+          <circle cx="595" cy="48" r="20" fill="#ecddc6" />
+          <path
+            d="M0 164Q130 153 212 165T440 164T760 160V235H0"
+            fill="#26465e"
+          />
+          <g id="sea"></g>
+          <path
+            d="M0 192L68 178 114 161 164 170 204 190 265 197 298 215 354 234H0"
+            fill="#222e3b"
+          />
+          <path d="M102 164l6-75h17l8 80z" fill="#e1ceb6" />
+          <path d="M107 110h20l1 14h-22z" fill="#9b6254" />
+          <path d="M103 89v-13h26v13zm-3-15 16-14 17 14z" fill="#283241" />
+          <rect x="110" y="77" width="13" height="10" fill="#ffdf91" />
+          <path id="light" d="M119 82L690 38v91z" fill="url(#beam)" />
+        </svg>
+      </div>
+      <div class="split logbook">
+        <section class="panel">
+          <h2>Keeper’s log</h2>
+          <div id="log"></div>
+        </section>
+        <section class="panel stack">
+          <p class="mono" id="chapter"></p>
+          <h2 id="task"></h2>
+          <p id="buffer" class="signal" aria-live="polite"></p>
+          <div class="controls">
+            <button id="short">Short flash</button
+            ><button id="long">Long flash</button
+            ><button id="undo">Undo</button>
+          </div>
+          <div class="controls">
+            <button id="send" class="primary">Transmit reply</button
+            ><button id="next" disabled>Next watch</button
+            ><button id="reset">Restart watches</button>
+          </div>
+        </section>
+      </div>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </body>
+</html>

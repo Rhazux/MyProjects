@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="core.js"></script>
     <script defer src="app.js"></script>
-  </head>
+  <link rel="stylesheet" href="../../assets/navigation.css"></head>
   <body>
-    <main>
+    <main><a class="gallery-return" href="../../index.html">← Playground</a>
       <header>
         <h1>Patchline</h1>
         <p>
@@ -45,7 +45,7 @@
         <button id="unplug">Unplug lead</button
         ><label>Switch port<select id="port"></select></label
         ><button id="attach">Connect lead</button
-        ><button id="reset">Restore classroom</button>
+        ><button id="undo" disabled>Undo cable move</button><button id="reset">Restore classroom</button>
       </div>
       <p class="status" id="status" role="status"></p>
     </main>

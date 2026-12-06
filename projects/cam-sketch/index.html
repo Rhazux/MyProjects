@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e6e9e3" />
+    <title>Cam Sketch</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <div>
+          <h1>Cam Sketch</h1>
+          <p>
+            Shape a cam from eight lift measurements and watch a translating
+            follower ride the profile.
+          </p>
+        </div>
+      </header>
+      <div class="machine">
+        <section class="drawing">
+          <svg
+            id="cam"
+            viewBox="0 0 400 295"
+            role="img"
+            aria-label="Rotating cam and vertically translating follower"
+          ></svg>
+          <div class="controls">
+            <button id="run">Turn shaft</button
+            ><label
+              >Shaft angle<input
+                id="angle"
+                type="range"
+                min="0"
+                max="359"
+                value="90"
+            /></label>
+          </div>
+        </section>
+        <section class="graph">
+          <h2>Lift through one revolution</h2>
+          <svg
+            id="chart"
+            viewBox="0 0 440 180"
+            role="img"
+            aria-label="Lift versus shaft angle"
+          ></svg>
+          <p id="reading" class="readout"></p>
+          <label
+            >Lift profile<select id="preset">
+              <option>Rise and return</option>
+              <option>Double lobe</option>
+              <option>Dwell</option>
+            </select></label
+          >
+        </section>
+      </div>
+      <section class="panel">
+        <div class="controls">
+          <h2>Lift stations</h2>
+          <button id="export">Export 360° CSV</button
+          ><button id="reset">Restore profile</button>
+        </div>
+        <div id="stations"></div>
+      </section>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </body>
+</html>

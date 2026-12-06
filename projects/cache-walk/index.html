@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#192b29" />
+    <title>Cache Walk</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <div>
+          <h1>Cache Walk</h1>
+          <p>
+            Step a memory trace through a tiny cache. Predict a hit or miss,
+            then inspect exactly which block moved.
+          </p>
+        </div>
+      </header>
+      <section class="trace panel">
+        <label
+          >Block addresses · decimal or hexadecimal<input
+            type="text"
+            id="input"
+            maxlength="1600"
+        /></label>
+        <div class="controls">
+          <label
+            >Sets<select id="sets">
+              <option>1</option>
+              <option selected>2</option>
+              <option>4</option>
+            </select></label
+          ><label
+            >Ways per set<select id="ways">
+              <option>1</option>
+              <option selected>2</option>
+              <option>4</option>
+            </select></label
+          ><label
+            >Replacement<select id="policy">
+              <option>LRU</option>
+              <option>FIFO</option>
+            </select></label
+          ><button id="apply">Load trace</button
+          ><button id="reset">Restore example</button>
+        </div>
+      </section>
+      <div class="board">
+        <div id="chips"></div>
+        <p class="readout" id="event"></p>
+        <p id="score" class="mono"></p>
+      </div>
+      <div class="controls transport">
+        <button id="prev">Step back</button
+        ><button id="next" class="primary">Read next block</button
+        ><button id="hit">Predict hit</button
+        ><button id="miss">Predict miss</button
+        ><button id="csv">Export trace CSV</button>
+      </div>
+      <div id="ribbon" aria-label="Trace position"></div>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </body>
+</html>
