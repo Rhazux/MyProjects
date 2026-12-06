@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flock Window</title>
+    <link rel="stylesheet" href="../../assets/play-fields.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="../../index.html">← Playground</a>
+      <header>
+        <h1>Flock Window</h1>
+        <p>
+          Walk a lantern through the dusk marsh. Call the flock towards you,
+          then guide the stragglers around the reeds into a roost.
+        </p>
+      </header>
+      <div class="desk">
+        <section aria-label="Workspace">
+          <div class="scene">
+            <svg
+              class="stage"
+              id="stage"
+              viewBox="0 0 800 440"
+              tabindex="0"
+              role="group"
+              aria-label="Marsh map. Drag the lantern or focus the map and use arrow keys to walk the shepherd."
+            ></svg>
+            <div class="strip">
+              <output id="readout"></output><span id="detail"></span>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Night patrol</legend>
+            <label for="roost">Destination</label
+            ><select id="roost">
+              <option value="west">Alder island</option>
+              <option value="east" selected>Reed haven</option>
+            </select>
+            <div class="row">
+              <button id="run" class="primary">Start patrol</button
+              ><button id="step">Step a second</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Shepherd’s lantern</legend>
+            <div class="row">
+              <button id="call" aria-pressed="true">Gather birds</button
+              ><button id="drive" aria-pressed="false">Drive birds</button>
+            </div>
+            <p class="note">
+              Drag the lantern within the flock’s hearing circle. Gather
+              attracts birds; drive nudges them away. Arrow keys move the
+              lantern.
+            </p>
+            <div class="moves">
+              <button id="north" aria-label="Move north">↑</button
+              ><button id="west" aria-label="Move west">←</button
+              ><button id="east" aria-label="Move east">→</button
+              ><button id="south" aria-label="Move south">↓</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Patrol log</legend>
+            <div class="row">
+              <button id="export">Save bird census</button
+              ><button id="reset">Recall flock</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

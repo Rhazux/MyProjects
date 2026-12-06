@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Treaty Table · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/workshop.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Treaty Table</h1>
+        <p>
+          Give each group of festival visitors a ranked ballot. Count the same
+          votes two ways and follow the transfers.
+        </p>
+      </header>
+      <div class="countroom">
+        <section class="display">
+          <svg
+            id="exhibit"
+            viewBox="0 0 640 330"
+            class="board"
+            role="img"
+            aria-label="Two counts showing votes for each festival proposal"
+          ></svg>
+          <div id="result"></div>
+          <div class="tools" id="ties"></div>
+        </section>
+        <section class="panel">
+          <h2>Ballot box</h2>
+          <p>Select a group to rewrite its ranking, or add another group.</p>
+          <div id="groups" class="tools"></div>
+          <div id="rank" aria-label="Rank proposals"></div>
+          <label
+            >Voters in this group
+            <input id="weight" type="number" min="1" max="99"
+          /></label>
+          <div class="tools">
+            <button id="add">Add group</button
+            ><button id="remove">Remove group</button>
+          </div>
+        </section>
+      </div>
+      <div class="footer">
+        <details>
+          <summary>Rename proposals</summary>
+          <div id="names"></div>
+        </details>
+        <div class="tools">
+          <button id="save" class="primary">Export count report</button
+          ><button id="reset">Restore festival vote</button>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

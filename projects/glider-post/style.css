@@ -1,0 +1,26 @@
+:root {
+  --bg: #f4efe1;
+  --panel: #fffaf0;
+  --ink: #243e43;
+  --accent: #a43d27;
+  --buttonInk: #fffaf0;
+  --rule: #bbba9d;
+}
+.scene {
+  border-radius: 4px 24px 4px 4px;
+}
+.under {
+  font:
+    600 0.84rem/1.6 "Courier New",
+    monospace;
+}
+.strip {
+  background: repeating-linear-gradient(
+    130deg,
+    #d9e7e1 0 7px,
+    #f6eedc 7px 17px
+  );
+}
+.stage {
+  cursor: crosshair;
+}

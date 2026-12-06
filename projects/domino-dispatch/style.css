@@ -1,0 +1,26 @@
+:root {
+  --bg: #173d3a;
+  --panel: #214e49;
+  --ink: #f4e7ca;
+  --accent: #f2bd67;
+  --buttonInk: #193a37;
+  --rule: #628179;
+}
+.scene {
+  border: 6px solid #aa8155;
+  border-radius: 22px;
+  box-shadow: 0 10px 24px #102f2c;
+}
+.strip {
+  color: #f4dbab;
+}
+.desk {
+  align-items: center;
+}
+header h1 {
+  font-family: Georgia, serif;
+  color: #f6cb83;
+}
+.stage {
+  cursor: crosshair;
+}

@@ -1,0 +1,71 @@
+:root {
+  --paper: #f0e2d5;
+  --ink: #37252b;
+  --line: #bc9e94;
+  --surface: #fff6e8;
+  --accent: #883151;
+  --on: #fff9e8;
+}
+.bench {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+}
+.silk {
+  background: #381f30;
+  padding: 12px clamp(6px, 2vw, 24px);
+  border: 8px solid #664735;
+  border-radius: 20px;
+  align-self: start;
+  box-shadow: inset 0 0 0 2px #c38d74;
+}
+#bobbins {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+  padding-top: 8px;
+}
+#bobbins button {
+  border: 3px solid transparent;
+  width: 12%;
+  min-height: 44px;
+  background: var(--thread);
+  color: #fff;
+  font: bold 1rem Georgia;
+  text-shadow:
+    0 1px 3px #20121b,
+    0 0 3px #000;
+  border-radius: 14px 14px 8px 8px;
+  touch-action: none;
+}
+#bobbins button[aria-pressed="true"] {
+  border-color: white;
+}
+.panel {
+  display: grid;
+  gap: 15px;
+  align-content: start;
+}
+.panel h2 {
+  margin-bottom: 0;
+}
+.panel label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.panel input[type="color"] {
+  height: 38px;
+  width: 62px;
+  padding: 3px;
+}
+.measure {
+  border-block: 1px dashed var(--line);
+  padding: 10px 0;
+}
+@media (max-width: 720px) {
+  .bench {
+    grid-template-columns: 1fr;
+  }
+}

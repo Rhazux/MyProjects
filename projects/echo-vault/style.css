@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --paper: #0e2029;
+  --ink: #eff3df;
+  --line: #476571;
+  --surface: #152d37;
+  --accent: #aaf1ba;
+  --on: #112922;
+}
+.room {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 19px;
+  align-items: start;
+}
+.stage {
+  background: #10232d;
+  border: 1px solid #547783;
+  border-radius: 12px;
+  padding: 8px;
+  overflow: hidden;
+}
+.stage #exhibit {
+  touch-action: none;
+  cursor: crosshair;
+}
+.room aside {
+  display: grid;
+  gap: 10px;
+}
+.room aside h2 {
+  margin-bottom: 0;
+}
+.room aside > label {
+  display: grid;
+  grid-template-columns: 4em 1fr 3.3em;
+  gap: 6px;
+  align-items: center;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+#walls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#walls select {
+  display: block;
+  width: 100%;
+}
+#readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 14px;
+}
+#readout span {
+  display: inline-block;
+  border-left: 3px solid var(--tint);
+  padding-left: 8px;
+}
+@media (max-width: 740px) {
+  .room {
+    grid-template-columns: 1fr;
+  }
+}

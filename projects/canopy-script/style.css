@@ -1,0 +1,67 @@
+:root {
+  --paper: #e2e8d8;
+  --ink: #233d36;
+  --line: #9aac99;
+  --surface: #f9f7e9;
+  --accent: #2c6250;
+  --on: #fff9dd;
+}
+.herbarium {
+  display: grid;
+  grid-template-columns: minmax(235px, 0.8fr) minmax(0, 1.7fr);
+  gap: 18px;
+}
+.rules {
+  align-self: start;
+  display: grid;
+  gap: 12px;
+}
+.rules h2 {
+  margin: 0;
+}
+.rules input,
+.rules select {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+}
+.rules input {
+  font-family: ui-monospace, monospace;
+}
+.rules .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.rules p {
+  font-size: 0.9rem;
+}
+.plate {
+  align-self: start;
+  background: #f8eed5;
+  padding: 8px;
+  border: 1px solid #aaac8e;
+  box-shadow: 4px 5px 0 #b5c3a9;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid #aeb595;
+  padding: 9px;
+}
+@media (max-width: 720px) {
+  .herbarium {
+    display: flex;
+    flex-direction: column;
+  }
+  .plate {
+    order: -1;
+    width: 100%;
+  }
+  .rules {
+    width: 100%;
+  }
+}

@@ -1,0 +1,33 @@
+:root {
+  --bg: #e6ead8;
+  --panel: #f8fae9;
+  --ink: #274638;
+  --accent: #43684b;
+  --buttonInk: #fffbea;
+  --rule: #a3b098;
+}
+.scene {
+  border-radius: 120px 120px 16px 16px;
+  border: 3px solid #718271;
+}
+.desk {
+  grid-template-columns: minmax(0, 1.9fr) minmax(225px, 0.8fr);
+}
+header h1 {
+  font-style: italic;
+}
+.under {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.strip {
+  background: #e2e8cc;
+}
+@media (max-width: 780px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    border-radius: 52px 52px 14px 14px;
+  }
+}

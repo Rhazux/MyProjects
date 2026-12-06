@@ -1,11 +1,13 @@
 const search = document.getElementById("search"),
   buttons = [...document.querySelectorAll("[data-group]")],
   articles = [...document.querySelectorAll("article[data-category]")];
+const latest = document.getElementById("latest");
 let category = "All";
 function filter() {
   let count = 0;
   for (const item of articles) {
     item.hidden =
+      (latest.checked && item.dataset.edition !== "workshop") ||
       !(category === "All" || item.dataset.category === category) ||
       !item.textContent
         .toLowerCase()
@@ -28,3 +30,14 @@ buttons.forEach(
     }),
 );
 search.oninput = filter;
+latest.checked = new URLSearchParams(location.search).get("latest") === "1";
+latest.onchange = () => {
+  if (location.protocol === "https:" || location.protocol === "http:") {
+    const url = new URL(location.href);
+    if (latest.checked) url.searchParams.set("latest", "1");
+    else url.searchParams.delete("latest");
+    history.replaceState(null, "", url);
+  }
+  filter();
+};
+filter();

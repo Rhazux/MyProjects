@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Word Grafts · MyProjects</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Word Grafts</h1>
+        <p>
+          Grow a story from passages. Graft choices onto a branch, hide a path
+          behind a keepsake, then read the route you made.
+        </p>
+      </header>
+      <div id="exhibit">
+        <svg
+          id="map"
+          viewBox="0 0 640 320"
+          aria-label="Branching map of the story"
+        ></svg>
+        <article class="page">
+          <p id="place"></p>
+          <h2 id="title"></h2>
+          <p id="body"></p>
+          <div id="choices"></div>
+          <p id="pocket"></p>
+          <div class="toolbar">
+            <button id="back">Retrace</button
+            ><button id="restart">Begin again</button>
+          </div>
+        </article>
+      </div>
+      <section class="editor">
+        <h2>Grafting bench</h2>
+        <div class="toolbar">
+          <label>Passage to edit<select id="node"></select></label
+          ><button id="add">Add passage</button
+          ><button id="delete">Remove passage</button>
+        </div>
+        <div class="row">
+          <label
+            >Passage title<input id="name" maxlength="64" type="text" /></label
+          ><label
+            >Keep this token on arrival<input
+              id="gift"
+              maxlength="28"
+              type="text"
+              placeholder="Optional keepsake"
+          /></label>
+        </div>
+        <label
+          >Passage text<textarea
+            id="prose"
+            rows="3"
+            maxlength="1200"
+          ></textarea></label
+        ><button id="update">Save words</button>
+        <h3>Outgoing choices</h3>
+        <div id="branches"></div>
+        <div class="row">
+          <label
+            >Choice words<input
+              id="edge"
+              type="text"
+              maxlength="80"
+              placeholder="Follow the footprints" /></label
+          ><label>Destination<select id="target"></select></label
+          ><label
+            >Requires token<input
+              id="need"
+              type="text"
+              maxlength="28"
+              placeholder="Optional"
+          /></label>
+        </div>
+        <div class="toolbar"><button id="graft">Graft choice</button></div>
+      </section>
+      <div class="toolbar">
+        <button id="save">Download story</button
+        ><label
+          >Open story JSON<input
+            type="file"
+            id="file"
+            accept=".json,application/json" /></label
+        ><button id="reset">Restore example</button>
+      </div>
+      <p class="reading" id="status" role="status"></p>
+    </main>
+  </body>
+</html>

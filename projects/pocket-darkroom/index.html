@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pocket Darkroom · MyProjects</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Pocket Darkroom</h1>
+        <p>
+          Develop a monochrome print. Pin the shadows, bend the midtones and
+          pull the highlights in the transfer curve.
+        </p>
+      </header>
+      <div class="bench">
+        <figure id="exhibit">
+          <canvas
+            id="print"
+            width="720"
+            height="450"
+            aria-label="Developed monochrome photograph"
+          ></canvas>
+          <figcaption>
+            <span id="caption">Stillwater · study no. 1</span
+            ><span id="size">720 × 450</span>
+          </figcaption>
+        </figure>
+        <section class="curve">
+          <h2>Transfer curve</h2>
+          <svg
+            id="chart"
+            viewBox="0 0 256 256"
+            aria-label="Drag the three control points to shape the print"
+          ></svg>
+          <div class="row">
+            <label
+              >Control point<select id="handle">
+                <option>Shadow</option>
+                <option selected>Midtone</option>
+                <option>Highlight</option>
+              </select></label
+            ><label
+              >Output <output id="level"></output
+              ><input id="tone" type="range" min="0" max="255"
+            /></label>
+          </div>
+          <p class="note">
+            The histogram describes the source. Horizontal position is input
+            light, vertical position is printed light.
+          </p>
+        </section>
+      </div>
+      <div class="toolbar">
+        <label
+          >Film recipe<select id="recipe">
+            <option>Silver print</option>
+            <option>Deep matte</option>
+            <option>High key</option>
+            <option>Linear proof</option>
+          </select></label
+        ><button id="invert" aria-pressed="false">Reverse negative</button
+        ><button id="compare" aria-pressed="false">See source</button
+        ><button id="download">Save print PNG</button>
+      </div>
+      <div class="toolbar">
+        <label
+          >Open your photograph<input
+            id="file"
+            type="file"
+            accept="image/png,image/jpeg,image/webp" /></label
+        ><button id="restore">Restore Stillwater</button>
+      </div>
+      <p id="status" class="reading" role="status"></p>
+    </main>
+  </body>
+</html>

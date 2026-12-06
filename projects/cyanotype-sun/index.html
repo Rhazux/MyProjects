@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyanotype Sun · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/craft-materials.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../index.html">← Playground</a>
+        <h1>Cyanotype Sun</h1>
+        <p>
+          Arrange a botanical contact sheet, give it sunlight in stages, then
+          rinse the image into blue.
+        </p>
+      </header>
+      <div class="workspace">
+        <figure>
+          <div class="mount">
+            <canvas
+              id="surface"
+              width="600"
+              height="420"
+              aria-label="Botanical contact sheet"
+            ></canvas>
+          </div>
+          <figcaption id="caption">
+            Drag a specimen across the coated sheet. Move it between exposures
+            to leave a ghost.
+          </figcaption>
+        </figure>
+        <aside class="bench">
+          <fieldset id="arrange">
+            <legend>Specimen drawer</legend>
+            <label>On the sheet<select id="piece"></select></label>
+            <div class="buttons">
+              <button id="fern">Add fern</button
+              ><button id="fan">Add fan leaf</button
+              ><button id="flower">Add cosmos</button
+              ><button id="remove">Lift specimen</button>
+            </div>
+            <label>Across<input id="x" type="range" min="0" max="600" /></label
+            ><label>Down<input id="y" type="range" min="0" max="420" /></label
+            ><label
+              >Rotation<input id="angle" type="range" min="-180" max="180"
+            /></label>
+          </fieldset>
+          <fieldset id="sun">
+            <legend>Sunlight</legend>
+            <label
+              >Exposure <output id="seconds"></output
+              ><input id="dose" type="range" min="1" max="10" value="4"
+            /></label>
+            <div class="buttons">
+              <button id="expose" class="primary">Expose sheet</button
+              ><button id="wash">Rinse in water</button>
+            </div>
+          </fieldset>
+          <p class="readout" id="reading"></p>
+          <div class="buttons">
+            <button id="save" disabled>Save print PNG</button
+            ><button id="reset">Fresh example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>
