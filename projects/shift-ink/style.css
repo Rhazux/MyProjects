@@ -1,0 +1,90 @@
+:root {
+  --bg: #211e32;
+  --paper: #302c43;
+  --ink: #fff5e3;
+  --muted: #cbc1d4;
+  --line: #625872;
+  --accent: #f6cb81;
+  --on-accent: #31273c;
+  --display: "Segoe UI", sans-serif;
+}
+body {
+  background:
+    radial-gradient(ellipse at 70% 8%, #41324f, transparent 58%), var(--bg);
+}
+h1 {
+  font-weight: 770;
+}
+.split {
+  grid-template-columns: 1.12fr 0.88fr;
+}
+.editor {
+  background: #302c42;
+  box-shadow: 0 12px 30px #130e262f;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bar label {
+  display: flex;
+  align-items: center;
+}
+.bar h2 {
+  margin: 0;
+}
+#grid {
+  width: min(100%, 360px);
+  margin: 14px auto;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+.preview {
+  padding: 24px;
+  border: 1px solid #73627f;
+  border-radius: 20px 20px 80px 20px;
+  background: radial-gradient(ellipse at 50% 50%, #6b4c66, #272139 72%);
+}
+#preview {
+  width: min(75%, 270px);
+  margin: auto;
+  image-rendering: pixelated;
+}
+#palette {
+  margin: 12px 0;
+}
+.ink {
+  border-left: 12px solid var(--swatch);
+  font-size: 0.84rem;
+}
+.timeline {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+#frames {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 3px;
+}
+#frames button {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#frames canvas {
+  width: 44px;
+  image-rendering: pixelated;
+}
+#measure {
+  font-size: 0.85rem;
+}
+@media (max-width: 720px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}

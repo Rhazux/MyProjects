@@ -1,0 +1,60 @@
+:root {
+  --bg: #0e2029;
+  --paper: #203740;
+  --ink: #edf5ee;
+  --muted: #aac1bf;
+  --line: #446064;
+  --accent: #9eead6;
+  --on-accent: #102b2d;
+  --display: "Segoe UI", sans-serif;
+}
+body {
+  background: radial-gradient(at 6% 3%, #24434b, transparent 58%), var(--bg);
+}
+h1 {
+  font-weight: 780;
+}
+.tank {
+  border: 6px solid #46565a;
+  box-shadow:
+    0 12px 30px #040d154a,
+    inset 0 0 0 2px #191f26;
+  border-radius: 12px;
+  background: #172b32;
+  padding: 6px;
+}
+.rail {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font:
+    0.84rem/1.5 ui-monospace,
+    monospace;
+  color: #c7e4dc;
+  padding: 6px 12px;
+}
+#tank {
+  width: min(100%, 850px);
+  margin: auto;
+  background: #0b1923;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+.work {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 34px;
+  margin-top: 22px;
+}
+.work section {
+  flex: 1;
+  min-width: min(230px, 100%);
+}
+.work label,
+.work p {
+  margin-top: 10px;
+}
+#tools button {
+  border-bottom: 4px solid var(--swatch);
+}

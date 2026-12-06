@@ -1,0 +1,76 @@
+:root {
+  --bg: #e9dfc9;
+  --paper: #fbf0d7;
+  --ink: #302a22;
+  --muted: #675e50;
+  --accent: #833c29;
+  --line: #beac8e;
+}
+header {
+  border-bottom: 3px double #887254;
+}
+.pressbed {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  background: #a28b6c;
+  padding: clamp(8px, 2vw, 20px);
+  gap: 18px;
+  border-radius: 4px;
+}
+.proof {
+  padding: 10px;
+  background: #574936;
+  display: grid;
+  place-items: center;
+}
+.proof svg {
+  width: 100%;
+  max-height: 520px;
+  filter: drop-shadow(3px 4px 3px #201d1b55);
+}
+.bench {
+  background: var(--paper);
+  padding: clamp(12px, 2vw, 25px);
+}
+#tray {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 3px;
+  background: #77624a;
+  padding: 6px;
+  margin-bottom: 12px;
+  border: 3px solid #8e7658;
+}
+#tray button {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+  min-width: 0;
+  border: 0;
+  border-radius: 2px;
+  background: #e8c99a;
+  color: #35291d;
+  font:
+    600 1.12rem Georgia,
+    serif;
+  padding: 5px 0;
+  box-shadow: inset -2px -3px #a78559;
+}
+#tray button[aria-pressed="true"] {
+  background: #e2a56b;
+  outline: 2px solid #462e20;
+}
+#tray small {
+  font: 0.65rem monospace;
+}
+#stock {
+  font-size: 0.84rem;
+}
+@media (max-width: 720px) {
+  .pressbed {
+    grid-template-columns: 1fr;
+  }
+  .proof svg {
+    max-height: 380px;
+  }
+}

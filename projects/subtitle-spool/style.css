@@ -1,0 +1,87 @@
+:root {
+  --bg: #202630;
+  --paper: #2c3542;
+  --ink: #f2ecdc;
+  --muted: #c0c6c8;
+  --line: #5b6673;
+  --accent: #ebbd83;
+  --on-accent: #241f22;
+}
+.cut {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 18px;
+}
+.screen {
+  position: relative;
+  background: #141a23;
+  border-block: 13px solid #141a23;
+}
+.screen svg {
+  width: 100%;
+}
+#subtitle {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  text-align: center;
+  white-space: pre-line;
+  font-weight: 650;
+  color: white;
+  text-shadow:
+    0 2px 3px #000,
+    1px 0 2px #111;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.transport {
+  background: #323e4c;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+.transport label {
+  flex: 1;
+  min-width: 0;
+}
+.transport input {
+  width: 100%;
+}
+.cue {
+  display: grid;
+  grid-template-columns: 8em 1fr;
+  width: 100%;
+  text-align: left;
+  margin-top: 5px;
+  gap: 8px;
+}
+.cue span {
+  overflow-wrap: anywhere;
+}
+.cue[aria-current="true"] {
+  border-left: 4px solid var(--accent);
+}
+#cues {
+  max-height: 300px;
+  overflow: auto;
+}
+#anchors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#anchors input {
+  width: 100%;
+}
+@media (max-width: 720px) {
+  .cut {
+    grid-template-columns: 1fr;
+  }
+  .cue {
+    grid-template-columns: 6.5em 1fr;
+  }
+  .screen {
+    border-width: 7px;
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crossfold · Three-view puzzle</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  <link rel="stylesheet" href="../../assets/navigation.css"></head>
+  <body>
+    <main><a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <h1>Crossfold</h1>
+        <p>
+          Build a solid one layer at a time until its three silhouettes fit the
+          drawings.
+        </p>
+      </header>
+      <section class="folio">
+        <h2 id="level"></h2>
+        <div id="views"></div>
+        <p class="key">
+          □ Missing voxel in this view &nbsp; ■ Match &nbsp; × Extra &nbsp; ·
+          Empty
+        </p>
+      </section>
+      <div class="studio">
+        <section>
+          <label
+            >Build layer<select id="layer">
+              <option value="0">z = 0 · floor</option>
+              <option value="1">z = 1 · middle</option>
+              <option value="2">z = 2 · roof</option>
+            </select></label
+          >
+          <div id="cells" aria-label="Build cells in the selected layer"></div>
+          <p class="key">Top-down editing · back at top</p>
+        </section>
+        <section class="notes"><figure class="solid"><figcaption>Your solid</figcaption><svg id="solid" viewBox="0 0 220 145" role="img" aria-label="Isometric view of your current build"></svg></figure>
+          <h2>Orientation</h2>
+          <p>
+            <b>x</b> increases to the right in front and top views.<br /><b
+              >y</b
+            >
+            increases toward the back, to the right in the right view.<br /><b
+              >z</b
+            >
+            increases upward.
+          </p>
+          <p id="progress" role="status"></p>
+          <div class="controls">
+            <button id="undo">Undo move</button
+            ><button id="reset">Reset level</button
+            ><button id="advance">Next level</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

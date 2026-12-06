@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+main {
+  width: min(100% - 32px, 960px);
+  margin: clamp(20px, 5vw, 64px) auto;
+}
+h1,
+h2,
+p {
+  margin: 0 0 0.65rem;
+}
+h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: 1.15rem;
+}
+header {
+  margin-bottom: 24px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--accent);
+}
+button,
+select,
+input[type="number"],
+input[type="text"] {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 5px;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+label {
+  display: inline-grid;
+  gap: 0.25rem;
+}
+.status {
+  min-height: 1.5em;
+  overflow-wrap: anywhere;
+}
+svg {
+  display: block;
+  max-width: 100%;
+}
+@media (max-width: 500px) {
+  main {
+    width: calc(100% - 24px);
+  }
+}
+:root {
+  --bg: #f4f0e9;
+  --ink: #192733;
+  --accent: #b44524;
+  --line: #9ba6ab;
+  --surface: white;
+}
+.replay {
+  padding: clamp(10px, 3vw, 24px);
+  background: #142935;
+  color: #f0f7fa;
+  border-radius: 8px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  font-size: 0.88rem;
+}
+.legend b {
+  margin-right: auto;
+}
+#plot,
+#gap {
+  width: 100%;
+}
+.slider {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+.slider input {
+  width: 100%;
+  accent-color: #f6a678;
+}
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 24px;
+  padding: 12px 0;
+}
+#delta {
+  font:
+    bold clamp(1.55rem, 4vw, 2.4rem) / 1.4 ui-monospace,
+    monospace;
+}
+#bounds,
+details {
+  margin: 14px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+input[type="file"] {
+  max-width: 100%;
+  width: 255px;
+}
+#distance {
+  width: 11rem;
+}
+
+.picker {
+  position: relative;
+  display: inline-block;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.picker input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.picker:hover {
+  border-color: var(--accent);
+}
+.picker:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+body{background:linear-gradient(125deg,#f8f2e7,#e2e8e8)}header{border-top:5px solid #233d49;padding-top:16px}.replay{border:3px solid #28444d;box-shadow:0 12px 28px #253c4726;background:linear-gradient(135deg,#102632,#1f363f)}.legend{padding-bottom:5px;border-bottom:1px solid #49616b}.readout{border-bottom:1px solid #adbcbf;margin-bottom:12px}.crossings{padding:10px 14px;border-left:3px solid #a9502b;background:#fffcf4}.crossings h2{font-size:1rem}

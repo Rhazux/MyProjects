@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4efe4" />
+    <title>Fold Check</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <div>
+          <h1>Fold Check</h1>
+          <p>
+            Turn a reading-order manuscript into duplex sheets. Inspect both
+            faces before you fold the booklet.
+          </p>
+        </div>
+      </header>
+      <div class="press">
+        <section class="proof">
+          <div class="controls">
+            <button id="prev" aria-label="Previous sheet">←</button
+            ><strong id="sheet"></strong
+            ><button id="next" aria-label="Next sheet">→</button
+            ><button id="flip">Turn sheet over</button>
+          </div>
+          <div id="spread"></div>
+          <p id="caption" class="mono"></p>
+        </section>
+        <aside class="panel stack">
+          <label
+            >Page titles · one per line<textarea
+              id="titles"
+              rows="9"
+              maxlength="4000"
+            ></textarea></label
+          ><label
+            >Binding<select id="binding">
+              <option>Left edge</option>
+              <option>Right edge</option>
+            </select></label
+          >
+          <div class="controls">
+            <button id="apply" class="primary">Set manuscript</button
+            ><button id="reset">Restore field notes</button>
+          </div>
+          <p id="summary" class="readout"></p>
+          <button id="print">Print imposed sheets</button>
+        </aside>
+      </div>
+      <section id="printSheets" aria-hidden="true"></section>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </body>
+</html>

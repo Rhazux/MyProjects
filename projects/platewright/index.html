@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Platewright · Plate loading</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  <link rel="stylesheet" href="../../assets/navigation.css"></head>
+  <body>
+    <main><a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <h1>Platewright</h1>
+        <p>Load both sleeves from the matching pairs on your rack.</p>
+      </header>
+      <div class="layout">
+        <section class="load">
+          <h2>Bar load</h2>
+          <strong id="total"></strong>
+          <p id="verdict" aria-live="polite"></p>
+          <svg
+            id="barbell"
+            viewBox="0 0 500 145"
+            role="img"
+            aria-label="Mirrored barbell sleeves; plate masses are listed below"
+          ></svg>
+          <h2>Each side · inside to outside</h2>
+          <p id="perSide"></p>
+        </section>
+        <section class="setup">
+          <div class="controls">
+            <label
+              >Target (kg)<input
+                type="number"
+                step=".25"
+                min="0"
+                max="1000"
+                id="target"
+                value="110"
+            /></label>
+            <label
+              >Bar mass (kg)<input
+                type="number"
+                step=".25"
+                min="0"
+                max="1000"
+                id="bar"
+                value="20"
+            /></label>
+          </div>
+          <p class="hint">
+            Include collars or other fixed weight in the bar mass. All masses
+            use 0.25 kg steps.
+          </p>
+          <h2>Available pairs</h2>
+          <div id="rows"></div>
+          <div class="controls">
+            <button id="add">Add plate size</button
+            ><button id="alternate">Load 25 / 20 kg rack</button><button id="reset">Restore rack</button>
+          </div>
+          <p class="status" id="status" role="status"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

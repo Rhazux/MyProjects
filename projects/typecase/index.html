@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#efe2ba" />
+    <title>Typecase</title>
+    <link rel="stylesheet" href="../../assets/studio.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../assets/navigation.css" />
+  </head>
+  <body>
+    <main>
+      <a class="gallery-return" href="../../index.html">← Playground</a>
+      <header>
+        <div>
+          <h1>Typecase</h1>
+          <p>
+            Set a poster from a physical drawer of letters. Adjust the stock,
+            proof the missing pieces and pull an SVG print.
+          </p>
+        </div>
+      </header>
+      <div class="pressbed">
+        <figure class="proof">
+          <svg
+            id="poster"
+            viewBox="0 0 400 484"
+            role="img"
+            aria-label="Live poster proof"
+          ></svg>
+        </figure>
+        <section class="bench stack">
+          <label
+            >Poster lines<textarea id="copy" rows="3" maxlength="160">
+NIGHT
+MARKET</textarea
+            >
+          </label>
+          <div class="controls">
+            <label
+              >Ink and paper<select id="palette">
+                <option>Saffron / coal</option>
+                <option>Berry / cream</option>
+                <option>Marine / ice</option>
+              </select></label
+            ><label
+              >Registration<select id="layout">
+                <option>Centre</option>
+                <option>Left</option>
+                <option>Right</option>
+              </select></label
+            >
+          </div>
+          <section>
+            <h2>Letter drawer</h2>
+            <div id="tray"></div>
+            <div class="controls">
+              <button id="minus">Remove piece</button
+              ><button id="plus">Add piece</button><output id="stock"></output>
+            </div>
+          </section>
+          <p id="proof" class="readout"></p>
+          <div class="controls">
+            <button class="primary" id="export">Pull SVG print</button
+            ><button id="reset">Restore Night Market</button>
+          </div>
+        </section>
+      </div>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </body>
+</html>

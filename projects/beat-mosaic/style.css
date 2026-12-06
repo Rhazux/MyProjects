@@ -1,0 +1,74 @@
+:root {
+  --bg: #211d28;
+  --ink: #f4e8d6;
+  --muted: #c7b9b9;
+  --paper: #302935;
+  --line: #6d5866;
+  --accent: #f4a278;
+  --on-accent: #352027;
+  --display: "Segoe UI", sans-serif;
+}
+body {
+  background: linear-gradient(125deg, #332b39, #1c1c26 75%);
+}
+h1 {
+  font-weight: 780;
+}
+.deck {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #2c2632;
+}
+.orbit {
+  background: radial-gradient(ellipse, #44333e 0%, #201d2a 74%);
+  display: grid;
+  place-items: center;
+}
+.orbit svg {
+  width: min(100%, 465px);
+}
+.rack {
+  padding: clamp(16px, 3vw, 32px);
+}
+.rack input {
+  width: 7rem;
+}
+.track {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.track label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.steps {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.steps button {
+  min-width: 32px;
+  padding: 5px;
+}
+.track:nth-child(2) {
+  --accent: #84d5cb;
+}
+.steps .current {
+  outline: 2px solid #fff4e0;
+}
+.track select {
+  padding: 3px 8px;
+}
+@media (max-width: 720px) {
+  .deck {
+    grid-template-columns: 1fr;
+  }
+  .orbit svg {
+    max-height: 300px;
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#283b30">
+  <title>Alibi Under the Lens</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="runtime.js" defer></script><script src="example-cases.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <symbol id="icon-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 2h8a2 2 0 0 1 2 2v1"/><path d="M3 8h7l2 2h9l-2 9H4z"/></symbol>
+  <symbol id="icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="icon-witness" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1a7 7 0 0 1 14 0v1z"/></symbol>
+  <symbol id="icon-evidence" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6m-6 4h5"/></symbol>
+  <symbol id="icon-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 1-5L16 4a2 2 0 0 1 4 4L9 19zM14 6l4 4"/></symbol>
+  <symbol id="icon-magnifier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+  <symbol id="icon-stamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l2 3H3zM7 17v-3h10v3m-7-3v-2c0-2-2-3-2-5a4 4 0 0 1 8 0c0 2-2 3-2 5v2"/></symbol>
+</defs></svg>
+  <header class="banner">
+    <div class="container">
+      <span class="brand"><svg class="icon" aria-hidden="true"><use href="#icon-folder"></use></svg> Investigation file</span>
+      <span class="mode"><svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg> Local workspace</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Alibi <em>Under the Lens</em></h1>
+        <p>Choose a case or edit the two accounts. Check whether the evidence supports the witness statement.</p>
+      </div>
+      <img src="magnifier.webp" width="840" height="458" alt="">
+    </section>
+
+    <form id="caseFile" novalidate>
+      <h2 class="tab"><svg class="icon" aria-hidden="true"><use href="#icon-folder"></use></svg> Case file</h2>
+      <div class="file-cover">
+        <div class="picker">
+          <label for="example">Example case</label>
+          <select id="example">
+            <option value="" disabled>Custom case</option>
+            <option value="departure" selected>Leaving the library</option>
+            <option value="identity">Person on camera</option>
+            <option value="time">Time of departure</option>
+          </select>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <label for="statement"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#icon-witness"></use></svg></span>Witness statement <svg class="icon pencil" aria-hidden="true"><use href="#icon-pencil"></use></svg></label>
+            <textarea id="statement" name="statement" maxlength="4000" required>I did not leave the library after 6:00 p.m.</textarea>
+          </div>
+          <div class="card evidence">
+            <label for="evidence"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#icon-evidence"></use></svg></span>Evidence <svg class="icon pencil" aria-hidden="true"><use href="#icon-pencil"></use></svg></label>
+            <textarea id="evidence" name="evidence" maxlength="4000" required>At 6:20 p.m., a camera recorded this witness leaving the library.</textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-magnifier"></use></svg> <span>Check statement</span></button>
+          <button type="button" id="sampleVerdict">Read example verdict</button><p id="method"><svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg> Checking sends both texts to OpenAI.</p>
+        </div>
+      </div>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" aria-atomic="true" aria-labelledby="heading-verdict">
+      <div class="seal" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-stamp"></use></svg></div>
+      <div>
+        <h2 id="heading-verdict" class="label">Verdict</h2>
+        <p id="verdict">Ready to check</p>
+        <p id="explanation" hidden></p>
+        <div id="quotes"></div><div id="followUp" hidden>
+          <h3 class="label">Question for the witness</h3>
+          <p id="question"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
