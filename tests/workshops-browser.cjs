@@ -157,19 +157,20 @@ async function main() {
   const browser = await chromium.launch();
   try {
     for (const width of [1100, 360]) {
-      const context = await browser.newContext({
+      const contextOptions = {
         viewport: { width, height: 820 },
         offline: base.protocol === "file:",
         acceptDownloads: true,
         locale: "en-US",
-      });
+      };
       for (const [slug, group, scene] of [...workshops, ...motionLabs]) {
         const isNew = motionLabs.some(([id]) => id === slug);
         if (option("collection") === "motion" && !isNew) continue;
         if (option("collection") === "workshops" && isNew) continue;
         if (option("slug") && option("slug") !== slug) continue;
         if (subset && group !== subset) continue;
-        const p = await context.newPage(),
+        // Some worlds control virtual time. Give every workshop its own browser clock.
+        const p = await browser.newPage(contextOptions),
           errors = [];
         p.on("pageerror", (error) => errors.push(error.message));
         p.on("requestfailed", (req) =>
@@ -208,8 +209,14 @@ async function main() {
         await p.close();
         console.log(width, slug);
       }
-      if (!subset && !option("slug")) await gallery(context);
-      await context.close();
+      if (!subset && !option("slug")) {
+        const context = await browser.newContext(contextOptions);
+        try {
+          await gallery(context);
+        } finally {
+          await context.close();
+        }
+      }
     }
   } finally {
     await browser.close();
