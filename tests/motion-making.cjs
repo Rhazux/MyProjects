@@ -22,18 +22,28 @@ async function art(p, source) {
 async function moving(p, control, mark, lo, hi) {
   const scene = p.locator("#exhibit"),
     before = await scene.screenshot();
-  await p.locator(control).click();
+  // Arm the mid-frame probe at the click, even when a busy browser delays the driver.
+  await p.locator(control).evaluate((button) => {
+    window.__watchWorkshopFrame = false;
+    button.addEventListener(
+      "click",
+      () => {
+        window.__watchWorkshopFrame = true;
+      },
+      { once: true, capture: true },
+    );
+  });
   const value = p.waitForFunction(
     ({ mark, lo, hi }) => {
       const [selector, attribute] = mark;
       const el = document.querySelector(selector);
       const v = el ? Number(el.getAttribute(attribute)) : NaN;
-      return v > lo && v < hi;
+      return window.__watchWorkshopFrame && v > lo && v < hi;
     },
     { mark, lo, hi },
     { timeout: 6500, polling: "raf" },
   );
-  await value;
+  await Promise.all([value, p.locator(control).click()]);
   // Inspect the viewport before screenshot() can scroll anything into view.
   const visible = await scene.evaluate((el) => {
     const b = el.getBoundingClientRect();

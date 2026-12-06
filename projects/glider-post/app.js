@@ -182,12 +182,11 @@ function launch() {
   Studio.status("Glider launched. Follow the paper nose to the landing.");
   Studio.showScene(stage);
   place(points[0], -o.angle, flight.fold);
-  let firstFrame = null,
-    index = 0;
+  const clock = Studio.frameClock(duration);
+  let index = 0;
   function animate(now) {
     if (active !== flight) return;
-    firstFrame ??= now;
-    const progress = clamp((now - firstFrame) / duration, 0, 1);
+    const progress = clock(now);
     if (progress >= 1) {
       land();
       return;

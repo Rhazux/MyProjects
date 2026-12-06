@@ -3,6 +3,18 @@ const Studio = {
   status: (message) => {
     document.getElementById("status").textContent = message;
   },
+  // A background tab or a busy renderer can miss seconds of wall time.
+  // Limit each displayed step so a single late frame cannot skip the whole demonstration.
+  frameClock(duration) {
+    let previous = null,
+      elapsed = 0;
+    return (stamp) => {
+      if (previous !== null)
+        elapsed += Math.min(100, Math.max(0, stamp - previous));
+      previous = stamp;
+      return Math.min(1, elapsed / duration);
+    };
+  },
   showScene(element) {
     const box = element.getBoundingClientRect();
     const visible = Math.max(

@@ -29,11 +29,10 @@ const World = (() => {
     }
     function start(seconds, frame, finish = () => {}) {
       stop();
-      let begin;
+      const progress = Studio.frameClock(seconds * 1000);
       frame(0);
       function tick(now) {
-        begin ??= now;
-        const t = Math.min(1, Math.max(0, (now - begin) / (1000 * seconds)));
+        const t = progress(now);
         frame(t);
         if (t < 1) id = requestAnimationFrame(tick);
         else {
@@ -46,15 +45,7 @@ const World = (() => {
     return { start, stop };
   }
   function reveal() {
-    const stage = get("exhibit"),
-      r = stage.getBoundingClientRect();
-    if (
-      r.bottom < 80 ||
-      r.top > innerHeight - 100 ||
-      Math.min(r.bottom, innerHeight) - Math.max(0, r.top) <
-        Math.min(140, r.height * 0.65)
-    )
-      stage.scrollIntoView({ block: "center", behavior: "instant" });
+    Studio.showScene(get("exhibit"));
   }
   document.addEventListener(
     "click",

@@ -22,21 +22,12 @@ const Making = (() => {
     }
     function play(ms, step, end) {
       stop();
-      const scene = document.getElementById("exhibit");
-      if (matchMedia("(max-width:740px)").matches && scene) {
-        const box = scene.getBoundingClientRect(),
-          visible = Math.max(
-            0,
-            Math.min(innerHeight, box.bottom) - Math.max(0, box.top),
-          );
-        if (visible < Math.min(box.height * 0.85, innerHeight * 0.65))
-          scene.scrollIntoView({ block: "center", behavior: "instant" });
-      }
+      Studio.showScene(el("exhibit"));
       const current = ticket,
-        start = performance.now();
+        progress = Studio.frameClock(ms);
       const frame = (now) => {
         if (ticket !== current) return;
-        const t = Math.min(1, Math.max(0, (now - start) / ms));
+        const t = progress(now);
         step(t);
         draw();
         if (t < 1) handle = requestAnimationFrame(frame);
@@ -46,7 +37,9 @@ const Making = (() => {
           draw();
         }
       };
-      frame(start);
+      step(0);
+      draw();
+      handle = requestAnimationFrame(frame);
     }
     return { play, stop };
   }

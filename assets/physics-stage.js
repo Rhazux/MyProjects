@@ -8,18 +8,11 @@ const Field = (() => {
   }
   function play(duration, draw, done) {
     stop();
-    const bounds = box.getBoundingClientRect();
-    if (
-      window.innerWidth <= 730 &&
-      (bounds.bottom <
-        Math.min(bounds.height * 0.72, window.innerHeight * 0.52) ||
-        bounds.top > window.innerHeight * 0.45)
-    )
-      box.scrollIntoView({ block: "start", behavior: "instant" });
-    const start = performance.now();
+    Studio.showScene(box);
+    const progress = Studio.frameClock(duration);
     draw(0);
     function tick(now) {
-      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      const t = progress(now);
       draw(t);
       if (t < 1) request = requestAnimationFrame(tick);
       else {
