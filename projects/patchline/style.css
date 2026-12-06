@@ -1,0 +1,149 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+main {
+  width: min(100% - 32px, 960px);
+  margin: clamp(20px, 5vw, 64px) auto;
+}
+h1,
+h2,
+p {
+  margin: 0 0 0.65rem;
+}
+h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: 1.15rem;
+}
+header {
+  margin-bottom: 24px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--accent);
+}
+button,
+select,
+input[type="number"],
+input[type="text"] {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 5px;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+label {
+  display: inline-grid;
+  gap: 0.25rem;
+}
+.status {
+  min-height: 1.5em;
+  overflow-wrap: anywhere;
+}
+svg {
+  display: block;
+  max-width: 100%;
+}
+@media (max-width: 500px) {
+  main {
+    width: calc(100% - 24px);
+  }
+}
+:root {
+  --ink: #e6f4f2;
+  --bg: #142326;
+  --surface: #233639;
+  --accent: #7ce6bc;
+  --line: #718482;
+}
+.cabinet {
+  border: 2px solid #718482;
+  background: #203639;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 5px #17292c;
+  padding: 9px;
+}
+.rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  justify-content: space-between;
+  background: #18292c;
+  padding: 8px 13px;
+  font:
+    0.85rem/1.5 ui-monospace,
+    monospace;
+}
+.schematic {
+  background: repeating-linear-gradient(
+    0deg,
+    #233a3d 0 24px,
+    #294144 25px 26px
+  );
+}
+#map {
+  width: 100%;
+}
+.bench {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  align-items: center;
+  margin: 24px 0 16px;
+}
+#trace {
+  font:
+    bold 1.05rem/1.5 ui-monospace,
+    monospace;
+  color: var(--accent);
+}
+#attach {
+  background: #7ce6bc;
+  color: #142326;
+}
+.status {
+  margin-top: 12px;
+}
+@media (max-width: 500px) {
+  .rail {
+    font-size: 0.75rem;
+  }
+  .cabinet {
+    padding: 4px;
+  }
+}
