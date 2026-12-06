@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Braid Bench · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/workshop.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Braid Bench</h1>
+        <p>
+          Cross neighbouring bobbins over or under each other. Each move leaves
+          a permanent crossing in the braid.
+        </p>
+      </header>
+      <div class="bench">
+        <section class="silk">
+          <svg
+            class="board"
+            id="exhibit"
+            role="img"
+            aria-label="Woven braid, oldest crossing at the top"
+          ></svg>
+          <div id="bobbins" aria-label="Working bobbins"></div>
+        </section>
+        <aside class="panel">
+          <h2>Lace pillow</h2>
+          <p>
+            Drag a bobbin onto its neighbour, or select a bobbin and move it
+            with the buttons.
+          </p>
+          <div class="modes tools">
+            <button id="over" aria-pressed="true">Over</button
+            ><button id="under" aria-pressed="false">Under</button>
+          </div>
+          <div class="tools">
+            <button id="left">← Cross left</button
+            ><button id="right">Cross right →</button>
+          </div>
+          <p id="measure" class="measure"></p>
+          <label>Selected thread colour <input type="color" id="ink" /></label
+          ><label
+            >Thread count
+            <select id="threads">
+              <option>3</option>
+              <option selected>5</option>
+              <option>7</option>
+            </select></label
+          >
+          <div class="tools">
+            <button id="undo">Undo crossing</button
+            ><button id="blank">Unweave all</button>
+          </div>
+          <div class="tools">
+            <button class="primary" id="save">Download braid SVG</button
+            ><button id="example">Example braid</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

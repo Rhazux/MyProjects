@@ -1,0 +1,44 @@
+:root {
+  --bg: #182635;
+  --panel: #213846;
+  --ink: #f2e8d0;
+  --accent: #f4bc72;
+  --buttonInk: #2b3240;
+  --rule: #5b7380;
+}
+.scene {
+  border: 3px solid #536e79;
+  border-radius: 22px 4px 22px 4px;
+}
+.strip {
+  background: #1b303a;
+}
+.moves {
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  grid-template-areas: ". n ." "w s e";
+  gap: 3px;
+  margin-top: 8px;
+}
+.moves button {
+  padding: 3px;
+}
+.moves #north {
+  grid-area: n;
+}
+.moves #west {
+  grid-area: w;
+}
+.moves #east {
+  grid-area: e;
+}
+.moves #south {
+  grid-area: s;
+}
+.stage {
+  cursor: crosshair;
+}
+header h1 {
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}

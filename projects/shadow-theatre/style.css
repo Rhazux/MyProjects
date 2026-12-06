@@ -1,0 +1,38 @@
+:root {
+  --bg: #352931;
+  --panel: #4a343b;
+  --ink: #f7e5c4;
+  --accent: #f6bc75;
+  --buttonInk: #3e3033;
+  --rule: #927166;
+}
+.scene {
+  border: 3px solid #94715c;
+  border-radius: 88px 88px 8px 8px;
+  box-shadow: 0 12px 30px #261d24;
+}
+.strip {
+  background: #473239;
+}
+.stage {
+  cursor: grab;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.under {
+  background: #352831;
+  border-style: dashed;
+}
+.under button {
+  min-width: 42px;
+}
+header h1 {
+  font-style: italic;
+  color: #ffdfab;
+}
+@media (max-width: 600px) {
+  .scene {
+    border-radius: 34px 34px 7px 7px;
+  }
+}

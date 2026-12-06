@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Marble Escapement · MyProjects</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Marble Escapement</h1>
+        <p>
+          Build a gravity-driven chime from brass rails and hanging bells. Drop
+          one marble and follow its score across the cabinet.
+        </p>
+      </header>
+      <div class="cabinet">
+        <svg
+          id="exhibit"
+          viewBox="0 0 640 360"
+          aria-label="Marble cabinet with movable rail handles and chime bells"
+        ></svg>
+        <div class="transport">
+          <button id="drop">Drop marble</button
+          ><button id="finish">Trace fall</button
+          ><button id="mute" aria-pressed="false">Sound off</button
+          ><output id="result">Ready to drop</output>
+        </div>
+      </div>
+      <div class="bench">
+        <section>
+          <h2>Rail bench</h2>
+          <p class="note">
+            Drag either end of a brass rail. For precise placement, select it
+            below and edit the endpoints.
+          </p>
+          <div class="toolbar">
+            <label>Selected rail<select id="rail"></select></label
+            ><button id="newRail">Add rail</button
+            ><button id="removeRail">Lift rail out</button>
+          </div>
+          <div class="coords">
+            <label
+              >Left X<input type="number" id="ax" min="8" max="632" /></label
+            ><label
+              >Left Y<input type="number" id="ay" min="36" max="340" /></label
+            ><label
+              >Right X<input type="number" id="bx" min="8" max="632" /></label
+            ><label
+              >Right Y<input type="number" id="by" min="36" max="340"
+            /></label>
+          </div>
+          <button id="fit">Fit rail</button>
+        </section>
+        <section>
+          <h2>Bell rack</h2>
+          <p class="note">
+            Drag a bell into the fall. Each bell rings on the first pass within
+            its reach.
+          </p>
+          <div class="toolbar">
+            <label>Selected bell<select id="bell"></select></label
+            ><button id="newBell">Hang bell</button
+            ><button id="removeBell">Lift bell out</button>
+          </div>
+          <div class="coords">
+            <label
+              >Bell X<input type="number" id="cx" min="8" max="632" /></label
+            ><label
+              >Bell Y<input type="number" id="cy" min="20" max="342" /></label
+            ><label>Note<select id="note"></select></label>
+          </div>
+          <button id="hang">Fit bell</button>
+        </section>
+      </div>
+      <div class="toolbar">
+        <label
+          >Release position <output id="xread"></output
+          ><input type="range" min="12" max="628" id="origin" /></label
+        ><button id="save">Export trajectory SVG</button
+        ><button id="reset">Restore music box</button>
+      </div>
+      <p class="reading" id="status" role="status"></p>
+    </main>
+  </body>
+</html>

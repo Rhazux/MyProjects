@@ -11,7 +11,6 @@ Choose ideas with different inputs, interactions and outcomes. When one ships, m
 
 ## Play and puzzles
 
-- **Switchyard Post** — route letter wagons to their sidings and replay the winning moves.
 - **Alibi Window** — arrange times and travel intervals on a timeline to find which witness journeys fit.
 - **One More Room** — join dungeon tiles at their doors and trace a route to the exit.
 - **Borrowed Gravity** — rotate a room's gravity to deliver a crate within a move limit.

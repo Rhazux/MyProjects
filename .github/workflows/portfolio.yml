@@ -34,4 +34,5 @@ jobs:
       - run: node projects/alibi-pod-lupou/node_modules/playwright/cli.js install --with-deps chromium
       - run: node tests/portfolio-browser.cjs
       - run: node tests/studio-browser.cjs
+      - run: node tests/workshops-browser.cjs
       - run: python3 scripts/build_gallery.py "$RUNNER_TEMP/myprojects-gallery"

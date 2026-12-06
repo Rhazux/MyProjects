@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marbling Comb · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/craft-materials.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../index.html">← Playground</a>
+        <h1>Marbling Comb</h1>
+        <p>
+          Float inks on a bath, part their edges with a comb, then lift a print.
+        </p>
+      </header>
+      <div class="workspace">
+        <figure>
+          <div class="tray">
+            <canvas
+              id="surface"
+              width="480"
+              height="336"
+              aria-label="Marbling bath and live ink pattern"
+            ></canvas>
+          </div>
+          <figcaption>
+            Tap to drop ink. With Comb, drag across the bath. With Curl, tap the
+            centre of a whirl.
+          </figcaption>
+        </figure>
+        <aside class="bench">
+          <fieldset>
+            <legend>At the bath</legend>
+            <div class="buttons" id="tools">
+              <button data-tool="drop" aria-pressed="true">Drop</button
+              ><button data-tool="rake" aria-pressed="false">Comb</button
+              ><button data-tool="curl" aria-pressed="false">Curl</button>
+            </div>
+            <label
+              >Ink<select id="ink">
+                <option value="1">Vermilion</option>
+                <option value="2">Prussian blue</option>
+                <option value="3">Golden ochre</option>
+                <option value="4">Sea glass</option>
+                <option value="0">Chalk</option>
+              </select></label
+            ><label
+              >Tool size <output id="sizeValue"></output
+              ><input id="size" type="range" min="12" max="58" value="34"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Place a mark</legend>
+            <label
+              >Across the tray<input
+                type="range"
+                id="x"
+                min="0"
+                max="100"
+                value="50" /></label
+            ><label
+              >Down the tray<input
+                type="range"
+                id="y"
+                min="0"
+                max="100"
+                value="50" /></label
+            ><button id="apply">Drop at position</button>
+          </fieldset>
+          <div class="buttons">
+            <button id="undo">Undo mark</button
+            ><button id="clear">Clean bath</button
+            ><button id="reset">Restore example</button>
+          </div>
+          <p id="count" class="readout"></p>
+          <button id="save" class="primary">Lift PNG print</button>
+        </aside>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

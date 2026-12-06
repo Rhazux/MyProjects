@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Echo Vault · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/workshop.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Echo Vault</h1>
+        <p>
+          Send a click between two points in a room. Move the listener and hear
+          the first reflection from each wall.
+        </p>
+      </header>
+      <div class="room">
+        <div class="stage">
+          <svg
+            id="exhibit"
+            class="board"
+            viewBox="0 0 640 375"
+            role="img"
+            aria-label="Room plan with direct and reflected sound paths"
+          ></svg
+          ><svg
+            id="trace"
+            class="board"
+            viewBox="0 0 640 92"
+            role="img"
+            aria-label="Arrival time and amplitude of the five sound paths"
+          ></svg>
+        </div>
+        <aside>
+          <h2>Listening position</h2>
+          <p>
+            Choose an endpoint, then click the plan or use the coordinate
+            sliders.
+          </p>
+          <div class="tools">
+            <button id="source">Sound source</button
+            ><button id="listener">Listener</button>
+          </div>
+          <label
+            >Across
+            <input id="x" type="range" min="0.5" max="11.5" step="0.1" /><output
+              id="xm"
+            ></output></label
+          ><label
+            >Down
+            <input id="y" type="range" min="0.5" max="5.5" step="0.1" /><output
+              id="ym"
+            ></output
+          ></label>
+          <fieldset>
+            <legend>Wall surfaces</legend>
+            <div id="walls"></div>
+          </fieldset>
+          <div class="tools">
+            <button id="ping" class="primary">Send a click</button
+            ><button id="save">Export arrivals CSV</button
+            ><button id="reset">Restore room</button>
+          </div>
+        </aside>
+      </div>
+      <div id="readout" class="measure"></div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

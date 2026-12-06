@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Domino Dispatch</title>
+    <link rel="stylesheet" href="../../assets/play-fields.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="../../index.html">← Playground</a>
+      <header>
+        <h1>Domino Dispatch</h1>
+        <p>
+          Lay a chain across the felt table and tip the starter. A stone can
+          wake two neighbours, or miss both by a fingertip.
+        </p>
+      </header>
+      <div class="desk">
+        <section aria-label="Workspace">
+          <div class="scene">
+            <svg
+              class="stage"
+              id="stage"
+              viewBox="0 0 800 440"
+              tabindex="0"
+              role="group"
+              aria-label="Domino planning board. Tap a square or use arrows and Space to stamp; Delete removes a stone."
+            ></svg>
+            <div class="strip">
+              <output id="readout"></output><span id="detail"></span>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Stamping block</legend>
+            <label for="heading">Fall direction</label
+            ><select id="heading"></select
+            ><label for="paint">Stone finish</label
+            ><select id="paint">
+              <option value="ivory">Ivory dot</option>
+              <option value="coral">Coral stripe</option>
+              <option value="mint">Mint double</option>
+            </select>
+            <div class="row">
+              <button id="stamp" class="primary">Stamp stone</button
+              ><button id="remove">Lift stone</button>
+            </div>
+            <p class="note">
+              Tap to stamp. Arrow keys move the brass cursor. Space stamps;
+              Delete lifts.
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Chain reaction</legend>
+            <div class="row">
+              <button id="tip" class="primary">Tip starter</button
+              ><button id="step">One wave</button
+              ><button id="stand">Stand stones</button
+              ><button id="starter">Set starter here</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Table plans</legend>
+            <div class="row">
+              <button id="example">Restore fork</button
+              ><button id="clear">Clear table</button
+              ><button id="export">Save table SVG</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

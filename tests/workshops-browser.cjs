@@ -1,0 +1,185 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+const { chromium } = require(
+  require.resolve("playwright", {
+    paths: [path.join(__dirname, "../projects/alibi-pod-lupou")],
+  }),
+);
+const root = path.resolve(__dirname, "..");
+const workshops = [
+  ["wheel-thrown", "craft", "#surface"],
+  ["glider-post", "play", "#stage"],
+  ["marbling-comb", "craft", "#surface"],
+  ["overtone-glass", "instruments", "#exhibit"],
+  ["switchback-yard", "table", "#exhibit"],
+  ["pocket-darkroom", "instruments", "#exhibit"],
+  ["flock-window", "play", "#stage"],
+  ["cyanotype-sun", "craft", "#surface"],
+  ["word-grafts", "instruments", "#exhibit"],
+  ["echo-vault", "table", "#exhibit"],
+  ["domino-dispatch", "play", "#stage"],
+  ["canopy-script", "table", "#exhibit"],
+  ["wind-tunnel", "instruments", "#exhibit"],
+  ["stitch-trail", "craft", "#surface"],
+  ["treaty-table", "table", "#exhibit"],
+  ["shadow-theatre", "play", "#stage"],
+  ["marble-escapement", "instruments", "#exhibit"],
+  ["kirigami-table", "craft", "#surface"],
+  ["terrarium-tides", "play", "#stage"],
+  ["braid-bench", "table", "#exhibit"],
+];
+function option(name) {
+  return process.argv
+    .find((arg) => arg.startsWith("--" + name + "="))
+    ?.slice(name.length + 3);
+}
+const input = option("base");
+const base =
+  input && /^https?:/.test(input)
+    ? new URL(input.replace(/\/?$/, "/"))
+    : pathToFileURL(path.resolve(input || root) + path.sep);
+const capture = process.argv.includes("--screenshots");
+const subset = option("group");
+async function photograph(page, slug, scene) {
+  if (slug === "cyanotype-sun") {
+    await page.locator("#expose").click();
+    await page.locator("#expose").click();
+    await page.locator("#wash").click();
+  }
+  if (slug === "glider-post") {
+    for (const [angle, speed] of [
+      ["20", "12"],
+      ["47", "15"],
+    ]) {
+      await page.locator("#angle").fill(angle);
+      await page.locator("#power").fill(speed);
+      await page.locator("#throw").click();
+      await page.locator("#finish").click();
+    }
+  }
+  if (slug === "switchback-yard") {
+    for (const action of [0, 1, 5, 4, 0])
+      await page.locator('[data-action="' + action + '"]').click();
+  }
+  await page.evaluate(() => document.fonts.ready);
+  const bytes = await page
+    .locator(scene)
+    .screenshot({ animations: "disabled" });
+  const tile = await page.evaluate(async (data) => {
+    const im = new Image();
+    im.src = "data:image/png;base64," + data;
+    await im.decode();
+    const c = document.createElement("canvas");
+    c.width = 640;
+    c.height = 360;
+    const g = c.getContext("2d");
+    const scale = Math.min(640 / im.width, 360 / im.height),
+      cover = 1.1 * Math.max(640 / im.width, 360 / im.height);
+    g.filter = "blur(12px)";
+    g.drawImage(
+      im,
+      (640 - im.width * cover) / 2,
+      (360 - im.height * cover) / 2,
+      im.width * cover,
+      im.height * cover,
+    );
+    g.filter = "none";
+    g.drawImage(
+      im,
+      (640 - im.width * scale) / 2,
+      (360 - im.height * scale) / 2,
+      im.width * scale,
+      im.height * scale,
+    );
+    return c.toDataURL("image/webp", 0.92).split(",")[1];
+  }, bytes.toString("base64"));
+  await fs.writeFile(
+    path.join(root, "assets", "previews", slug + ".webp"),
+    Buffer.from(tile, "base64"),
+  );
+  const dir = path.join(root, "projects", slug, "docs", "images");
+  await fs.mkdir(dir, { recursive: true });
+  await page.screenshot({
+    path: path.join(dir, "example.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await page.reload();
+}
+async function gallery(context) {
+  const page = await context.newPage();
+  await page.goto(new URL("index.html", base).href);
+  assert.equal(await page.locator(".card").count(), 37);
+  await page.goto(new URL("index.html?latest=1", base).href);
+  assert.equal(await page.locator("#latest").isChecked(), true);
+  assert.equal(await page.locator("article:visible").count(), 20);
+  await page.locator("[data-group=Sound]").click();
+  assert.equal(await page.locator("article:visible").count(), 2);
+  await page.locator("#search").fill("echo");
+  const item = page.locator("article:visible a");
+  assert.equal(await item.count(), 1);
+  await item.click();
+  await page.getByRole("link", { name: /Playground/ }).click();
+  await page.close();
+}
+async function main() {
+  const browser = await chromium.launch();
+  try {
+    for (const width of [1100, 360]) {
+      const context = await browser.newContext({
+        viewport: { width, height: 820 },
+        offline: base.protocol === "file:",
+        acceptDownloads: true,
+        locale: "en-US",
+      });
+      for (const [slug, group, scene] of workshops) {
+        if (subset && group !== subset) continue;
+        const p = await context.newPage(),
+          errors = [];
+        p.on("pageerror", (error) => errors.push(error.message));
+        p.on("requestfailed", (req) =>
+          errors.push(req.url() + " " + req.failure()?.errorText),
+        );
+        p.on("response", (response) => {
+          if (response.status() >= 400)
+            errors.push(response.status() + " " + response.url());
+        });
+        p.on("request", (req) => {
+          if (
+            /^https?:/.test(req.url()) &&
+            new URL(req.url()).origin !== base.origin
+          )
+            errors.push("External resource: " + req.url());
+        });
+        p.setDefaultTimeout(7500);
+        try {
+          await p.goto(new URL("projects/" + slug + "/index.html", base).href);
+          if (capture && width === 1100) await photograph(p, slug, scene);
+          const exercise = require("./expansion-" + group + ".cjs");
+          await exercise(p, slug);
+          assert.deepEqual(errors, []);
+          const overflow = await p.evaluate(
+            () => document.documentElement.scrollWidth > innerWidth,
+          );
+          assert.equal(overflow, false, "Horizontal overflow");
+        } catch (error) {
+          throw new Error(slug + " at " + width + "px: " + error.message, {
+            cause: error,
+          });
+        }
+        await p.close();
+        console.log(width, slug);
+      }
+      if (!subset) await gallery(context);
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+  }
+}
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

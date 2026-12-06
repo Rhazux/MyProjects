@@ -17,8 +17,7 @@
       <header>
         <h1>The playground<span>.</span></h1>
         <p>
-          Draw a sprite, reroute a river or send a lighthouse signal. Pick a
-          project and try it in your browser.
+          Throw a pot, herd a flock or make a room echo. Explore 37 projects you can play in your browser.
         </p>
       </header>
       <section aria-label="Project filters" class="controls">
@@ -30,7 +29,8 @@
           ><button aria-pressed="false" data-group="Explore">Explore</button
           ><button aria-pressed="false" data-group="Plan">Plan</button>
         </div>
-        <label
+        <label class="latest"><input type="checkbox" id="latest"> Latest 20 only</label>
+        <label class="search"
           ><span>Find a project</span
           ><input
             id="search"
@@ -39,10 +39,130 @@
             placeholder="Search projects"
         /></label>
       </section>
-      <p id="results" role="status">17 projects</p>
+      <p id="results" role="status">37 projects</p>
       <div id="gallery">
+        <article data-category="Make" data-edition="workshop">
+          <a class="card feature" href="projects/wheel-thrown/index.html">
+            <div class="art"><img src="assets/previews/wheel-thrown.webp" width="640" height="360" alt=""></div>
+            <div class="caption"><div><h2>Wheel Thrown</h2><p>Pull a clay profile on the wheel and glaze the vessel you turn.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Play" data-edition="workshop">
+          <a class="card feature" href="projects/glider-post/index.html">
+            <div class="art"><img src="assets/previews/glider-post.webp" width="640" height="360" alt=""></div>
+            <div class="caption"><div><h2>Glider Post</h2><p>Crease a paper plane, throw it by hand and compare its flights.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Make" data-edition="workshop">
+          <a class="card" href="projects/marbling-comb/index.html">
+            <div class="art"><img src="assets/previews/marbling-comb.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Marbling Comb</h2><p>Float ink on a bath, draw a comb through the drops and lift a marbled print.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Sound" data-edition="workshop">
+          <a class="card" href="projects/overtone-glass/index.html">
+            <div class="art"><img src="assets/previews/overtone-glass.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Overtone Glass</h2><p>Set the water levels in singing glasses, then rub their rims to play them.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Play" data-edition="workshop">
+          <a class="card" href="projects/switchback-yard/index.html">
+            <div class="art"><img src="assets/previews/switchback-yard.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Switchback Yard</h2><p>Shunt wagons between two stub sidings to assemble a freight order you can design.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Make" data-edition="workshop">
+          <a class="card" href="projects/pocket-darkroom/index.html">
+            <div class="art"><img src="assets/previews/pocket-darkroom.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Pocket Darkroom</h2><p>Bend a tone curve over a negative and develop your own photographic print.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Play" data-edition="workshop">
+          <a class="card" href="projects/flock-window/index.html">
+            <div class="art"><img src="assets/previews/flock-window.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Flock Window</h2><p>Shepherd a moving flock around reed islands and guide it into its roosts.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Make" data-edition="workshop">
+          <a class="card" href="projects/cyanotype-sun/index.html">
+            <div class="art"><img src="assets/previews/cyanotype-sun.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Cyanotype Sun</h2><p>Arrange botanical masks, expose the paper in layers and wash a blue contact print.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Make" data-edition="workshop">
+          <a class="card" href="projects/word-grafts/index.html">
+            <div class="art"><img src="assets/previews/word-grafts.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Word Grafts</h2><p>Graft choices onto a branching story, then follow a route through your own endings.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Sound" data-edition="workshop">
+          <a class="card" href="projects/echo-vault/index.html">
+            <div class="art"><img src="assets/previews/echo-vault.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Echo Vault</h2><p>Move the sound source and the listener, line the walls and hear the first echoes.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Play" data-edition="workshop">
+          <a class="card" href="projects/domino-dispatch/index.html">
+            <div class="art"><img src="assets/previews/domino-dispatch.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Domino Dispatch</h2><p>Lay out a branching domino run and find where the chain stops tipping.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Make" data-edition="workshop">
+          <a class="card" href="projects/canopy-script/index.html">
+            <div class="art"><img src="assets/previews/canopy-script.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Canopy Script</h2><p>Rewrite a short branching rule to grow a botanical drawing from a single seed.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Explore" data-edition="workshop">
+          <a class="card" href="projects/wind-tunnel/index.html">
+            <div class="art"><img src="assets/previews/wind-tunnel.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Wind Tunnel</h2><p>Shape a profile in a tabletop wind tunnel and inspect the streamlines around it.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Make" data-edition="workshop">
+          <a class="card" href="projects/stitch-trail/index.html">
+            <div class="art"><img src="assets/previews/stitch-trail.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Stitch Trail</h2><p>Lead a strand through a ring of holes and work within a measured length of thread.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Plan" data-edition="workshop">
+          <a class="card" href="projects/treaty-table/index.html">
+            <div class="art"><img src="assets/previews/treaty-table.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Treaty Table</h2><p>Rank festival proposals and watch ballots move when a candidate drops out.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Make" data-edition="workshop">
+          <a class="card" href="projects/shadow-theatre/index.html">
+            <div class="art"><img src="assets/previews/shadow-theatre.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Shadow Theatre</h2><p>Pull a puppet’s jointed rods, pin gestures and replay your own shadow play.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Play" data-edition="workshop">
+          <a class="card" href="projects/marble-escapement/index.html">
+            <div class="art"><img src="assets/previews/marble-escapement.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Marble Escapement</h2><p>Build ramp runs for a marble and hear which bells it reaches on the way down.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Make" data-edition="workshop">
+          <a class="card" href="projects/kirigami-table/index.html">
+            <div class="art"><img src="assets/previews/kirigami-table.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Kirigami Table</h2><p>Notch the edges of folded paper and unfold a rotational cut-paper design.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Explore" data-edition="workshop">
+          <a class="card" href="projects/terrarium-tides/index.html">
+            <div class="art"><img src="assets/previews/terrarium-tides.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Terrarium Tides</h2><p>Sow pockets of soil and change the conditions as a glass garden grows across days.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
+        <article data-category="Make" data-edition="workshop">
+          <a class="card" href="projects/braid-bench/index.html">
+            <div class="art"><img src="assets/previews/braid-bench.webp" width="640" height="360" alt="" loading="lazy"></div>
+            <div class="caption"><div><h2>Braid Bench</h2><p>Cross neighbouring bobbins over or under and keep the full braid as a vector drawing.</p></div><span class="open" aria-hidden="true">↗</span></div>
+          </a>
+        </article>
         <article data-category="Make">
-          <a class="card feature" href="projects/shift-ink/index.html"
+          <a class="card" href="projects/shift-ink/index.html"
             ><div class="art">
               <img
                 src="assets/previews/shift-ink.webp"
@@ -64,7 +184,7 @@
           >
         </article>
         <article data-category="Play">
-          <a class="card feature" href="projects/sluice-yard/index.html"
+          <a class="card" href="projects/sluice-yard/index.html"
             ><div class="art">
               <img
                 src="assets/previews/sluice-yard.webp"

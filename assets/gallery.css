@@ -204,10 +204,10 @@ article[hidden] {
   article:has(.feature) {
     grid-column: 1;
   }
-  .controls input {
+  .controls .search input {
     width: 100%;
   }
-  .controls label {
+  .controls .search {
     width: 100%;
   }
 }
@@ -216,3 +216,5 @@ article[hidden] {
     transition: none;
   }
 }
+.latest { display: inline-flex; gap: .45em; align-items: center; cursor: pointer; }
+.latest input { width: 1.1em; height: 1.1em; accent-color: #263b32; }
