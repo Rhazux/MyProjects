@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Soap Junction · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-nature.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-nature.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #e2f0eb; --ink: #183f42; --accent: #226a70">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a><span>Surface tension</span>
+      </nav>
+      <header>
+        <h1>Soap Junction</h1>
+        <p>
+          Stretch four pins inside a soap frame. Release the film and watch two
+          free junctions settle as the five edges compete for length.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="An iridescent soap frame with four movable brass pins and two relaxing film junctions"
+          ></canvas>
+          <figcaption id="reading"></figcaption>
+        </figure>
+        <aside>
+          <h2>Workbench</h2>
+          <label
+            >Pin pairing<select id="pair">
+              <option value="0">AB · CD</option>
+              <option value="1">AD · BC</option>
+              <option value="2">AC · BD</option>
+            </select></label
+          ><label
+            >Selected pin<select id="pin">
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+            </select></label
+          >
+          <div class="buttons">
+            <button id="relax" class="primary">Relax film</button
+            ><button id="retain">Trace current film</button>
+          </div>
+          <div class="buttons">
+            <button id="left" class="primary">← Pin</button
+            ><button id="up">↑ Pin</button><button id="down">↓ Pin</button
+            ><button id="right">→ Pin</button>
+          </div>
+          <p class="hint">
+            Drag a brass pin. Choose a different pairing to reconnect the film.
+            With the frame focused, Tab controls are available beside it, or use
+            1–4 and arrow keys to move a pin.
+          </p>
+          <div class="files">
+            <button id="save">Save plate PNG</button
+            ><button id="reset">Reset bench</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

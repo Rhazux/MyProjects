@@ -1,14 +1,14 @@
 # MyProjects
 
-Pilot a little spacecraft, stamp a brass token, or set a colony of ants loose on a foraging map. All **57 projects** open in a browser. Use the latest filter to see the newest twenty.
+Brush through a fossil bed, play the bellows or turn a moving scene into a slit-scan photograph. All **77 projects** open in a browser.
 
 **[Open the public playground](https://rhazux.github.io/MyProjects/)** · [Try the 20 newest workshops](https://rhazux.github.io/MyProjects/?latest=1) · [Download the playable gallery for offline use](https://github.com/Rhazux/MyProjects/archive/refs/heads/gh-pages.zip)
 
-[![An orbital ferry tracing its path around the planet](assets/previews/orbit-ferry.webp)](https://rhazux.github.io/MyProjects/projects/orbit-ferry/)
+[![A split-field photograph built from slices of a moving scene](assets/previews/time-slit.webp)](https://rhazux.github.io/MyProjects/projects/time-slit/)
 
-- [Orbit Ferry](https://rhazux.github.io/MyProjects/projects/orbit-ferry/) lets you time a burn and follow the spacecraft onto a new orbit.
-- [Glider Post](https://rhazux.github.io/MyProjects/projects/glider-post/) lets you launch a folded plane and watch it all the way to its landing.
-- [Cavern Call](https://rhazux.github.io/MyProjects/projects/cavern-call/) lets you find your way as a bat by sending out pulses in the dark.
+- Brush away sediment to uncover buried shapes. [Fossil Brush](https://rhazux.github.io/MyProjects/projects/fossil-brush/)
+- Scramble a pocket cube and play the turns back in reverse. [Twist Archive](https://rhazux.github.io/MyProjects/projects/twist-archive/)
+- Open and squeeze the bellows while fingering your own tune. [Bellows Alley](https://rhazux.github.io/MyProjects/projects/bellows-alley/)
 
 ## All projects
 
@@ -18,6 +18,11 @@ Pilot a little spacecraft, stamp a brass token, or set a colony of ants loose on
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Time Slit](projects/time-slit/README.md) | Photograph one moving slice at a time and watch a moving scene stretch across the print. | [Play](https://rhazux.github.io/MyProjects/projects/time-slit/) |
+| [Heddle House](projects/heddle-house/README.md) | Lift the warp threads and throw a shuttle to build a cloth one pick at a time. | [Play](https://rhazux.github.io/MyProjects/projects/heddle-house/) |
+| [Morph Table](projects/morph-table/README.md) | Match landmarks on two drawings and scrub through the shapes between them. | [Play](https://rhazux.github.io/MyProjects/projects/morph-table/) |
+| [Seam Surgeon](projects/seam-surgeon/README.md) | Protect part of an image and watch a low-energy seam disappear as the picture narrows. | [Play](https://rhazux.github.io/MyProjects/projects/seam-surgeon/) |
+| [Cellular Loom](projects/cellular-loom/README.md) | Set eight neighborhood rules and grow a patterned fabric from a single row of cells. | [Play](https://rhazux.github.io/MyProjects/projects/cellular-loom/) |
 | [Neon Bender](projects/neon-bender/README.md) | Bend one continuous tube around pegs, then switch on the gas and follow the glow. | [Play](https://rhazux.github.io/MyProjects/projects/neon-bender/) |
 | [Kaleido Stage](projects/kaleido-stage/README.md) | Arrange loose pieces in a mirrored chamber and rotate the kaleidoscope. | [Play](https://rhazux.github.io/MyProjects/projects/kaleido-stage/) |
 | [Tide Type](projects/tide-type/README.md) | Stamp a brass token with metal punches and vary the pressure of each impression. | [Play](https://rhazux.github.io/MyProjects/projects/tide-type/) |
@@ -39,6 +44,10 @@ Pilot a little spacecraft, stamp a brass token, or set a colony of ants loose on
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Twist Archive](projects/twist-archive/README.md) | Turn a pocket cube face by face, record a scramble and rewind the turns. | [Play](https://rhazux.github.io/MyProjects/projects/twist-archive/) |
+| [Tangle Clinic](projects/tangle-clinic/README.md) | Uncross a drawing by pulling its knots until every line has a clear path. | [Play](https://rhazux.github.io/MyProjects/projects/tangle-clinic/) |
+| [Error Post](projects/error-post/README.md) | Flip a bit in a coded postcard and trace the parity checks that locate the damage. | [Play](https://rhazux.github.io/MyProjects/projects/error-post/) |
+| [Knight Garden](projects/knight-garden/README.md) | Plant a garden by knight moves and see how a single blocked square changes the tour. | [Play](https://rhazux.github.io/MyProjects/projects/knight-garden/) |
 | [Cavern Call](projects/cavern-call/README.md) | Fly a bat through the dark and reveal the cavern with outgoing sonar rings. | [Play](https://rhazux.github.io/MyProjects/projects/cavern-call/) |
 | [Lock Keeper](projects/lock-keeper/README.md) | Work the sluices, balance two water levels and steer a boat through the lock. | [Play](https://rhazux.github.io/MyProjects/projects/lock-keeper/) |
 | [Boulder Balance](projects/boulder-balance/README.md) | Stack irregular stones, then release the pile and find the joint that tips. | [Play](https://rhazux.github.io/MyProjects/projects/boulder-balance/) |
@@ -60,6 +69,7 @@ Pilot a little spacecraft, stamp a brass token, or set a colony of ants loose on
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Bellows Alley](projects/bellows-alley/README.md) | Finger a tune while opening and squeezing the bellows, then replay your phrase. | [Play](https://rhazux.github.io/MyProjects/projects/bellows-alley/) |
 | [Overtone Glass](projects/overtone-glass/README.md) | Set the water levels in singing glasses, then rub their rims to play them. | [Play](https://rhazux.github.io/MyProjects/projects/overtone-glass/) |
 | [Echo Vault](projects/echo-vault/README.md) | Move the sound source and the listener, line the walls and hear the first echoes. | [Play](https://rhazux.github.io/MyProjects/projects/echo-vault/) |
 | [Beat Mosaic](projects/beat-mosaic/README.md) | Tap out two rhythms and bounce their shared cycle to WAV. | [Play](https://rhazux.github.io/MyProjects/projects/beat-mosaic/) |
@@ -70,6 +80,13 @@ Pilot a little spacecraft, stamp a brass token, or set a colony of ants loose on
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Fossil Brush](projects/fossil-brush/README.md) | Brush dust from a fossil bed and catalogue the shapes that emerge. | [Play](https://rhazux.github.io/MyProjects/projects/fossil-brush/) |
+| [Dye Column](projects/dye-column/README.md) | Mix a spot of ink, dip the strip and watch the pigments travel at different speeds. | [Play](https://rhazux.github.io/MyProjects/projects/dye-column/) |
+| [Section Salon](projects/section-salon/README.md) | Tilt a plane through a solid and find the polygon hiding inside. | [Play](https://rhazux.github.io/MyProjects/projects/section-salon/) |
+| [Strata Fault](projects/strata-fault/README.md) | Shift layers of rock across a fault and compare the beds in a core sample. | [Play](https://rhazux.github.io/MyProjects/projects/strata-fault/) |
+| [Blink Observatory](projects/blink-observatory/README.md) | Fold a star’s brightness readings over a trial period until a repeating pattern appears. | [Play](https://rhazux.github.io/MyProjects/projects/blink-observatory/) |
+| [Soap Junction](projects/soap-junction/README.md) | Rearrange film anchors and watch the junctions settle as the network shortens. | [Play](https://rhazux.github.io/MyProjects/projects/soap-junction/) |
+| [Quake Desk](projects/quake-desk/README.md) | Shake the base of a model building and compare how far each floor sways. | [Play](https://rhazux.github.io/MyProjects/projects/quake-desk/) |
 | [Orbit Ferry](projects/orbit-ferry/README.md) | Schedule a burn and follow the ferry as its orbital path changes. | [Play](https://rhazux.github.io/MyProjects/projects/orbit-ferry/) |
 | [Gear Garden](projects/gear-garden/README.md) | Mesh toothed wheels and turn a crank to compare their speed and direction. | [Play](https://rhazux.github.io/MyProjects/projects/gear-garden/) |
 | [Harmonic Sand](projects/harmonic-sand/README.md) | Drive a vibrating plate and watch grains collect along its still lines. | [Play](https://rhazux.github.io/MyProjects/projects/harmonic-sand/) |
@@ -90,6 +107,9 @@ Pilot a little spacecraft, stamp a brass token, or set a colony of ants loose on
 
 | Project guide | What you can try | Open |
 | --- | --- | --- |
+| [Counterflow Sort](projects/counterflow-sort/README.md) | Place comparators across lanes, then send numbers through to test your sorting network. | [Play](https://rhazux.github.io/MyProjects/projects/counterflow-sort/) |
+| [Territory Atlas](projects/territory-atlas/README.md) | Give map sites different weights and watch the boundaries between their territories shift. | [Play](https://rhazux.github.io/MyProjects/projects/territory-atlas/) |
+| [Tile Treaty](projects/tile-treaty/README.md) | Set tile-edge constraints, choose a tile and watch neighboring possibilities narrow. | [Play](https://rhazux.github.io/MyProjects/projects/tile-treaty/) |
 | [Slab Quarry](projects/slab-quarry/README.md) | Split a slab with full-width cuts and budget for the stone lost at each cut. | [Play](https://rhazux.github.io/MyProjects/projects/slab-quarry/) |
 | [Cable Car](projects/cable-car/README.md) | Set pylons across a valley and ride a cabin along the cable to check its clearance. | [Play](https://rhazux.github.io/MyProjects/projects/cable-car/) |
 | [Treaty Table](projects/treaty-table/README.md) | Rank festival proposals and watch ballots move when a candidate drops out. | [Play](https://rhazux.github.io/MyProjects/projects/treaty-table/) |

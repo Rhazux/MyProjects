@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dye Column · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-nature.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-nature.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #eff4eb; --ink: #253f3a; --accent: #23645a">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a
+        ><span>Paper chromatography</span>
+      </nav>
+      <header>
+        <h1>Dye Column</h1>
+        <p>
+          Build an ink from three pigments, dip a paper strip, and watch the
+          solvent carry each color to a different height. Keep a second run for
+          comparison.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="A glass chromatography chamber and a notebook of separated colored dye bands"
+          ></canvas>
+          <figcaption id="reading"></figcaption>
+        </figure>
+        <aside>
+          <h2>Workbench</h2>
+          <div class="buttons">
+            <button id="gold" class="primary">+ Saffron</button
+            ><button id="rose">+ Carmine</button
+            ><button id="blue">+ Indigo</button>
+          </div>
+          <label
+            >Carrier<select id="solvent">
+              <option value="water">Rainwater</option>
+              <option value="salt">Mineral wash</option>
+              <option value="spirit">Studio blend</option>
+            </select></label
+          >
+          <div class="buttons">
+            <button id="dip" class="primary">Dip fresh strip</button
+            ><button id="lift">Lift to rack</button
+            ><button id="clear">Empty mixing cup</button>
+          </div>
+          <p class="hint">
+            Add pigment drops, select a carrier and dip the strip. Lift it at
+            any moment to compare two runs on the drying rack.
+          </p>
+          <div class="files">
+            <button id="save">Save plate PNG</button
+            ><button id="reset">Reset bench</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

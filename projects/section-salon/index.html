@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Section Salon · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-nature.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-nature.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #f2eee9; --ink: #373347; --accent: #654f90">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a><span>Solid geometry</span>
+      </nav>
+      <header>
+        <h1>Section Salon</h1>
+        <p>
+          Sweep a cutting plane through a solid. Tilt the plane inside the glass
+          case and watch the slice change shape on the drafting sheet.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="A faceted glass polyhedron and its corresponding planar slice on drafting paper"
+          ></canvas>
+          <figcaption id="reading"></figcaption>
+        </figure>
+        <aside>
+          <h2>Workbench</h2>
+          <label
+            >Specimen<select id="solid">
+              <option value="cube">Fluorite cube</option>
+              <option value="octa">Octahedral crystal</option>
+              <option value="tetra">Tetrahedral glass</option>
+            </select></label
+          ><label
+            >Plane azimuth <output id="turnOut"></output
+            ><input
+              id="turn"
+              type="range"
+              min="0"
+              max="180"
+              step="1"
+              value="35" /></label
+          ><label
+            >Plane tilt <output id="tiltOut"></output
+            ><input
+              id="tilt"
+              type="range"
+              min="0"
+              max="85"
+              step="1"
+              value="25" /></label
+          ><label
+            >Plane offset <output id="depthOut"></output
+            ><input
+              id="depth"
+              type="range"
+              min="-125"
+              max="125"
+              step="1"
+              value="18"
+          /></label>
+          <div class="buttons">
+            <button id="pin" class="primary">Pin this outline</button
+            ><button id="centre">Cut through centre</button>
+          </div>
+          <p class="hint">
+            Drag the solid sideways to turn the cutting plane and vertically to
+            move it. Use the controls for exact cuts. Pin an outline to compare
+            it with the next cut.
+          </p>
+          <div class="files">
+            <button id="save">Save plate PNG</button
+            ><button id="reset">Reset bench</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

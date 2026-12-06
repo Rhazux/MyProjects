@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Strata Fault · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-nature.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-nature.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #f7efdf; --ink: #3f342d; --accent: #95432d">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a
+        ><span>Structural geology</span>
+      </nav>
+      <header>
+        <h1>Strata Fault</h1>
+        <p>
+          Grab a rock face and slide it along the fault. Match the buried marker
+          bed across the break, then pull a core to read the layers.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="Two cutaway rock faces with colored beds, a fault and a sampled drill core"
+          ></canvas>
+          <figcaption id="reading"></figcaption>
+        </figure>
+        <aside>
+          <h2>Workbench</h2>
+          <label
+            >Fault throw <output id="throwOut"></output
+            ><input
+              id="throw"
+              type="range"
+              min="-90"
+              max="90"
+              step="1"
+              value="35" /></label
+          ><label
+            >Bore position <output id="boreOut"></output
+            ><input
+              id="bore"
+              type="range"
+              min="100"
+              max="710"
+              step="1"
+              value="620"
+          /></label>
+          <div class="buttons">
+            <button id="sample" class="primary">Pull core</button
+            ><button id="match">Align beds</button>
+          </div>
+          <p class="hint">
+            Drag either rock face up or down. Use the throw control for precise
+            keyboard adjustments. Tap the core button to keep a sample.
+          </p>
+          <div class="files">
+            <button id="save">Save plate PNG</button
+            ><button id="reset">Reset bench</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

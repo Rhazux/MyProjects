@@ -1,0 +1,181 @@
+@import url("./discovery-mobile.css");
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    1rem/1.45 "Segoe UI",
+    sans-serif;
+}
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 20px clamp(14px, 4vw, 60px) 36px;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  padding-bottom: 10px;
+  font-size: 0.84rem;
+}
+nav a {
+  font-weight: 750;
+  color: inherit;
+  text-decoration: none;
+}
+nav span {
+  font:
+    600 0.72rem/1.2 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+header {
+  margin: 24px 0 20px;
+}
+h1 {
+  font:
+    550 clamp(2.6rem, 6.6vw, 5.75rem) / 0.98 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+header p {
+  max-width: 68ch;
+  margin: 0.7rem 0 0;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 275px);
+  gap: 18px;
+  align-items: start;
+}
+figure {
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 8px;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+canvas:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: -4px;
+}
+figcaption {
+  padding: 10px 14px;
+  min-height: 40px;
+  font:
+    600 0.76rem/1.5 ui-monospace,
+    monospace;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+aside {
+  background: color-mix(in srgb, var(--paper) 89%, white);
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 8px;
+}
+h2 {
+  font:
+    600 1.5rem Georgia,
+    serif;
+  margin: 0 0 12px;
+}
+label {
+  display: block;
+  font-weight: 650;
+  margin: 10px 0;
+  font-size: 0.86rem;
+}
+label input,
+select {
+  width: 100%;
+  margin: 5px 0 0;
+  accent-color: var(--accent);
+}
+output {
+  float: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+select,
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 5px;
+  min-height: 36px;
+  padding: 5px 9px;
+}
+button {
+  cursor: pointer;
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+button:hover,
+select:hover {
+  border-color: var(--ink);
+}
+button.primary {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.buttons,
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.files {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  padding-top: 12px;
+}
+.hint,
+#status {
+  font-size: 0.84rem;
+}
+.hint {
+  margin: 14px 0 8px;
+}
+#status {
+  min-height: 1.2em;
+}
+@media (max-width: 760px) {
+  .bench {
+    grid-template-columns: 1fr;
+  }
+  header {
+    margin: 18px 0 14px;
+  }
+  nav span {
+    font-size: 0.63rem;
+  }
+  main {
+    padding-top: 12px;
+  }
+  aside {
+    padding: 14px;
+  }
+  canvas {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}

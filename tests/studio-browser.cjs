@@ -398,9 +398,9 @@ async function main() {
       }
       const gallery = await context.newPage();
       await gallery.goto(pathToFileURL(path.join(root, "index.html")).href);
-      assert.equal(await gallery.locator("article:visible").count(), 57);
+      assert.equal(await gallery.locator("article:visible").count(), 77);
       await button(gallery, "Sound").click();
-      assert.equal(await gallery.locator("article:visible").count(), 5);
+      assert.equal(await gallery.locator("article:visible").count(), 6);
       await gallery.locator("#search").fill("spool");
       assert.equal(await gallery.locator("article:visible").count(), 1);
       await gallery.locator("article:visible a").click();

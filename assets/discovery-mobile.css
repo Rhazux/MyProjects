@@ -1,0 +1,18 @@
+/* Keep the experiment in sight while its controls are used on a portrait phone. */
+@media (max-width: 480px) and (min-height: 570px) and (max-aspect-ratio: 3/4) {
+  html {
+    scroll-padding-top: min(82vw, 360px);
+  }
+  main > .desk,
+  main > .bench {
+    display: block;
+  }
+  .desk > figure,
+  .bench > figure {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-bottom: 12px;
+    background: var(--paper);
+  }
+}

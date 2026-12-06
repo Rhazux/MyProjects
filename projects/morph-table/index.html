@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Morph Table · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-arts.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #edf1f3; --ink: #283743; --accent: #60549c">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Morph Table</h1>
+        <p>
+          Pair landmarks on a manta ray and a maple leaf. Move their outlines
+          and watch the space between them take shape.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            tabindex="0"
+            role="img"
+            aria-label="Two numbered specimen outlines beside a large faceted live shape interpolated from corresponding landmarks"
+            aria-describedby="instruction"
+          ></canvas>
+          <figcaption id="instruction">
+            Drag a numbered landmark on either specimen. Use the menus to swap
+            its partner. Focus a specimen by touching it, then use arrow keys to
+            nudge the selected point.
+          </figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Correspondence</legend>
+            <label>Source landmark<select id="source"></select></label
+            ><label>Mapped target<select id="target"></select></label
+            ><label
+              >Edit specimen<select id="side">
+                <option value="0">Manta ray</option>
+                <option value="1">Maple leaf</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>In-between</legend>
+            <label
+              >Blend <output id="mixOut"></output
+              ><input id="mix" type="range" min="0" max="100" value="50"
+            /></label>
+            <div class="row">
+              <button id="play" class="primary">Play morph</button
+              ><button id="rematch">Match by outline</button>
+            </div>
+          </fieldset>
+          <div class="row">
+            <button id="save">Save PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

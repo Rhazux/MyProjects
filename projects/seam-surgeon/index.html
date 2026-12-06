@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seam Surgeon · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-arts.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #edf1ee; --ink: #213631; --accent: #76502d">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Seam Surgeon</h1>
+        <p>
+          Paint the parts of an illustration to protect or remove. Follow a
+          low-energy path as it slips out of the picture.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            tabindex="0"
+            role="img"
+            aria-label="Illustrated coastal or canyon landscape with brush masks and a highlighted winding vertical image seam"
+            aria-describedby="instruction"
+          ></canvas>
+          <figcaption id="instruction">
+            Brush on the picture. The bright line previews the next cut. With
+            the stage focused, move the brush cursor with the arrow keys and
+            press Space to stamp.
+          </figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Retouching desk</legend>
+            <label
+              >Illustration<select id="scene">
+                <option value="harbour">Apricot harbour</option>
+                <option value="canyon">Canyon express</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="protect">Protect</button
+              ><button id="remove">Remove</button
+              ><button id="erase">Erase marks</button>
+            </div>
+            <label
+              >Brush radius <output id="radiusOut"></output
+              ><input id="radius" type="range" min="2" max="14" value="7"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Seam cutter</legend>
+            <label
+              >Paths to carve
+              <input id="batch" type="range" min="1" max="12" value="6"
+            /></label>
+            <div class="row">
+              <button id="cut" class="primary">Carve seams</button
+              ><button id="undo">Undo carve</button>
+            </div>
+            <button id="energy" aria-pressed="false">Show energy</button>
+          </fieldset>
+          <div class="row">
+            <button id="save">Save PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

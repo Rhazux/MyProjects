@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Territory Atlas · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-arts.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #eff0df; --ink: #293a31; --accent: #526a39">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Territory Atlas</h1>
+        <p>
+          Found a settlement and adjust its influence. Its neighbours redraw
+          their borders immediately as you shape the island.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            tabindex="0"
+            role="img"
+            aria-label="Antique coloured island atlas divided into weighted settlement territories"
+            aria-describedby="instruction"
+          ></canvas>
+          <figcaption id="instruction">
+            Drag a settlement to move it. Choose Plant site, then tap free land.
+            Use the site menu and arrow keys on the focused map to nudge a
+            settlement without dragging.
+          </figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Settlements</legend>
+            <div class="row">
+              <button id="move">Move site</button
+              ><button id="plant">Plant site</button>
+            </div>
+            <label>Selected site<select id="site"></select></label
+            ><label
+              >Site name<input id="name" type="text" maxlength="18" /></label
+            ><label
+              >Influence radius <output id="biasOut"></output
+              ><input id="bias" type="range" min="0" max="170" value="65"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Map tools</legend>
+            <div class="row">
+              <button id="add" class="primary">Found inland site</button
+              ><button id="remove">Remove selected</button>
+            </div>
+            <button id="ridges" aria-pressed="true">Relief overlay</button>
+          </fieldset>
+          <div class="row">
+            <button id="save">Save PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heddle House · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-arts.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #f6ede2; --ink: #412a2c; --accent: #a13f45">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Heddle House</h1>
+        <p>
+          Raise the heddles and throw a coloured shuttle through the shed. Each
+          pass locks another row into your cloth.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            tabindex="0"
+            role="img"
+            aria-label="Timber loom, four shaft levers, a shuttle and a growing woven cloth"
+            aria-describedby="instruction"
+          ></canvas>
+          <figcaption id="instruction">
+            Tap the shaft levers or use 1–4 with the loom focused. Press Space
+            to throw the shuttle. Change the thread-up or weft colour between
+            passes.
+          </figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Shafts and shuttle</legend>
+            <div class="row">
+              <button id="s0">1</button><button id="s1">2</button
+              ><button id="s2">3</button><button id="s3">4</button>
+            </div>
+            <label
+              >Warp thread-up<select id="thread">
+                <option value="straight">Straight draw</option>
+                <option value="point">Point draw</option>
+                <option value="basket">Paired basket</option>
+              </select></label
+            ><label
+              >Weft yarn<select id="yarn">
+                <option value="#bf4358">Madder rose</option>
+                <option value="#eba73c">Weld gold</option>
+                <option value="#346c76">Woad teal</option>
+                <option value="#f0ddbb">Natural flax</option>
+              </select></label
+            ><button id="throw" class="primary">Throw shuttle</button>
+          </fieldset>
+          <fieldset>
+            <legend>Cloth beam</legend>
+            <div class="row">
+              <button id="unpick">Unpick last row</button
+              ><button id="clear">Start bare warp</button>
+            </div>
+          </fieldset>
+          <div class="row">
+            <button id="save">Save PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

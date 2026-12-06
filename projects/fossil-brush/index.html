@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fossil Brush · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-nature.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-nature.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #f5ecd8; --ink: #392d28; --accent: #79512c">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a><span>Preparation room</span>
+      </nav>
+      <header>
+        <h1>Fossil Brush</h1>
+        <p>
+          Sweep a brush across the limestone jacket. Follow each outline through
+          the dust and catalogue the specimens you uncover.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="A limestone field jacket containing a coiled shell, fern and trilobite under removable dust"
+          ></canvas>
+          <figcaption id="reading"></figcaption>
+        </figure>
+        <aside>
+          <h2>Workbench</h2>
+          <label
+            >Brush radius <output id="widthOut"></output
+            ><input
+              id="width"
+              type="range"
+              min="20"
+              max="90"
+              step="1"
+              value="54"
+          /></label>
+          <div class="buttons">
+            <button id="catalog" class="primary">Catalogue finds</button
+            ><button id="guide">Move to next specimen</button>
+          </div>
+          <p class="hint">
+            Brush the jacket directly. For keys, focus the plate, move the brush
+            with arrows and press Space to sweep. Catalogue a specimen when its
+            exposure passes 72%.
+          </p>
+          <div class="files">
+            <button id="save">Save plate PNG</button
+            ><button id="reset">Reset bench</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>
