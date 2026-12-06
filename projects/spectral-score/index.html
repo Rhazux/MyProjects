@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spectral Score · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-atelier.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="../../assets/hundred-atelier.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--ink: #252d42; --paper: #e9e9e5; --accent: #4f5487">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Spectral Score</h1>
+        <p>
+          Paint pitches into a time–frequency score. A moving reader sounds
+          every band it crosses, including any chords you stack.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            role="img"
+            aria-label="A midnight spectrogram with amber, turquoise and coral frequency bands beneath a lit scanning head"
+            aria-describedby="instruction"
+            tabindex="0"
+          ></canvas>
+          <figcaption id="instruction">
+            Drag across the grid to paint your line. Focus the grid and use
+            arrows and Space to paint with the keyboard. Upper rows sound
+            higher.
+          </figcaption>
+        </figure>
+        <aside>
+          <h2>Spectral brush</h2>
+          <label for="level"
+            >Band intensity<select id="level">
+              <option value="1">Bright</option>
+              <option value="0.5">Soft</option>
+              <option value="0">Erase</option>
+            </select></label
+          >
+          <label for="tempo"
+            >Column length <output id="tempoOut"></output
+            ><input id="tempo" type="range" min="70" max="260" value="130"
+          /></label>
+          <label
+            >Voice<select id="tone">
+              <option value="sine">Pure sine</option>
+              <option value="reed">Reed harmonics</option>
+            </select></label
+          >
+          <button type="button" id="rise">Paint rising line</button>
+          <button type="button" id="clear">Wipe score</button>
+          <button type="button" id="play">Sound the score</button>
+          <button type="button" id="stop">Stop reader</button>
+          <div class="files">
+            <button id="save">Save score WAV</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

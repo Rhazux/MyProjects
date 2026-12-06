@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patchwork Picross · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-logic.css" />
+    <link rel="stylesheet" href="../../assets/hundred-puzzles.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-logic.js"></script>
+    <script defer src="../../assets/hundred-puzzles.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #f5e3d6; --ink: #503842; --accent: #8b3c58">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Patchwork Picross</h1>
+        <p>
+          Draw a five-by-five patch, fold away the sample, then stitch it back
+          from the run lengths around the frame.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <svg
+            id="exhibit"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 760 450"
+            role="img"
+            aria-label="A plum cloth frame around a pastel five-by-five stitched picture and its row and column clues"
+            tabindex="0"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Pattern and pencil</legend>
+            <label
+              >Sample<select id="sample">
+                <option value="tulip">Tulip</option>
+                <option value="sloop">Sloop</option>
+                <option value="blank">Blank cloth</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="solve" class="primary">Fold and solve</button
+              ><button id="design">Edit pattern</button>
+            </div>
+            <label
+              >Solving tool<select id="tool">
+                <option value="1">Stitch</option>
+                <option value="-1">Cross out</option>
+                <option value="0">Erase</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="undo">Undo square</button
+              ><button id="check">Check clues</button>
+            </div>
+            <p class="hint">
+              Tap squares or focus the cloth and use arrows and Space. In design
+              mode a second tap removes a stitch.
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Notebook</legend>
+            <div class="row">
+              <button id="save">Save drawing SVG</button
+              ><button id="reset">Reset</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

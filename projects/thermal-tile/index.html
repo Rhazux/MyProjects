@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thermal Tile · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-bench.css" />
+  </head>
+  <body style="--paper: #f3ecdf; --ink: #483b43; --accent: #9c4a4b">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a><span>Kiln notebook</span>
+      </nav>
+      <header>
+        <h1>Thermal Tile</h1>
+        <p>
+          Mark heaters and insulating seams on a ceramic panel. Send a pulse
+          through the glaze and probe the heat spreading from tile to tile.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="Thermal Tile interactive drawing"
+          ></canvas>
+          <figcaption id="reading" aria-live="off"></figcaption>
+        </figure>
+        <aside>
+          <h2>Kiln notebook</h2>
+          <label
+            >Stylus<select id="tool">
+              <option value="heater">Set heater</option>
+              <option value="seam">Set insulating seam</option>
+              <option value="erase">Erase heater and seams</option>
+              <option value="probe">Move thermometer</option>
+            </select></label
+          ><label
+            >Seam beside cell<select id="axis">
+              <option value="east">Right edge</option>
+              <option value="south">Bottom edge</option>
+            </select></label
+          ><label for="conduct"
+            >Conductivity <output id="conductOut"></output
+            ><input
+              type="range"
+              id="conduct"
+              min="10"
+              max="100"
+              step="1"
+              value="65" /></label
+          ><button id="pulse" class="primary">Fire a heat pulse</button
+          ><button id="step">Diffuse one step</button
+          ><button id="run">Watch cooling</button
+          ><button id="zero">Cool to room temperature</button>
+          <p class="hint">
+            Paint across the panel or move the crosshair with the arrow keys.
+            Press Space to apply the selected stylus at the crosshair.
+          </p>
+          <div class="files">
+            <button id="save">Save drawing PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+    </main>
+    <script src="../../assets/studio.js"></script>
+    <script src="../../assets/discovery-nature.js"></script>
+    <script src="../../assets/hundred-bench.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

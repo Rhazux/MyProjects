@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Siphon Studio · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-bench.css" />
+  </head>
+  <body style="--paper: #eaf1e7; --ink: #21494b; --accent: #18716b">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a><span>Glassworks</span>
+      </nav>
+      <header>
+        <h1>Siphon Studio</h1>
+        <p>
+          Fill a looping tube and lower its mouth. Watch water climb over the
+          arch and fall into a second vessel until the pressure head runs out.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="Siphon Studio interactive drawing"
+          ></canvas>
+          <figcaption id="reading" aria-live="off"></figcaption>
+        </figure>
+        <aside>
+          <h2>Glassworks</h2>
+          <label for="outlet"
+            >Outlet above bench <output id="outletOut"></output
+            ><input
+              type="range"
+              id="outlet"
+              min="4"
+              max="75"
+              step="1"
+              value="14" /></label
+          ><label for="crest"
+            >Arch height <output id="crestOut"></output
+            ><input
+              type="range"
+              id="crest"
+              min="78"
+              max="100"
+              step="1"
+              value="86" /></label
+          ><button id="prime" class="primary">Prime and flow</button
+          ><button id="vent">Admit an air bubble</button
+          ><button id="step">Advance one second</button
+          ><button id="topup">Refill source vessel</button>
+          <p class="hint">
+            Drag the brass mouth vertically. On the focused drawing, Up and Down
+            raise or lower the outlet. Press Space to prime.
+          </p>
+          <div class="files">
+            <button id="save">Save drawing PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+    </main>
+    <script src="../../assets/studio.js"></script>
+    <script src="../../assets/discovery-nature.js"></script>
+    <script src="../../assets/hundred-bench.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

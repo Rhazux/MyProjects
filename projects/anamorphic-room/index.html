@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anamorphic Room · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-atelier.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="../../assets/hundred-atelier.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--ink: #293945; --paper: #ece8d9; --accent: #795140">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Anamorphic Room</h1>
+        <p>
+          Paint one word across the floor and walls of a miniature room. Walk
+          away from its design eye and the apparent lettering pulls apart.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            role="img"
+            aria-label="A tiled gallery with coral anamorphic lettering across its back wall and floor beside a plan of the viewpoint"
+            aria-describedby="instruction"
+            tabindex="0"
+          ></canvas>
+          <figcaption id="instruction">
+            Drag across the room to shift your eye. The horizontal and height
+            sliders offer the same view by keyboard. Set a new eye and project
+            fresh lettering there.
+          </figcaption>
+        </figure>
+        <aside>
+          <h2>Projector</h2>
+          <label
+            >Lettering<input id="sign" type="text" maxlength="8" value="PLAY"
+          /></label>
+          <label for="ink"
+            >Sign enamel<select id="ink">
+              <option value="#df694c">Poppy</option>
+              <option value="#5b9294">Verdigris</option>
+              <option value="#d2a440">Saffron</option>
+            </select></label
+          >
+          <button type="button" id="stamp">Project lettering</button>
+          <button type="button" id="align">Return to design eye</button>
+          <h2>Visitor viewpoint</h2>
+          <label for="eye"
+            >Walk sideways <output id="eyeOut"></output
+            ><input id="eye" type="range" min="-115" max="115" value="0"
+          /></label>
+          <label for="height"
+            >Eye height <output id="heightOut"></output
+            ><input id="height" type="range" min="-55" max="65" value="0"
+          /></label>
+          <button type="button" id="wander">Step aside</button>
+          <button type="button" id="grid">Toggle tiles</button>
+          <div class="files">
+            <button id="save">Save room view PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

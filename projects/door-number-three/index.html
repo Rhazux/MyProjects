@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Door Number Three · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-logic.css" />
+    <link rel="stylesheet" href="../../assets/hundred-puzzles.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-logic.js"></script>
+    <script defer src="../../assets/hundred-puzzles.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #f5e3d3; --ink: #532c43; --accent: #8b3c58">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Door Number Three</h1>
+        <p>
+          Choose a door before the host opens the empty rooms. Keep your ticket
+          or switch it, then replay both strategies over the same seeded trials.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <svg
+            id="exhibit"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 760 450"
+            role="img"
+            aria-label="A velvet-curtained game-show stage with numbered doors, envelopes, a prize bouquet and a trial scoreboard"
+            tabindex="0"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Run the show</legend>
+            <label
+              >Doors<select id="count">
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+              </select></label
+            ><label
+              >Seed<input
+                id="seed"
+                type="number"
+                min="1"
+                max="9999999"
+                value="41" /></label
+            ><button id="restart">Begin experiment</button
+            ><label>Your ticket<select id="ticket"></select></label
+            ><button id="pick" class="primary">Pick and reveal</button>
+            <div class="row">
+              <button id="stay">Stay</button><button id="switch">Switch</button
+              ><button id="next">Next round</button>
+            </div>
+            <button id="batch">Compare 100 trials</button>
+          </fieldset>
+          <fieldset>
+            <legend>Notebook</legend>
+            <div class="row">
+              <button id="save">Save drawing SVG</button
+              ><button id="reset">Reset</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

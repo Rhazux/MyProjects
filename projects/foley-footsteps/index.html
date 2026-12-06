@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foley Footsteps · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-atelier.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="../../assets/hundred-atelier.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--ink: #303743; --paper: #e5e5db; --accent: #806040">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Foley Footsteps</h1>
+        <p>
+          Score a short silent film as a traveller crosses a platform. Strike
+          the cue pads against the action, then replay your soundtrack.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            role="img"
+            aria-label="A traveller under the lamps of a moonlit station above a three-lane strip of synchronised sound cues"
+            aria-describedby="instruction"
+            tabindex="0"
+          ></canvas>
+          <figcaption id="instruction">
+            Run the film and tap Shoe, Latch or Bell. On the focused screen use
+            1, 2 and 3. Pause and scrub the film to place or nudge a precise
+            cue.
+          </figcaption>
+        </figure>
+        <aside>
+          <h2>Projection booth</h2>
+          <button type="button" id="run">Run film</button>
+          <button type="button" id="stop">Pause film</button>
+          <label for="time"
+            >Film position <output id="timeOut"></output
+            ><input id="time" type="range" min="0" max="600" value="0"
+          /></label>
+          <h2>Foley table</h2>
+          <button type="button" id="shoe">1 · Shoe</button>
+          <button type="button" id="latch">2 · Latch</button>
+          <button type="button" id="bell">3 · Bell</button>
+          <button type="button" id="select">Next cue</button>
+          <button type="button" id="early">Cue −0.10 s</button>
+          <button type="button" id="late">Cue +0.10 s</button>
+          <button type="button" id="drop">Remove cue</button>
+          <button type="button" id="clear">Empty track</button>
+          <div class="files">
+            <button id="save">Save soundtrack WAV</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

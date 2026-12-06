@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dither Quilt · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-atelier.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-arts.js"></script>
+    <script defer src="../../assets/hundred-atelier.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--ink: #333f3c; --paper: #e7e7d4; --accent: #685b38">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Dither Quilt</h1>
+        <p>
+          Print a still life with four inks. Inspect where each colour decision
+          sends its error, or switch to a repeating woven threshold.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="800"
+            height="490"
+            role="img"
+            aria-label="A citrus still life next to a four-ink pixel proof, with a magnified patch and four hand-picked ink swatches"
+            aria-describedby="instruction"
+            tabindex="0"
+          ></canvas>
+          <figcaption id="instruction">
+            Click either proof to move the loupe. Use the proof row and sample
+            column sliders for keyboard inspection. Select an ink well to
+            replace its colour.
+          </figcaption>
+        </figure>
+        <aside>
+          <h2>Proof press</h2>
+          <label for="image"
+            >Still life<select id="image">
+              <option value="citrus">Citrus stand</option>
+              <option value="teapot">Afternoon tea</option>
+            </select></label
+          >
+          <label
+            >Colour decision<select id="method">
+              <option value="diffuse">Diffuse error</option>
+              <option value="ordered">Ordered threshold</option>
+              <option value="nearest">Nearest ink</option>
+            </select></label
+          >
+          <label for="rows"
+            >Printed rows <output id="rowsOut"></output
+            ><input id="rows" type="range" min="0" max="56" value="46"
+          /></label>
+          <label for="column"
+            >Sample column <output id="columnOut"></output
+            ><input id="column" type="range" min="0" max="79" value="40"
+          /></label>
+          <button type="button" id="next">Proof one row</button>
+          <button type="button" id="all">Finish print</button>
+          <h2>Ink tray</h2>
+          <label
+            >Ink well<select id="well">
+              <option value="0">Shadow</option>
+              <option value="1">Midtone</option>
+              <option value="2">Light</option>
+              <option value="3">Highlight</option>
+            </select></label
+          >
+          <label
+            >Replace selected ink<input
+              id="custom"
+              type="color"
+              value="#273f3e"
+          /></label>
+          <button type="button" id="palette">Next ink set</button>
+          <div class="files">
+            <button id="save">Save four-ink PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clutch Arcade · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/hundred-bench.css" />
+  </head>
+  <body style="--paper: #f2ebdd; --ink: #283938; --accent: #b0472c">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a
+        ><span>Transmission bench</span>
+      </nav>
+      <header>
+        <h1>Clutch Arcade</h1>
+        <p>
+          Feed in the throttle and let the clutch bite. Bring the little coupe
+          off its standstill and compare the engine and wheel speeds.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="Clutch Arcade interactive drawing"
+          ></canvas>
+          <figcaption id="reading" aria-live="off"></figcaption>
+        </figure>
+        <aside>
+          <h2>Transmission bench</h2>
+          <label for="gas"
+            >Throttle <output id="gasOut"></output
+            ><input
+              type="range"
+              id="gas"
+              min="0"
+              max="100"
+              step="1"
+              value="40" /></label
+          ><label for="clutch"
+            >Clutch engagement <output id="clutchOut"></output
+            ><input
+              type="range"
+              id="clutch"
+              min="0"
+              max="100"
+              step="1"
+              value="45" /></label
+          ><label
+            >Gear<select id="gear">
+              <option value="1">First</option>
+              <option value="2">Second</option>
+              <option value="3">Third</option>
+              <option value="0">Neutral</option>
+            </select></label
+          ><button id="run" class="primary">Run four seconds</button
+          ><button id="step">Advance half a second</button
+          ><button id="restart">Restart engine</button>
+          <p class="hint">
+            During a run use the pedals or arrow keys on the drawing. Up and
+            Down adjust throttle. Right and Left feed or release the clutch.
+          </p>
+          <div class="files">
+            <button id="save">Save drawing PNG</button
+            ><button id="reset">Restore example</button>
+          </div>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+    </main>
+    <script src="../../assets/studio.js"></script>
+    <script src="../../assets/discovery-nature.js"></script>
+    <script src="../../assets/hundred-bench.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

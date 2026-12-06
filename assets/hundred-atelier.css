@@ -1,0 +1,184 @@
+@import url("./discovery-mobile.css");
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  font:
+    16px/1.48 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+main {
+  max-width: 1310px;
+  margin: auto;
+  padding: 21px clamp(14px, 4vw, 60px) 36px;
+}
+nav {
+  padding: 0 0 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+}
+nav a {
+  font-size: 0.87rem;
+  font-weight: 650;
+  color: inherit;
+  text-decoration: none;
+}
+header {
+  margin: 22px 0;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: end;
+  gap: 14px;
+}
+h1 {
+  font:
+    600 clamp(2.7rem, 6.6vw, 5.75rem) / 0.97 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+header p {
+  max-width: 38ch;
+  margin: 0;
+  line-height: 1.45;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(225px, 265px);
+  align-items: start;
+  gap: clamp(14px, 2.4vw, 29px);
+}
+figure {
+  margin: 0;
+  min-width: 0;
+  background: var(--paper);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  border-radius: 6px;
+  cursor: crosshair;
+}
+figcaption {
+  font-size: 0.88rem;
+  margin: 0;
+  padding: 9px 0;
+}
+aside {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--paper) 60%, white);
+}
+h2,
+label,
+.files {
+  grid-column: 1/-1;
+}
+h2 {
+  font:
+    600 1.24rem Georgia,
+    serif;
+  margin: 8px 0 3px;
+}
+h2:first-child {
+  margin-top: 0;
+}
+label {
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+output {
+  float: right;
+}
+input,
+select,
+button {
+  font: inherit;
+  color: var(--ink);
+}
+button,
+select,
+input[type="text"] {
+  min-height: 37px;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 5px;
+  background: #fffaf0;
+}
+button {
+  font-size: 0.83rem;
+  padding: 5px 8px;
+  cursor: pointer;
+  font-weight: 650;
+}
+button:hover,
+select:hover {
+  border-color: var(--ink);
+}
+button[aria-pressed="true"],
+button.strong {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+input,
+select {
+  width: 100%;
+  margin: 4px 0;
+  accent-color: var(--accent);
+}
+.files {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  padding-top: 10px;
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+:focus-visible {
+  outline: 3px solid #1973a7;
+  outline-offset: 2px;
+}
+#status {
+  min-height: 1.5em;
+  margin: 12px 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+@media (max-width: 780px) {
+  header {
+    display: block;
+    margin: 18px 0;
+  }
+  header p {
+    max-width: 60ch;
+    margin-top: 10px;
+  }
+  .desk {
+    grid-template-columns: 1fr;
+  }
+}
+.drawing-pad {
+  position: relative;
+}
+.drawing-cursor {
+  position: absolute;
+  pointer-events: none;
+  width: 2.3%;
+  aspect-ratio: 1;
+  border: 2px dashed white;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #212a32;
+  transform: translate(-50%, -50%);
+}
