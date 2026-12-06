@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Prism Rail · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/physics-stage.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/physics-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Prism Rail</h1>
+        <p>
+          Slide and rotate two glass prisms. Send a white pulse and follow the
+          coloured rays as they bend or reflect inside the glass.
+        </p>
+      </header>
+      <div class="workbench">
+        <figure>
+          <svg
+            id="exhibit"
+            viewBox="0 0 720 420"
+            role="img"
+            aria-label="A beam bench with three wavelength paths, moving light pulses and two triangular prisms"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Optical bench</legend>
+            <label
+              >Selected prism<select id="crystal">
+                <option value="0">Prism I</option>
+                <option value="1">Prism II</option>
+              </select></label
+            >
+            <label
+              >Rail position <output id="xOut"></output
+              ><input
+                id="x"
+                type="range"
+                min="95"
+                max="625"
+                value="243"
+                step="1"
+            /></label>
+            <label
+              >Height <output id="yOut"></output
+              ><input
+                id="y"
+                type="range"
+                min="85"
+                max="335"
+                value="220"
+                step="1"
+            /></label>
+            <label
+              >Rotation <output id="rotOut"></output
+              ><input
+                id="rot"
+                type="range"
+                min="-90"
+                max="90"
+                value="8"
+                step="1"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Light source</legend>
+            <label
+              >Beam angle <output id="tiltOut"></output
+              ><input
+                id="tilt"
+                type="range"
+                min="-15"
+                max="15"
+                value="0"
+                step="1"
+            /></label>
+            <label
+              >Glass model<select id="glass">
+                <option value="crown">Crown glass</option>
+                <option value="flint">Dense flint</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="fire" class="primary">Send light pulse</button
+              ><button id="save">Save ray diagram</button
+              ><button id="reset">Reset bench</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

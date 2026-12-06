@@ -1,0 +1,14 @@
+:root {
+  --paper: #e9e5d7;
+  --ink: #2c3f3d;
+  --line: #9bada3;
+  --surface: #fff8e4;
+  --accent: #8c4233;
+  --on: #fff8de;
+}
+figure {
+  border-bottom: 5px solid #977a52;
+}
+fieldset button {
+  flex: 1;
+}

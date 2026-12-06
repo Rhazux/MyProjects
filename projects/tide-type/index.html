@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tide Type · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/making-workroom.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/making-desk.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Tide Type</h1>
+        <p>
+          Place a steel punch on a brass blank. Strike it, turn the die and work
+          a pattern into the metal.
+        </p>
+      </header>
+      <div class="layout">
+        <section class="work">
+          <figure>
+            <svg
+              id="exhibit"
+              viewBox="0 0 760 450"
+              role="img"
+              aria-label="Brass medallion, steel punch and travelling hammer"
+            ></svg>
+            <figcaption><output id="measure"></output></figcaption>
+          </figure>
+          <div class="tray" id="dies" aria-label="Punch drawer"></div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Punch position</legend>
+            <p>Tap the brass to position the die, or set both coordinates.</p>
+            <label
+              >Across <output id="xm"></output
+              ><input
+                id="x"
+                type="range"
+                min="-100"
+                max="100"
+                step="2" /></label
+            ><label
+              >Down <output id="ym"></output
+              ><input id="y" type="range" min="-100" max="100" step="2"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Strike</legend>
+            <label
+              >Die angle <output id="am"></output
+              ><input
+                type="range"
+                id="angle"
+                min="0"
+                max="345"
+                step="15"
+                value="0" /></label
+            ><label
+              >Hammer pressure
+              <select id="force">
+                <option value="1">Light</option>
+                <option value="2" selected>Medium</option>
+                <option value="3">Deep</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="hit" class="primary">Strike brass</button
+              ><button id="undo">Lift last impression</button>
+            </div>
+          </fieldset>
+          <div class="row">
+            <button id="blank">Clean blank</button
+            ><button id="reset">Restore tide token</button
+            ><button id="save">Save token SVG</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+      <details class="help">
+        <summary>How to play</summary>
+        <p>
+          Place the die inside the beaded rim. Depth controls the stroke and
+          highlight of the impression; die angle rotates the actual punch. Hits
+          leave the material in place until you lift or clear them.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

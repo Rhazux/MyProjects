@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Zoetrope Drum · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/making-workroom.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/making-desk.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Zoetrope Drum</h1>
+        <p>
+          Load eight pictures around a slotted drum. Spin it and compare the
+          passing strip with the view through one slit.
+        </p>
+      </header>
+      <div class="layout">
+        <section class="work">
+          <figure>
+            <svg
+              id="exhibit"
+              viewBox="0 0 760 450"
+              role="img"
+              aria-label="Illustrated rotating drum, moving picture strip and a magnified view through its slits"
+            ></svg>
+            <figcaption><output id="measure"></output></figcaption>
+          </figure>
+          <div class="tray" id="slots" aria-label="Choose a picture slot"></div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Picture strip</legend>
+            <label
+              >Phase in selected slot
+              <select id="pose"></select
+            ></label>
+            <div class="row">
+              <button id="reverse">Reverse strip</button
+              ><button id="restore">Restore gallop</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Drive wheel</legend>
+            <label
+              >Drum speed <output id="rpmText"></output
+              ><input
+                id="rpm"
+                type="range"
+                min="15"
+                max="90"
+                value="36" /></label
+            ><label
+              >Inspection port
+              <select id="view">
+                <option value="slit">Slit exposure</option>
+                <option value="open">Open shutter</option>
+              </select></label
+            >
+            <div class="row">
+              <button class="primary" id="spin">Spin drum</button
+              ><button id="stop">Brake</button>
+            </div>
+          </fieldset>
+          <button id="save">Download picture strip SVG</button>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+      <details class="help">
+        <summary>How to play</summary>
+        <p>
+          Choose a numbered frame and change the animal pose assigned to it. In
+          slit exposure each passing slit briefly freezes one still. The open
+          view reveals the neighbouring images as streaks. The brake holds the
+          current angle.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

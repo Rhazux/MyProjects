@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ant Atlas · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/worlds-stages.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/worlds-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="ant-atlas">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Ant Atlas</h1>
+        <p>
+          Plant food and lay scent marks between the nest and a patch. Watch the
+          ants carry their finds home and reinforce the routes they use.
+        </p>
+      </header>
+      <div class="desk">
+        <section class="scene">
+          <svg
+            id="exhibit"
+            viewBox="0 0 760 420"
+            tabindex="0"
+            role="group"
+            aria-label="Foraging tabletop. Click to place food or a scent waypoint."
+          ></svg>
+          <div class="scene-foot"><output id="measure"></output></div>
+        </section>
+        <aside>
+          <h2>Foraging table</h2>
+          <div class="tools">
+            <button id="run" class="primary">Release ants</button
+            ><button id="rewind">Replay colony</button>
+          </div>
+          <label
+            >Food patch
+            <select id="patch"></select
+          ></label>
+          <div class="tools">
+            <button id="scent" aria-pressed="true">Scent waypoint</button
+            ><button id="food" aria-pressed="false">New food patch</button>
+          </div>
+          <p>
+            Touch the field to place the selected item, or set a position below.
+          </p>
+          <fieldset>
+            <legend>Field position</legend>
+            <label
+              >East
+              <input
+                id="x"
+                type="range"
+                min="90"
+                max="715"
+                value="395" /></label
+            ><label
+              >South
+              <input
+                id="y"
+                type="range"
+                min="34"
+                max="380"
+                value="145" /></label
+            ><button id="place">Place on field</button>
+          </fieldset>
+          <div class="tools">
+            <button id="undo">Remove last waypoint</button
+            ><button id="reset">Restore meadow</button
+            ><button id="export">Download forage census</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

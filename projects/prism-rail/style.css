@@ -1,0 +1,15 @@
+:root {
+  --paper: #211f2b;
+  --ink: #f3e9db;
+  --line: #686174;
+  --surface: #312c39;
+  --accent: #efae71;
+  --on: #2d2030;
+}
+#exhibit {
+  cursor: crosshair;
+  touch-action: none;
+}
+figure {
+  border-bottom: 5px solid #63535b;
+}

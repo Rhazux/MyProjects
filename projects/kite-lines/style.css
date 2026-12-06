@@ -1,0 +1,17 @@
+:root {
+  --paper: #f3e7d4;
+  --ink: #333d39;
+  --line: #ada38e;
+  --surface: #fff6de;
+  --accent: #a54837;
+  --on: #fff8e4;
+}
+#left,
+#right {
+  touch-action: none;
+  flex: 1;
+  padding: 0.8em;
+}
+#exhibit {
+  touch-action: none;
+}

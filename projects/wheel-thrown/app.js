@@ -12,6 +12,7 @@ let shape = [...Wheel.forms.jar],
   angle = 0,
   spinning = false,
   frame = 0,
+  animation = 0,
   dragging = false;
 Wheel.names.forEach((name, i) => $("station").add(new Option(name, i)));
 function vesselMarkup() {
@@ -187,12 +188,16 @@ function rotate(time) {
     draw();
     frame = time;
   }
-  if (spinning) requestAnimationFrame(rotate);
+  if (spinning) animation = requestAnimationFrame(rotate);
 }
 $("turn").onclick = () => {
   spinning = !spinning;
   $("turn").textContent = spinning ? "Stop wheel" : "Turn wheel";
-  if (spinning) requestAnimationFrame(rotate);
+  cancelAnimationFrame(animation);
+  if (spinning) {
+    Studio.showScene(stage);
+    animation = requestAnimationFrame(rotate);
+  }
 };
 $("save").onclick = () => {
   Studio.download(

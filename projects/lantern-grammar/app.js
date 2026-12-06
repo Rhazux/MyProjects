@@ -71,6 +71,7 @@
   };
   el("send").onclick = async () => {
     const token = ++epoch;
+    Studio.showScene(el("light").ownerSVGElement);
     transmitting = true;
     draw();
     status("Transmitting…");

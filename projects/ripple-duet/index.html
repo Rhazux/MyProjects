@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ripple Duet · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/physics-stage.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/physics-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Ripple Duet</h1>
+        <p>
+          Move two wave sources in a shallow tray. Send a pair of wave trains
+          and find where their crests cancel.
+        </p>
+      </header>
+      <div class="workbench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="720"
+            height="420"
+            role="img"
+            aria-label="Two-source interference field with marked emitters"
+          ></canvas>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Wave sources</legend>
+            <label
+              >Move source<select id="source">
+                <option value="0">Coral source A</option>
+                <option value="1">Gold source B</option>
+              </select></label
+            >
+            <label
+              >Across <output id="xOut"></output
+              ><input id="x" type="range" min="8" max="92" value="32" step="1"
+            /></label>
+            <label
+              >Down <output id="yOut"></output
+              ><input id="y" type="range" min="12" max="88" value="50" step="1"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Wave train</legend>
+            <label
+              >Wavelength <output id="waveOut"></output
+              ><input
+                id="wave"
+                type="range"
+                min="28"
+                max="100"
+                value="60"
+                step="1"
+            /></label>
+            <label
+              >Phase difference <output id="phaseOut"></output
+              ><input
+                id="phase"
+                type="range"
+                min="0"
+                max="180"
+                value="0"
+                step="15"
+            /></label>
+            <div class="row">
+              <button id="send" class="primary">Send waves</button
+              ><button id="freeze">Freeze frame</button
+              ><button id="reset">Restore tray</button
+              ><button id="save">Lift wave print</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

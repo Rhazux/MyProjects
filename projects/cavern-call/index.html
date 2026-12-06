@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cavern Call · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/worlds-stages.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/worlds-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="cavern-call">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Cavern Call</h1>
+        <p>
+          Fly through a limestone cavern by sound. Echoes briefly trace the
+          gallery walls and buried crystals. Bring every crystal back to the
+          entrance.
+        </p>
+      </header>
+      <div class="desk">
+        <section class="scene">
+          <svg
+            id="exhibit"
+            viewBox="0 0 760 420"
+            tabindex="0"
+            role="group"
+            aria-label="Cavern survey. Arrow keys move the bat and Space sends an echo."
+          ></svg>
+          <div class="scene-foot"><output id="measure"></output></div>
+        </section>
+        <aside>
+          <h2>Flight deck</h2>
+          <label
+            >Cavern
+            <select id="cave">
+              <option value="0">The blue galleries</option>
+              <option value="1">Fissure crossing</option>
+            </select></label
+          >
+          <div class="tools">
+            <button id="ping" class="primary">Send echo</button
+            ><button id="reset">Return to entrance</button>
+          </div>
+          <fieldset>
+            <legend>Fly one chamber</legend>
+            <div class="tools">
+              <button data-dir="up">↑ North</button
+              ><button data-dir="left">← West</button
+              ><button data-dir="down">↓ South</button
+              ><button data-dir="right">→ East</button>
+            </div>
+          </fieldset>
+          <label
+            >Pulse reach
+            <input id="reach" type="range" min="2" max="6" value="4" /><output
+              id="reachLabel"
+            ></output
+          ></label>
+          <p>
+            Click a neighbouring chamber or use the arrow keys on the cave.
+            Space sends a new pulse.
+          </p>
+          <button id="export">Download survey log</button>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

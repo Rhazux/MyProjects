@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  --ink: #f4e3db;
+  --paper: #241d2c;
+  --card: #312737;
+  --edge: #796577;
+  --accent: #f29c8f;
+  --on: #2a1c2a;
+}
+.work figure {
+  border: 3px solid #554251;
+}
+#exhibit {
+  cursor: crosshair;
+}

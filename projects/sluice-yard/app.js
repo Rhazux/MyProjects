@@ -123,6 +123,7 @@
   el("run").onclick = () => {
     if (timer) stop();
     else {
+      Studio.showScene(el("tank"));
       timer = setInterval(advance, 65);
       el("run").textContent = "Pause water";
     }

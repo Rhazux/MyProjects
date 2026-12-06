@@ -35,4 +35,6 @@ jobs:
       - run: node tests/portfolio-browser.cjs
       - run: node tests/studio-browser.cjs
       - run: node tests/workshops-browser.cjs
+      - run: node tests/visual-feedback.cjs
+      - run: node tests/new-scene-feedback.cjs
       - run: python3 scripts/build_gallery.py "$RUNNER_TEMP/myprojects-gallery"

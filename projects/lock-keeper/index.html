@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lock Keeper · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/physics-stage.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/physics-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Lock Keeper</h1>
+        <p>
+          Move a narrowboat between two canal reaches. Work the gates and
+          sluices in an order that keeps both sides level.
+        </p>
+      </header>
+      <div class="workbench">
+        <figure>
+          <svg
+            id="exhibit"
+            viewBox="0 0 720 420"
+            role="img"
+            aria-label="Cutaway of a canal lock with a narrowboat, water and two gates"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Gatehouse</legend>
+            <div class="row">
+              <button id="low">Lower gate</button
+              ><button id="high">Upper gate</button>
+            </div>
+            <div class="row">
+              <button id="drain">Drain chamber</button
+              ><button id="fill">Fill chamber</button>
+            </div>
+            <button id="sail" class="primary">Move narrowboat</button>
+          </fieldset>
+          <fieldset>
+            <legend>Passage</legend>
+            <label
+              >Route<select id="job">
+                <option value="up">Uphill passage</option>
+                <option value="down">Downhill passage</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="reset">Restart passage</button
+              ><button id="save">Save lock drawing</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

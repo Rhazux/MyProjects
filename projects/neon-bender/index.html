@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Neon Bender · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/making-workroom.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/making-desk.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Neon Bender</h1>
+        <p>
+          Wrap one continuous glass tube around a pegboard. Choose the gas and
+          watch the discharge travel from the electrode to the far end.
+        </p>
+      </header>
+      <div class="layout">
+        <section class="work">
+          <figure>
+            <svg
+              id="exhibit"
+              viewBox="0 0 760 450"
+              role="img"
+              aria-label="Dark pegboard with a bent tube, bright travelling discharge and a terminal at each end"
+            ></svg>
+            <figcaption><output id="measure"></output></figcaption>
+          </figure>
+          <div class="tray">
+            <button class="primary" id="ignite">Strike the tube</button
+            ><button id="off">Cut power</button
+            ><button id="save">Export neon SVG</button>
+          </div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Bending jig</legend>
+            <p>
+              Tap the next peg or choose its number. The tube follows the pegs
+              in order.
+            </p>
+            <label
+              >Next peg
+              <select id="peg"></select
+            ></label>
+            <div class="row">
+              <button id="bend">Bend to peg</button
+              ><button id="undo">Lift last bend</button>
+            </div>
+            <label
+              >Bend radius <output id="rad"></output
+              ><input type="range" id="radius" min="0" max="35" value="15"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Transformer</legend>
+            <label
+              >Discharge colour
+              <select id="gas">
+                <option value="coral">Coral</option>
+                <option value="aqua">Aqua</option>
+                <option value="violet">Violet</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="new">Empty jig</button
+              ><button id="reset">Restore skyline</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+      <details class="help">
+        <summary>How to play</summary>
+        <p>
+          The jig has 48 numbered pegs. Position must change between successive
+          bends. The spool holds 2,600 drawing units of straight-span stock.
+          Radius rounds each corner without pushing past its neighbouring bends.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

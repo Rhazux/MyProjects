@@ -11,9 +11,15 @@ function reset(t) {
   render();
   Studio.status("Job ready. Receive a wagon to either siding.");
 }
-function render() {
+function render(animateMove = false) {
   const state = frames.at(-1),
     svg = $("exhibit");
+  const before = new Map(
+    [...svg.querySelectorAll("[data-wagon]")].map((node) => [
+      node.dataset.wagon,
+      [+node.dataset.x, +node.dataset.y],
+    ]),
+  );
   svg.replaceChildren();
   const add = (tag, attrs, text) => svg.append(Studio.svg(tag, attrs, text));
   add("rect", { width: 760, height: 355, fill: "#26494a", rx: 6 });
@@ -63,7 +69,30 @@ function render() {
     cars.forEach((car, i) => {
       const x = 120 + 93 * i,
         c = colours[car.charCodeAt(0) - 65];
-      add("rect", {
+      const group = Studio.svg("g", {
+        "data-wagon": car,
+        "data-x": x,
+        "data-y": y,
+      });
+      const part = (tag, attrs, text) =>
+        group.append(Studio.svg(tag, attrs, text));
+      svg.append(group);
+      if (animateMove && before.has(car)) {
+        const [px, py] = before.get(car);
+        if (px !== x || py !== y)
+          group.append(
+            Studio.svg("animateTransform", {
+              attributeName: "transform",
+              type: "translate",
+              from: px - x + " " + (py - y),
+              to: "0 0",
+              dur: "0.68s",
+              begin: "indefinite",
+              fill: "remove",
+            }),
+          );
+      }
+      part("rect", {
         x,
         y: y - 18,
         width: 78,
@@ -74,13 +103,13 @@ function render() {
         "stroke-width": 3,
       });
       for (let j = 0; j < 4; j++)
-        add("path", {
+        part("path", {
           d: `M${x + 4 + j * 19} ${y - 14}v23`,
           stroke: "#ffffff55",
           "stroke-width": 2,
         });
-      add("rect", { x: x + 23, y: y - 17, width: 30, height: 27, fill: c });
-      add(
+      part("rect", { x: x + 23, y: y - 17, width: 30, height: 27, fill: c });
+      part(
         "text",
         {
           x: x + 38,
@@ -94,7 +123,7 @@ function render() {
         car,
       );
       for (const dx of [13, 65])
-        add("circle", {
+        part("circle", {
           cx: x + dx,
           cy: y + 13,
           r: 5,
@@ -104,6 +133,8 @@ function render() {
         });
     });
   });
+  for (const motion of svg.querySelectorAll("animateTransform"))
+    motion.beginElement();
   $("target").textContent = [...target].join(" ");
   $("measure").textContent =
     state.out.length +
@@ -130,7 +161,8 @@ function shunt(i) {
   if (!next) return;
   log.push(i);
   frames.push(next);
-  render();
+  Studio.showScene($("exhibit"));
+  render(true);
   Studio.status(
     next.out.length === target.length
       ? "Manifest complete. The freight train is cleared to leave."

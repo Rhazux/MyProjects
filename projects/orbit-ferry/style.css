@@ -1,0 +1,14 @@
+:root {
+  --paper: #101c30;
+  --ink: #e6efee;
+  --line: #466075;
+  --surface: #192a3e;
+  --accent: #ffbb70;
+  --on: #2b2230;
+}
+fieldset {
+  border-left: 3px solid #5b8296;
+}
+#exhibit {
+  cursor: crosshair;
+}

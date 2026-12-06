@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kaleido Stage · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/worlds-stages.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/worlds-stage.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="kaleido-stage">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Kaleido Stage</h1>
+        <p>
+          Build a little chamber of coloured glass. Move pieces inside the
+          mirrors, then turn the brass rim and watch the reflections travel.
+        </p>
+      </header>
+      <div class="desk">
+        <section class="scene">
+          <svg
+            id="exhibit"
+            viewBox="0 0 760 420"
+            tabindex="0"
+            role="group"
+            aria-label="Mirrored lens. Drag a glass piece inside the lens or turn the outer brass rim."
+          ></svg>
+          <div class="scene-foot"><output id="measure"></output></div>
+        </section>
+        <aside>
+          <h2>Mirror chamber</h2>
+          <div class="tools">
+            <button id="spin" class="primary">Turn one revolution</button
+            ><button id="reset">Restore glass</button>
+          </div>
+          <label
+            >Mirror pairs
+            <input
+              id="sectors"
+              type="range"
+              min="3"
+              max="10"
+              value="6" /><output id="sectorsOut"></output></label
+          ><label
+            >Rim rotation
+            <input
+              id="rotation"
+              type="range"
+              min="0"
+              max="359"
+              value="0" /></label
+          ><label
+            >Glass piece
+            <select id="piece"></select
+          ></label>
+          <div class="tools">
+            <label
+              >Shape
+              <select id="shape">
+                <option>Leaf</option>
+                <option>Lozenge</option>
+                <option>Bead</option>
+                <option>Sliver</option>
+              </select></label
+            ><label>Glass colour <input type="color" id="colour" /></label>
+          </div>
+          <label
+            >Distance from centre
+            <input
+              id="radius"
+              type="range"
+              min="10"
+              max="155"
+              value="90" /></label
+          ><label
+            >Across mirror wedge
+            <input id="angle" type="range" min="3" max="97" value="55"
+          /></label>
+          <div class="tools">
+            <button id="add">Add glass</button
+            ><button id="remove">Remove piece</button
+            ><button id="export">Download optical plate</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

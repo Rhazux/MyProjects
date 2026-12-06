@@ -22,6 +22,7 @@ let flights = [],
   draft = [],
   start = null,
   active = null,
+  landed = null,
   frame = 0;
 const origin = { x: 66, y: 337 },
   sx = (x) => origin.x + 14 * x,
@@ -78,111 +79,136 @@ function scenery() {
     ).join("")
   );
 }
-const backdrop = scenery();
-function plane(x, y, angle) {
-  const designs = {
-    glider: ["M-27-13L27 0-22 11-13 2Z", "M-27-13L-13 2 27 0-17 5l-5 6"],
-    dart: ["M-27-7L32 0-24 7-16 1Z", "M-27-7L-16 1 32 0-20 3l-4 4"],
-    swept: ["M-26-17L26 0-26 15-12 1Z", "M-26-17L-12 1 26 0-22 10l-4 5"],
-  };
-  const [outline, crease] = designs[$("fold").value];
-  return `<g transform="translate(${x} ${y}) rotate(${angle})">
-    <path d="${outline}" fill="#faf6dc" stroke="#384c4a" stroke-width="1.8"/>
-    <path d="${crease}" fill="#a6c4b8" stroke="#526762" stroke-width="1.2"/>
+stage.innerHTML =
+  scenery() +
+  `
+  <g id="history"></g>
+  <polyline id="forecast" fill="none" stroke="#344d55" stroke-dasharray="4 6" opacity=".65"/>
+  <polyline id="trail" fill="none" stroke-width="3.2" stroke-linecap="round"/>
+  <ellipse id="plane-shadow" cy="336" rx="20" ry="3" fill="#454936" opacity=".3"/>
+  <g id="aircraft" aria-label="Paper glider">
+    <g transform="scale(1.16)">
+      <path id="paper" fill="#fffbed" stroke="#273d3f" stroke-linejoin="round" stroke-width="2.1"/>
+      <path id="crease" fill="#a5c8bf" stroke="#435e5a" stroke-linejoin="round" stroke-width="1.3"/>
+    </g>
   </g>`;
-}
-function draw() {
-  const state = active
-    ? active.points[Math.min(active.index, active.points.length - 1)]
-    : draft[0];
-  const before =
-    active && active.index ? active.points[active.index - 1] : null;
-  const angle = before
-    ? (Math.atan2(sy(state.y) - sy(before.y), sx(state.x) - sx(before.x)) *
-        180) /
-      Math.PI
-    : -options().angle;
-  stage.innerHTML =
-    backdrop +
-    flights
-      .map(
-        (f) =>
-          '<polyline points="' +
-          line(f.points) +
-          '" fill="none" stroke="' +
-          f.colour +
-          '" stroke-width="2.3" opacity=".78"/>',
-      )
-      .join("") +
-    '<polyline points="' +
-    line(draft) +
-    '" fill="none" stroke="#344d55" stroke-dasharray="4 6" opacity=".7"/>' +
-    (active
-      ? '<polyline points="' +
-        line(active.points.slice(0, active.index + 1)) +
-        '" fill="none" stroke="' +
-        active.colour +
-        '" stroke-width="3"/>'
-      : "") +
-    plane(sx(state.x), sy(state.y), angle);
+const designs = {
+  glider: ["M-27-13L27 0-22 11-13 2Z", "M-27-13L-13 2 27 0-17 5l-5 6"],
+  dart: ["M-27-7L32 0-24 7-16 1Z", "M-27-7L-16 1 32 0-20 3l-4 4"],
+  swept: ["M-26-17L26 0-26 15-12 1Z", "M-26-17L-12 1 26 0-22 10l-4 5"],
+};
+function place(point, angle, fold) {
+  $("aircraft").setAttribute(
+    "transform",
+    `translate(${sx(point.x)} ${sy(point.y)}) rotate(${angle})`,
+  );
+  $("aircraft").setAttribute(
+    "data-phase",
+    active ? "flying" : landed ? "landed" : "ready",
+  );
+  $("paper").setAttribute("d", designs[fold][0]);
+  $("crease").setAttribute("d", designs[fold][1]);
+  $("plane-shadow").setAttribute("cx", sx(point.x));
+  $("plane-shadow").setAttribute("rx", Math.max(6, 21 - point.y));
 }
 function refresh() {
-  draft = Glider.simulate(options());
-  $("trimOut").value = $("trim").value + "°";
-  $("angleOut").value = $("angle").value + "°";
-  $("powerOut").value = $("power").value + " m/s";
+  const o = options();
+  draft = Glider.simulate(o);
+  $("forecast").setAttribute("points", line(draft));
+  $("trimOut").value = o.trim + "°";
+  $("angleOut").value = o.angle + "°";
+  $("powerOut").value = o.speed + " m/s";
   $("detail").textContent = "Grove · 14–22 m";
   $("finish").disabled = !active;
   $("export").disabled = !flights.length;
-  draw();
+  if (!active)
+    place(
+      landed ? landed.points.at(-1) : draft[0],
+      landed ? 5 : -o.angle,
+      landed ? landed.fold : o.fold,
+    );
 }
 function land() {
   if (!active) return;
   cancelAnimationFrame(frame);
-  const end = active.points.at(-1),
-    range = end.x.toFixed(2);
-  flights.push(active);
-  if (flights.length > 3) flights.shift();
+  landed = active;
   active = null;
+  flights.push(landed);
+  if (flights.length > 3) flights.shift();
+  $("trail").setAttribute("points", "");
+  $("history").replaceChildren(
+    ...flights.map((f) =>
+      Studio.svg("polyline", {
+        points: line(f.points),
+        fill: "none",
+        stroke: f.colour,
+        "stroke-width": 2.5,
+        opacity: 0.83,
+      }),
+    ),
+  );
+  const end = landed.points.at(-1);
   $("readout").value =
-    range +
+    end.x.toFixed(2) +
     " m · " +
     (end.x >= 14 && end.x <= 22 ? "Grove landing" : "Field landing");
   $("log").textContent = flights
     .map((f) => f.fold + " · " + f.points.at(-1).x.toFixed(2) + " m")
     .join("  /  ");
   Studio.status(
-    "Flight logged. Change the fold or release angle to compare paths.",
+    "Flight logged. Launch again or change the fold to compare paths.",
   );
   refresh();
 }
 function launch() {
-  if (active) land();
-  const o = options();
-  active = {
-    points: Glider.simulate(o),
-    index: 0,
+  cancelAnimationFrame(frame);
+  const o = options(),
+    points = Glider.simulate(o);
+  const duration = clamp(points.at(-1).t * 1400, 2400, 6000);
+  const flight = {
+    points,
+    fold: o.fold,
     colour:
       colours[
-        (flights.length ? colours.indexOf(flights.at(-1).colour) + 1 : 0) % 3
+        flights.length ? (colours.indexOf(flights.at(-1).colour) + 1) % 3 : 0
       ],
-    fold: o.fold,
   };
-  const since = performance.now();
+  active = flight;
+  landed = null;
+  $("trail").setAttribute("points", "");
+  $("trail").setAttribute("stroke", flight.colour);
+  $("readout").value = "In flight";
+  $("finish").disabled = false;
+  Studio.status("Glider launched. Follow the paper nose to the landing.");
+  Studio.showScene(stage);
+  place(points[0], -o.angle, flight.fold);
+  const clock = Studio.frameClock(duration);
+  let index = 0;
   function animate(now) {
-    active.index = Math.min(
-      active.points.length - 1,
-      Math.floor((now - since) / 18),
-    );
-    if (active.index === active.points.length - 1) {
+    if (active !== flight) return;
+    const progress = clock(now);
+    if (progress >= 1) {
       land();
       return;
     }
-    draw();
+    const t = progress * points.at(-1).t;
+    while (index + 1 < points.length - 1 && points[index + 1].t <= t) index++;
+    const a = points[index],
+      b = points[index + 1],
+      fraction = clamp((t - a.t) / (b.t - a.t), 0, 1);
+    const position = {
+      x: a.x + (b.x - a.x) * fraction,
+      y: a.y + (b.y - a.y) * fraction,
+    };
+    const heading =
+      (Math.atan2(sy(b.y) - sy(a.y), sx(b.x) - sx(a.x)) * 180) / Math.PI;
+    place(position, heading, flight.fold);
+    $("trail").setAttribute(
+      "points",
+      line([...points.slice(0, index + 1), position]),
+    );
     frame = requestAnimationFrame(animate);
   }
-  $("finish").disabled = false;
-  $("readout").value = "In flight";
   frame = requestAnimationFrame(animate);
 }
 stage.onpointerdown = (e) => {
@@ -223,6 +249,9 @@ bind("export", () =>
 function reset() {
   cancelAnimationFrame(frame);
   active = null;
+  landed = null;
+  $("history").replaceChildren();
+  $("trail").setAttribute("points", "");
   flights = [];
   start = null;
   $("fold").value = "glider";
