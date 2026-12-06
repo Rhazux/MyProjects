@@ -1,52 +1,51 @@
-# Alibi pod lupou
+# Alibi Under the Lens
 
-Dva úryvky popisují tentýž případ. Je mezi nimi přímý rozpor, podporuje důkaz výpověď, nebo některá vazba chybí? Aplikace odpoví česky, vysvětlí závěr a položí svědkovi jednu otázku. Ukázkové případy i oba texty můžete měnit.
+A witness says they stayed in the library after 6:00 p.m. A camera shows someone leaving at 6:20. Does the footage identify the witness? Edit either account to see how one detail changes the verdict. The app explains the result in English, highlights the words it used and suggests one question to ask next.
+
+![The library case open for editing, with the witness statement beside the camera evidence.](docs/images/workspace.png)
 
 <a id="spusteni"></a>
-## Spuštění na Windows 11
+## Run on Windows
 
-Ověřeno s Node.js **24.22.3**. Potřebujete Node.js 24 LTS s npm a Git. V otevřeném **Příkazovém řádku** (`cmd.exe`) spusťte následující příkazy. První příkaz vytvoří novou složku `MyProjects` v aktuálním adresáři.
+Use Node.js 24 LTS with npm. Live checks need an internet connection and your own OpenAI API key with available API credit and access to `gpt-6-luna`. [Manage API keys](https://platform.openai.com/api-keys) · [API billing](https://platform.openai.com/account/billing/overview)
 
-```bat
-git clone https://github.com/Rhazux/MyProjects.git
-cd MyProjects\projects\alibi-pod-lupou
+From the repository root in PowerShell, run the following. The setup command creates a local configuration file on first use and preserves an existing one.
+
+```powershell
+cd projects/alibi-pod-lupou
 npm ci
-copy .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 notepad .env
 ```
 
-V Poznámkovém bloku vložte svůj vlastní klíč hned za `OPENAI_API_KEY=`, uložte a zavřete soubor. Klíč si vytvoříte ve [správě API klíčů OpenAI](https://platform.openai.com/api-keys). Pro živé vyhodnocení musí mít váš API projekt dostupný kredit a přístup k modelu `gpt-6-luna`. [Přehled účtování API](https://platform.openai.com/account/billing/overview)
+Set `OPENAI_API_KEY` in that file, save it and close the editor. From the same folder, run:
 
-Ve stejné složce spusťte:
-
-```bat
+```powershell
 npm start
 ```
 
-Otevřete [aplikaci na tomto počítači](http://127.0.0.1:3000), ponechte **Odchod z knihovny** a klikněte na **Prověřit výpověď**. Načtení stránky, výběr ukázky i psaní jsou místní operace. Kliknutím pošlete oba texty přes server do OpenAI. Po změně klíče server zastavte pomocí Ctrl+C a spusťte jej znovu. Pokud port 3000 používá jiná aplikace, spusťte před `npm start` příkaz `set PORT=3100` a otevřete `http://127.0.0.1:3100`.
+Open [the local app](http://127.0.0.1:3000). Choosing a case and editing the two texts happen in the browser. **Check statement** sends them to OpenAI through the local server. Press Ctrl+C to stop the server. After changing your key, restart it. If port 3000 is busy, set `$env:PORT = '3100'` before starting and open `http://127.0.0.1:3100`.
 
-### První verdikt
+### Try the library cases
 
-| Podklad | Text |
-| --- | --- |
-| Výpověď svědka | Po šesté večer jsem už z knihovny nevyšel. |
-| Důkaz | V 18:20 kamera zachytila tohoto svědka, jak vychází z knihovny. |
+| Example | What changes | Expected verdict |
+| --- | --- | --- |
+| Leaving the library | The witness denies leaving after 6:00 p.m. The camera records **this witness** leaving at 6:20 p.m. | Direct contradiction |
+| Person on camera | The same footage now describes **an unidentified person**. | Inconclusive |
+| Time of departure | The witness says they left at 6:20 p.m. and the footage identifies them at that time. | Evidence supports the statement |
 
-V ověřené živé ukázce aplikace vrátila **Přímý rozpor**. Záznam zachycuje odchod konkrétního svědka po 18. hodině. Následovala otázka „Můžete popsat, co se dělo kolem vašeho odchodu z knihovny?“ Přesné znění vysvětlení a otázky se mezi voláními může lišit.
+The verdicts above are covered by the bundled test cases. The wording of a live explanation or question may vary. Each input accepts up to 4,000 characters. Editing either field clears the previous result. If the source text is in another language, the explanation is requested in English and the highlighted excerpts retain their original wording.
 
-Zvolte **Osoba na záznamu**. Důkaz nyní zmiňuje *neznámou osobu*. Čas zůstává stejný, totožnost chybí a závěr živé ukázky zněl **Nelze rozhodnout**. V případu **Čas odchodu** oba podklady popisují odchod svědka v 18:20. Výsledkem bylo **Výpověď a důkaz se shodují**.
+![An inconclusive verdict highlights “an unidentified person” and asks what the witness remembers about them.](docs/images/verdict.png)
 
-![Rozhodující slova u výsledku Nelze rozhodnout při neznámé totožnosti.](docs/images/vysledek.png)
+## Test without an API key
 
-## Testy bez API klíče
+After `npm ci`, run these commands from the application folder. The browser test uses a local assessment fixture and captures the workspace and verdict in `test-results/`.
 
-Po `npm ci` spusťte ze složky aplikace `npm test`. Testy používají fiktivní případy a uložené odpovědi. Fungují bez souboru `.env`, kreditu i připojení k OpenAI. Prohlížečové testy navíc potřebují jednorázově stáhnout Chromium:
-
-```bat
+```powershell
+npm test
 npx playwright install chromium
-npm run test:prohlizec
+npm run test:browser
 ```
 
-Tyto testy spustí samostatnou instanci aplikace s testovací službou a vytvoří dva snímky v ignorované složce `test-results`. Stejné kontroly provádí [GitHub Actions](../../.github/workflows/alibi.yml).
-
-[Ukázka pro třídu](docs/PREZENTACE.md) · [Jak funguje požadavek](docs/ARCHITEKTURA.md) · [Přehled portfolia](../../README.md)
+[Classroom walkthrough](docs/classroom.md) · [How a check works](docs/architecture.md) · [GitHub Actions](../../.github/workflows/alibi.yml) · [Portfolio](../../README.md)

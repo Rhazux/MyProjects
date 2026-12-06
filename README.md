@@ -16,13 +16,13 @@ Trace a classroom cable, reconstruct a solid from its silhouettes, or cut a play
 | [Crossfold](projects/crossfold/README.md) | Solve five three-view drawing puzzles, voxel by voxel. | Browser, local file |
 | [Splice Ledger](projects/splice-ledger/README.md) | Audition a sample range and write a new PCM WAV. | Browser, local audio |
 | [Platform Zero](projects/platform-zero/README.md) | Assign train platforms and identify the busiest interval. | Python 3, terminal |
-| [Alibi pod lupou](projects/alibi-pod-lupou/README.md) | Edit a witness statement and evidence. Read a Czech verdict, its supporting words and a follow-up question. | Node.js 24 LTS + npm. Live checks need internet, an OpenAI API key, API credit and access to `gpt-6-luna`. |
+| [Alibi Under the Lens](projects/alibi-pod-lupou/README.md) | Edit a witness statement and evidence. Read an English verdict, inspect the quoted words and ask the witness a follow-up question. | Node.js 24 LTS + npm. Live checks need internet, an OpenAI API key, API credit and access to `gpt-6-luna`. |
 
 ## Run locally
 
 Download or clone this repository. For the five browser tools, open the project's `index.html` in a current desktop browser. Each works offline, including its example. Platform Zero runs with the Python standard library. The project guides include exact commands for Windows PowerShell.
 
-For Alibi pod lupou, follow the [original Windows setup](projects/alibi-pod-lupou/README.md#spusteni) or read the [example case](projects/alibi-pod-lupou/docs/PREZENTACE.md). Its regression tests use recorded responses.
+For Alibi Under the Lens, follow the [Windows setup](projects/alibi-pod-lupou/README.md#run-on-windows) or read the [example case](projects/alibi-pod-lupou/docs/classroom.md). Its regression tests use local example responses.
 
 ## Development
 

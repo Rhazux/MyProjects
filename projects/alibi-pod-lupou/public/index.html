@@ -1,69 +1,69 @@
 <!doctype html>
-<html lang="cs">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#283b30">
-  <title>Alibi pod lupou</title>
+  <title>Alibi Under the Lens</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styl.css">
+  <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="lista">
-    <div class="sirka">
-      <span class="znacka"><svg class="ikona " aria-hidden="true"><use href="ikony.svg#spis"></use></svg> Vyšetřovací spis</span>
-      <span class="rezim"><svg class="ikona " aria-hidden="true"><use href="ikony.svg#monitor"></use></svg> Lokální režim</span>
+  <header class="banner">
+    <div class="container">
+      <span class="brand"><svg class="icon" aria-hidden="true"><use href="icons.svg#folder"></use></svg> Investigation file</span>
+      <span class="mode"><svg class="icon" aria-hidden="true"><use href="icons.svg#monitor"></use></svg> Local workspace</span>
     </div>
   </header>
 
-  <main class="sirka">
-    <section class="uvod" aria-labelledby="nazev">
+  <main class="container">
+    <section class="intro" aria-labelledby="title">
       <div>
-        <h1 id="nazev">Alibi <em>pod lupou</em></h1>
-        <p>Vyberte ukázku nebo přepište oba texty. Kliknutím prověříte, zda důkaz podporuje výpověď.</p>
+        <h1 id="title">Alibi <em>Under the Lens</em></h1>
+        <p>Choose a case or edit the two accounts. Check whether the evidence supports the witness statement.</p>
       </div>
-      <img src="lupa.webp" width="840" height="458" alt="">
+      <img src="magnifier.webp" width="840" height="458" alt="">
     </section>
 
-    <form id="pripad" novalidate>
-      <h2 class="zalozka"><svg class="ikona " aria-hidden="true"><use href="ikony.svg#spis"></use></svg> Podklady případu</h2>
-      <div class="desky">
-        <div class="vyber">
-          <label for="priklad">Ukázkový případ</label>
-          <select id="priklad">
-            <option value="" disabled>Vlastní případ</option>
-            <option value="odchod" selected>Odchod z knihovny</option>
-            <option value="osoba">Osoba na záznamu</option>
-            <option value="cas">Čas odchodu</option>
+    <form id="caseFile" novalidate>
+      <h2 class="tab"><svg class="icon" aria-hidden="true"><use href="icons.svg#folder"></use></svg> Case file</h2>
+      <div class="file-cover">
+        <div class="picker">
+          <label for="example">Example case</label>
+          <select id="example">
+            <option value="" disabled>Custom case</option>
+            <option value="departure" selected>Leaving the library</option>
+            <option value="identity">Person on camera</option>
+            <option value="time">Time of departure</option>
           </select>
         </div>
-        <div class="karty">
-          <div class="karta">
-            <label for="vypoved"><span class="pole-ikona"><svg class="ikona " aria-hidden="true"><use href="ikony.svg#svedek"></use></svg></span>Výpověď svědka <svg class="ikona tuzka" aria-hidden="true"><use href="ikony.svg#tuzka"></use></svg></label>
-            <textarea id="vypoved" name="vypoved" maxlength="4000" required>Po šesté večer jsem už z knihovny nevyšel.</textarea>
+        <div class="cards">
+          <div class="card">
+            <label for="statement"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#witness"></use></svg></span>Witness statement <svg class="icon pencil" aria-hidden="true"><use href="icons.svg#pencil"></use></svg></label>
+            <textarea id="statement" name="statement" maxlength="4000" required>I did not leave the library after 6:00 p.m.</textarea>
           </div>
-          <div class="karta dukaz">
-            <label for="dukaz"><span class="pole-ikona"><svg class="ikona " aria-hidden="true"><use href="ikony.svg#dukaz"></use></svg></span>Důkaz <svg class="ikona tuzka" aria-hidden="true"><use href="ikony.svg#tuzka"></use></svg></label>
-            <textarea id="dukaz" name="dukaz" maxlength="4000" required>V 18:20 kamera zachytila tohoto svědka, jak vychází z knihovny.</textarea>
+          <div class="card evidence">
+            <label for="evidence"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#evidence"></use></svg></span>Evidence <svg class="icon pencil" aria-hidden="true"><use href="icons.svg#pencil"></use></svg></label>
+            <textarea id="evidence" name="evidence" maxlength="4000" required>At 6:20 p.m., a camera recorded this witness leaving the library.</textarea>
           </div>
         </div>
-        <div class="akce">
-          <button type="submit"><svg class="ikona " aria-hidden="true"><use href="ikony.svg#lupa"></use></svg> <span>Prověřit výpověď</span></button>
-          <p><svg class="ikona " aria-hidden="true"><use href="ikony.svg#stit"></use></svg> Oba texty se odešlou do OpenAI.</p>
+        <div class="actions">
+          <button type="submit"><svg class="icon" aria-hidden="true"><use href="icons.svg#magnifier"></use></svg> <span>Check statement</span></button>
+          <p><svg class="icon" aria-hidden="true"><use href="icons.svg#info"></use></svg> Checking sends both texts to OpenAI.</p>
         </div>
       </div>
     </form>
 
-    <section id="vysledek" class="vysledek" aria-live="polite" aria-atomic="true" aria-labelledby="nadpis-verdiktu">
-      <div class="pecet" aria-hidden="true"><svg class="ikona " aria-hidden="true"><use href="ikony.svg#razitko"></use></svg></div>
+    <section id="result" class="result" aria-live="polite" aria-atomic="true" aria-labelledby="heading-verdict">
+      <div class="seal" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="icons.svg#stamp"></use></svg></div>
       <div>
-        <h2 id="nadpis-verdiktu" class="rubrika">Verdikt</h2>
-        <p id="verdikt">Čeká na prověření</p>
-        <p id="vysvetleni" hidden></p>
-        <div id="citace"></div><div id="dotaz" hidden>
-          <h3 class="rubrika">Otázka pro svědka</h3>
-          <p id="otazka"></p>
+        <h2 id="heading-verdict" class="label">Verdict</h2>
+        <p id="verdict">Ready to check</p>
+        <p id="explanation" hidden></p>
+        <div id="quotes"></div><div id="followUp" hidden>
+          <h3 class="label">Question for the witness</h3>
+          <p id="question"></p>
         </div>
       </div>
     </section>

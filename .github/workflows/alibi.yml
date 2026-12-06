@@ -1,4 +1,4 @@
-name: Alibi pod lupou
+name: Alibi Under the Lens
 on:
   push:
     paths:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  kontrola:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     defaults:
@@ -29,9 +29,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:prohlizec
+      - run: npm run test:browser
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: prohlizec
+          name: browser
           path: projects/alibi-pod-lupou/test-results/*.png
           retention-days: 7

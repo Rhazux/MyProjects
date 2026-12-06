@@ -1,12 +1,13 @@
 {
-  "name": "alibi-pod-lupou",
+  "name": "alibi-under-the-lens",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "test": "node --test test/*.test.js",
-    "test:prohlizec": "node test/prohlizec.js"
+    "test:browser": "node test/browser.js",
+    "test:prohlizec": "node test/browser.js"
   },
   "engines": {
     "node": ">=22.9.0"
