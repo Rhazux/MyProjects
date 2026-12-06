@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blink Observatory · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-nature.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-nature.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #e9edf0; --ink: #252d46; --accent: #455485">
+    <main>
+      <nav>
+        <a href="../../index.html">← Playground</a
+        ><span>Time-domain astronomy</span>
+      </nav>
+      <header>
+        <h1>Blink Observatory</h1>
+        <p>
+          Turn scattered observations into a repeating light curve. Choose a
+          trial period, fold the sky log, and choose when the telescope measures
+          again.
+        </p>
+      </header>
+      <div class="bench">
+        <figure>
+          <canvas
+            id="exhibit"
+            width="1000"
+            height="600"
+            tabindex="0"
+            aria-label="A star field and telescope beside an observation timeline and a phase-folded brightness chart"
+          ></canvas>
+          <figcaption id="reading"></figcaption>
+        </figure>
+        <aside>
+          <h2>Workbench</h2>
+          <label
+            >Target star<select id="target">
+              <option value="0">Mallow variable</option>
+              <option value="1">Ember binary</option>
+              <option value="2">Vela pulse</option>
+            </select></label
+          ><label
+            >Trial period <output id="periodOut"></output
+            ><input
+              id="period"
+              type="range"
+              min="100"
+              max="500"
+              step="5"
+              value="310" /></label
+          ><label
+            >Observation date <output id="dateOut"></output
+            ><input
+              id="date"
+              type="range"
+              min="0"
+              max="1600"
+              step="5"
+              value="790"
+          /></label>
+          <div class="buttons">
+            <button id="observe" class="primary">Observe at date</button
+            ><button id="guess">Check period</button>
+          </div>
+          <p class="hint">
+            Click the upper timeline to take a measurement at that date. Move
+            the trial period until the lower points trace one clear pulse. Use
+            Observe at date for keyboard sampling.
+          </p>
+          <div class="files">
+            <button id="save">Save plate PNG</button
+            ><button id="reset">Reset bench</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

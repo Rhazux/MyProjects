@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cellular Loom · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-logic.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-logic.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #efebdf; --ink: #272b55; --accent: #9f372e">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Cellular Loom</h1>
+        <p>
+          Write the eight rules of a one-dimensional automaton and wind the
+          resulting pattern onto a textile roll.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <svg
+            id="exhibit"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 760 450"
+            role="img"
+            aria-label="an indigo weaving frame full of a spacetime pattern in golden and salmon stitches"
+            tabindex="0"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Pattern draft</legend>
+            <label
+              >Rule card<select id="rule">
+                <option value="90">90 · Lace diamonds</option>
+                <option value="30">30 · Broken chevrons</option>
+                <option value="110">110 · Traveling ladders</option>
+                <option value="150">150 · Cross stitch</option>
+                <option value="-1" disabled>Custom rule</option>
+              </select></label
+            ><label
+              >Neighborhood<select id="hood">
+                <option value="0">000</option>
+                <option value="1">001</option>
+                <option value="2">010</option>
+                <option value="3">011</option>
+                <option value="4">100</option>
+                <option value="5">101</option>
+                <option value="6">110</option>
+                <option value="7">111</option>
+              </select></label
+            ><button id="ruleflip">Toggle rule output</button
+            ><label
+              >Seed stitch<input
+                id="seedindex"
+                type="number"
+                min="1"
+                max="41"
+                value="21" /></label
+            ><button id="seedflip">Flip seed stitch</button>
+            <div class="row">
+              <button id="weave" class="primary">Wind 12 rows</button
+              ><button id="unroll">Unwind 6</button>
+            </div>
+            <button id="scatter">Load striped seed</button>
+            <p class="hint">
+              Tap the three-dot rule cards or the first row of squares. A rule
+              or seed edit recomputes the visible fabric immediately.
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Sketchbook</legend>
+            <div class="row">
+              <button id="save">Save drawing SVG</button
+              ><button id="reset">Reset</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

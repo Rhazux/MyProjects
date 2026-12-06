@@ -7,7 +7,7 @@ function filter() {
   let count = 0;
   for (const item of articles) {
     item.hidden =
-      (latest.checked && item.dataset.edition !== "motion") ||
+      (latest.checked && item.dataset.edition !== "discovery") ||
       !(category === "All" || item.dataset.category === category) ||
       !item.textContent
         .toLowerCase()

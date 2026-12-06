@@ -52,6 +52,28 @@ const motionLabs = [
   ["lens-loom", "making", "#exhibit"],
   ["pendulum-choir", "physics", "#exhibit"],
 ];
+const discoveryLabs = [
+  ["fossil-brush", "nature", "#exhibit"],
+  ["time-slit", "arts", "#exhibit"],
+  ["twist-archive", "logic", "#exhibit"],
+  ["dye-column", "nature", "#exhibit"],
+  ["bellows-alley", "arts", "#exhibit"],
+  ["tangle-clinic", "logic", "#exhibit"],
+  ["section-salon", "nature", "#exhibit"],
+  ["heddle-house", "arts", "#exhibit"],
+  ["error-post", "logic", "#exhibit"],
+  ["strata-fault", "nature", "#exhibit"],
+  ["morph-table", "arts", "#exhibit"],
+  ["counterflow-sort", "logic", "#exhibit"],
+  ["blink-observatory", "nature", "#exhibit"],
+  ["seam-surgeon", "arts", "#exhibit"],
+  ["cellular-loom", "logic", "#exhibit"],
+  ["soap-junction", "nature", "#exhibit"],
+  ["territory-atlas", "arts", "#exhibit"],
+  ["knight-garden", "logic", "#exhibit"],
+  ["quake-desk", "nature", "#exhibit"],
+  ["tile-treaty", "logic", "#exhibit"],
+];
 function option(name) {
   return process.argv
     .find((arg) => arg.startsWith("--" + name + "="))
@@ -140,13 +162,13 @@ async function photograph(page, slug, scene, exercise) {
 async function gallery(context) {
   const page = await context.newPage();
   await page.goto(new URL("index.html", base).href);
-  assert.equal(await page.locator(".card").count(), 57);
+  assert.equal(await page.locator(".card").count(), 77);
   await page.goto(new URL("index.html?latest=1", base).href);
   assert.equal(await page.locator("#latest").isChecked(), true);
   assert.equal(await page.locator("article:visible").count(), 20);
   await page.locator("[data-group=Play]").click();
-  assert.equal(await page.locator("article:visible").count(), 7);
-  await page.locator("#search").fill("cavern");
+  assert.equal(await page.locator("article:visible").count(), 4);
+  await page.locator("#search").fill("tangle");
   const item = page.locator("article:visible a");
   assert.equal(await item.count(), 1);
   await item.click();
@@ -163,10 +185,18 @@ async function main() {
         acceptDownloads: true,
         locale: "en-US",
       };
-      for (const [slug, group, scene] of [...workshops, ...motionLabs]) {
-        const isNew = motionLabs.some(([id]) => id === slug);
-        if (option("collection") === "motion" && !isNew) continue;
-        if (option("collection") === "workshops" && isNew) continue;
+      const suites = [
+        ["workshops", "expansion", workshops],
+        ["motion", "motion", motionLabs],
+        ["discovery", "discovery", discoveryLabs],
+      ];
+      const selected = suites
+        .filter(
+          ([name]) => !option("collection") || option("collection") === name,
+        )
+        .flatMap(([, prefix, labs]) => labs.map((lab) => [...lab, prefix]));
+      if (!selected.length) throw new Error("Unknown workshop collection");
+      for (const [slug, group, scene, prefix] of selected) {
         if (option("slug") && option("slug") !== slug) continue;
         if (subset && group !== subset) continue;
         // Some worlds control virtual time. Give every workshop its own browser clock.
@@ -190,12 +220,18 @@ async function main() {
         p.setDefaultTimeout(7500);
         try {
           await p.goto(new URL("projects/" + slug + "/index.html", base).href);
-          const exercise = require(
-            (isNew ? "./motion-" : "./expansion-") + group + ".cjs",
-          );
+          const exercise = require("./" + prefix + "-" + group + ".cjs");
           if (capture && width === 1100)
             await photograph(p, slug, scene, exercise);
+          const downloads = [];
+          if (prefix === "discovery")
+            p.on("download", (file) => downloads.push(file));
           await exercise(p, slug);
+          if (prefix === "discovery") {
+            assert.ok(downloads.length, slug + " should export a creation");
+            for (const file of downloads)
+              await require("./discovery-export.cjs")(p, file);
+          }
           assert.deepEqual(errors, []);
           const overflow = await p.evaluate(
             () => document.documentElement.scrollWidth > innerWidth,

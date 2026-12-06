@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Twist Archive · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-logic.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-logic.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #e8ede7; --ink: #154441; --accent: #a3321d">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Twist Archive</h1>
+        <p>
+          Turn the faces of a pocket cube and keep a reversible catalogue of the
+          patterns you discover.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <svg
+            id="exhibit"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 760 450"
+            role="img"
+            aria-label="a coral, cream and turquoise pocket cube with a six-face color atlas"
+            tabindex="0"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Turntable</legend>
+            <div class="row">
+              <button id="faceU">U</button><button id="faceR">R</button
+              ><button id="faceF">F</button><button id="faceD">D</button
+              ><button id="faceL">L</button><button id="faceB">B</button>
+            </div>
+            <button id="direction" aria-pressed="false">Turn clockwise</button>
+            <div class="row">
+              <button class="primary" id="mix">Try a scramble</button
+              ><button id="back">Undo turn</button>
+            </div>
+            <div class="row">
+              <button id="rewind">Rewind sequence</button
+              ><button id="replay">Replay your turns</button>
+            </div>
+            <p class="hint">
+              Choose a face on the atlas or use its initial on your keyboard.
+              Hold Shift for the reverse turn.
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Sketchbook</legend>
+            <div class="row">
+              <button id="save">Save drawing SVG</button
+              ><button id="reset">Reset</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

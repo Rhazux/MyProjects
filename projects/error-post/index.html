@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Error Post · MyProjects</title>
+    <link rel="stylesheet" href="../../assets/discovery-logic.css" />
+    <script defer src="../../assets/studio.js"></script>
+    <script defer src="../../assets/discovery-logic.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body style="--paper: #f2ecda; --ink: #173f52; --accent: #a63a2a">
+    <main>
+      <nav><a href="../../index.html">← Playground</a></nav>
+      <header>
+        <h1>Error Post</h1>
+        <p>
+          Send a letter as two rows of signal flags. Damage a flag and let its
+          check pattern lead you back to it.
+        </p>
+      </header>
+      <div class="desk">
+        <figure>
+          <svg
+            id="exhibit"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 760 450"
+            role="img"
+            aria-label="a maritime postcard with two strings of seven parity flags"
+            tabindex="0"
+          ></svg>
+          <figcaption id="measure"></figcaption>
+        </figure>
+        <aside>
+          <fieldset>
+            <legend>Signal office</legend>
+            <label
+              >Postcard character<input
+                id="letter"
+                value="K"
+                maxlength="1"
+                autocomplete="off" /></label
+            ><button id="dispatch" class="primary">Dispatch letter</button
+            ><label
+              >Flag row<select id="row">
+                <option value="0">Upper pennants</option>
+                <option value="1">Lower pennants</option>
+              </select></label
+            ><label
+              >Position<select id="position">
+                <option value="1">Flag 1</option>
+                <option value="2">Flag 2</option>
+                <option value="3">Flag 3</option>
+                <option value="4">Flag 4</option>
+                <option value="5">Flag 5</option>
+                <option value="6">Flag 6</option>
+                <option value="7">Flag 7</option>
+              </select></label
+            >
+            <div class="row">
+              <button id="flip">Flip flag</button
+              ><button id="repair">Correct rows</button>
+            </div>
+            <button id="gust">Try a gust</button>
+            <p class="hint">
+              Click any pennant to turn its bit over. Lit check weights add up
+              to the position the receiver will correct.
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Sketchbook</legend>
+            <div class="row">
+              <button id="save">Save drawing SVG</button
+              ><button id="reset">Reset</button>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>
