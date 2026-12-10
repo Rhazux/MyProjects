@@ -1,5 +1,7 @@
 # Alibi Under the Lens
 
+[Česká verze aplikace a návod pro Windows](cs/README.md)
+
 A witness says they stayed in the library after 6:00 p.m. A camera shows someone leaving at 6:20. Does the footage identify the witness? Edit either account to see how one detail changes the verdict. The app explains the result in English, highlights the words it used and suggests one question to ask next.
 
 ![The library case open for editing, with the witness statement beside the camera evidence.](docs/images/workspace.png)
